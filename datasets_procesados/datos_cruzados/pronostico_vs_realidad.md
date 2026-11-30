@@ -412,11 +412,13 @@
 
 ### 1. Condiciones y Variables Físicas Oficiales del Entorno
 
-* **Condición Meteorológica Oficial Confirmada:**
-  * **Jornada Seca, Soleada y Templada:** Cielos despejados típicos del inicio del invierno emiratí.
-  * **Temperatura Ambiente:** Máximas de **26°C – 28°C** durante el día, descendiendo a **19°C – 21°C** tras la caída del sol durante la carrera.
+* **Condición Meteorológica Oficial Confirmada (Actualizada al 30/11/2026):**
+  * **Cielo:** Soleado en la largada (17:00hs local / 10:00hs ARG), despejado o algo nuboso hacia el final.
+  * **Temperatura Ambiente:** **26°C** en la largada, descendiendo levemente hacia **24°C – 25°C** durante la carrera (17:00 a 19:00hs local). Panorama del día: Máxima **28°C** / Mínima **21°C**.
   * **Probabilidad de Lluvia:** **0%** (Seco absoluto).
-  * **Viento:** Suave a moderado (8 a 14 km/h), sin ráfagas desestabilizadoras.
+  * **Humedad:** **62%**.
+  * **Viento:** Del **noroeste a 19 km/h (12 mph)**.
+  * **Índice UV:** **0** (al caer la tarde en Abu Dhabi).
 * **El Fenómeno Crítico: La Caída Térmica Crepuscular (The Twilight Temperature Drop):**
   * La carrera comienza con luz natural a las 17:00hs con asfalto a **32°C – 34°C**, pero a medida que anochece y se encienden los reflectores, la temperatura de pista **se desploma más de 8°C hasta los 24°C**.
   * **El Desafío:** Los autos que configuran el balance mecánico para el calor del stint 1 sufren subviraje en el stint 2 y 3 al enfriarse el asfalto.

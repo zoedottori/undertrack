@@ -1241,154 +1241,137 @@
        - Fondo Verde Oliva #778562 con degradés suaves superior e inferior
        - Hook editorial informal y limpio (sin austin, sin botón, sin telemetría duplicada)
        ======================================================== -->
-  <section id="transition-weather" class="relative w-full bg-[#778562] text-pureWhite overflow-hidden select-text scroll-mt-0">
+  <section id="transition-weather" class="relative w-full lg:h-[260vh] bg-[#778562] text-pureWhite select-text scroll-mt-0">
     
-    <!-- GRADIENTE SUPERIOR: NACE DEL NEGRO DE SUPERFICIE Y SE FUNDE CON EL VERDE -->
-    <div class="absolute top-0 inset-x-0 h-44 sm:h-64 bg-gradient-to-b from-[#000000] via-[#000000]/60 to-transparent pointer-events-none z-20"></div>
+    <!-- ESCENARIO STICKY DE PANTALLA COMPLETA -->
+    <div class="lg:sticky lg:top-0 lg:h-screen w-full overflow-hidden flex flex-col justify-center py-20 lg:py-0">
 
-    <!-- TRAMADO TOPOGRÁFICO VERDE CON BLANCO CONTINUO EN TODA LA PANTALLA -->
-    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 1800 1800" fill="none" preserveAspectRatio="none">
-      <path d="M-100 220 C300 120, 500 450, 900 300 C1200 180, 1500 400, 1900 300" stroke="#FFFFFF" stroke-width="1.5" />
-      <path d="M-50 480 C250 380, 600 720, 1000 560 C1300 440, 1600 700, 1950 600" stroke="#FFFFFF" stroke-width="1.5" />
-      <path d="M100 120 C400 260, 800 160, 1100 360 C1350 520, 1650 220, 1900 170" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 6" />
-      <path d="M-100 920 C350 820, 650 1120, 1050 960 C1350 840, 1600 1080, 1900 980" stroke="#FFFFFF" stroke-width="1.5" />
-      <path d="M-50 1240 C300 1140, 600 1440, 1000 1280 C1300 1160, 1600 1420, 1950 1320" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="6 6" />
-      <path d="M100 1560 C450 1460, 750 1720, 1150 1580 C1400 1490, 1650 1680, 1900 1600" stroke="#FFFFFF" stroke-width="1.5" />
-    </svg>
+      <!-- GRADIENTE SUPERIOR: NACE DEL NEGRO DE SUPERFICIE Y SE FUNDE CON EL VERDE -->
+      <div class="absolute top-0 inset-x-0 h-32 sm:h-48 bg-gradient-to-b from-[#000000] via-[#000000]/60 to-transparent pointer-events-none z-20"></div>
 
-    <!-- BLOQUE 1: HOOK EDITORIAL DE TRANSICIÓN -->
-    <div class="relative z-10 min-h-[82vh] flex flex-col justify-center items-center pt-36 sm:pt-44 pb-12 px-6 sm:px-12 text-center">
-      <div class="max-w-4xl mx-auto space-y-5 reveal-blur">
-        <span class="text-[10px] sm:text-[11px] uppercase font-mono font-[800] tracking-[0.25em] text-[#d4ff32] block">
-          02 / CLIMA &amp; PRONÓSTICO
-        </span>
-        <h2 class="tracking-tight leading-[0.98] flex flex-col items-center">
-          <span class="block font-[900] text-3xl sm:text-5xl md:text-6xl lg:text-[4.8rem] text-white tracking-tighter uppercase drop-shadow-sm leading-[0.95]">
-            ¿QUIÉN LE AVISA
-          </span>
-          <span class="block font-[200] text-2xl sm:text-4xl md:text-5xl lg:text-[4.0rem] text-white/85 tracking-widest uppercase mt-1 sm:mt-2 leading-[1.05]">
-            A LOS INGENIEROS
-          </span>
-          <span class="block font-square text-4xl sm:text-6xl md:text-7xl lg:text-[5.4rem] text-white/95 lowercase tracking-normal leading-[1.05] my-2 sm:my-3 -rotate-1">
-            que el asfalto cae 11°c en carrera?
-          </span>
-          <span class="block font-[900] text-base sm:text-xl md:text-2xl lg:text-[1.85rem] text-[#d4ff32] tracking-tight uppercase leading-[1.1] mt-3 sm:mt-4 drop-shadow-[0_0_20px_rgba(212,255,50,0.35)]">
-            DE 42°C A 31°C: EL GIRO CREPUSCULAR.
-          </span>
-        </h2>
-        <p class="max-w-xl mx-auto text-xs sm:text-sm md:text-base font-[300] text-white/85 lowercase leading-relaxed pt-2">
-          en yas island la largada es con sol y el final de noche: el asfalto cae más de 10°c durante las 58 vueltas y cambia el agarre trasero en cada stint.
-        </p>
-      </div>
-    </div>
+      <!-- TRAMADO TOPOGRÁFICO VERDE CON BLANCO CONTINUO EN TODA LA PANTALLA -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 1800 1800" fill="none" preserveAspectRatio="none">
+        <path d="M-100 220 C300 120, 500 450, 900 300 C1200 180, 1500 400, 1900 300" stroke="#FFFFFF" stroke-width="1.5" />
+        <path d="M-50 480 C250 380, 600 720, 1000 560 C1300 440, 1600 700, 1950 600" stroke="#FFFFFF" stroke-width="1.5" />
+        <path d="M100 120 C400 260, 800 160, 1100 360 C1350 520, 1650 220, 1900 170" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 6" />
+        <path d="M-100 920 C350 820, 650 1120, 1050 960 C1350 840, 1600 1080, 1900 980" stroke="#FFFFFF" stroke-width="1.5" />
+        <path d="M-50 1240 C300 1140, 600 1440, 1000 1280 C1300 1160, 1600 1420, 1950 1320" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="6 6" />
+        <path d="M100 1560 C450 1460, 750 1720, 1150 1580 C1400 1490, 1650 1680, 1900 1600" stroke="#FFFFFF" stroke-width="1.5" />
+      </svg>
 
-    <!-- BLOQUE 2: BENTO CLIMA & IMPACTO EN CARRERA (SIN SUBTÍTULO DIVISOR, CON OPACIDAD SUTIL Y ANIMACIÓN) -->
-    <div id="pressure" class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 pt-4 pb-24 sm:pb-32">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- CONTENEDOR PRINCIPAL: HOOK AGRANDADO + BOXES AMPLIOS CON ESPACIO EN BLANCO -->
+      <div class="relative z-10 w-full max-w-[85rem] mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
         
-        <!-- TARJETA CLIMA PROTAGONISTA (CON LIGERA TRANSPARENCIA Y ANIMACIÓN AL HOVER/SCROLL) -->
-        <div class="lg:col-span-7 relative overflow-hidden rounded-[2rem] bg-[#ECEEF2]/88 backdrop-blur-md text-[#111114] p-6 sm:p-8 flex flex-col justify-between min-h-[360px] shadow-2xl border border-white/40 reveal-blur hover:-translate-y-1.5 transition-all duration-500">
-          <!-- Aura luminosa pulsante en la base -->
-          <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[115%] h-64 rounded-full bg-[radial-gradient(circle,rgba(234,255,50,0.85)_0%,rgba(250,204,21,0.45)_45%,transparent_72%)] blur-2xl pointer-events-none animate-pulse"></div>
+        <!-- BLOQUE 1: HOOK EDITORIAL (ARRANCA CENTRADO Y ALINEADO AL CENTRO, AL INICIAR SCROLL SE ALINEA A LA IZQUIERDA SUAVEMENTE) -->
+        <div id="weatherHookWrap" class="w-full lg:w-[42%] text-center transition-all duration-500 ease-out will-change-transform origin-left">
+          <div class="space-y-4 sm:space-y-5">
+            <span class="text-xs sm:text-sm uppercase font-sans font-[800] tracking-[0.2em] text-[#d4ff32] block">
+              02 / CLIMA &amp; PRONÓSTICO
+            </span>
+            <h2 id="weatherHookH2" class="tracking-tight leading-[0.98] flex flex-col items-center transition-all duration-500 ease-out">
+              <span class="block font-[900] text-4xl sm:text-5xl lg:text-[3.75rem] text-white tracking-tighter uppercase drop-shadow-sm leading-[0.95]">
+                ¿QUIÉN LE AVISA
+              </span>
+              <span class="block font-[200] text-3xl sm:text-4xl lg:text-[2.85rem] text-white/85 tracking-widest uppercase mt-1 leading-[1.05]">
+                A LOS INGENIEROS
+              </span>
+              <span class="block font-square text-5xl sm:text-6xl lg:text-[4.3rem] text-white/95 lowercase tracking-normal leading-[1.05] my-2 -rotate-1">
+                que la pista se enfría en carrera?
+              </span>
+              <span class="block font-[900] text-lg sm:text-xl lg:text-2xl text-[#d4ff32] tracking-tight uppercase leading-[1.1] mt-2 drop-shadow-[0_0_20px_rgba(212,255,50,0.35)]">
+                DE 26°C A 24°C: EL GIRO CREPUSCULAR.
+              </span>
+            </h2>
+            <p id="weatherHookP" class="max-w-md mx-auto text-sm sm:text-base font-[300] text-white/85 lowercase leading-relaxed pt-1 transition-all duration-500 ease-out">
+              domingo 6 de diciembre (10:00 arg / 17:00 local): larga con sol a 26°c y termina de noche cerca de los 24°c con 0% de lluvia.
+            </p>
+          </div>
+        </div>
 
-          <div class="relative z-10 flex items-start justify-between gap-4">
+        <!-- BLOQUE 2: BENTO CLIMA EN BOXES RECTANGULARES AMPLIOS CON MAYOR ESPACIO EN BLANCO -->
+        <div id="pressure" class="w-full lg:w-[58%] pt-10 lg:pt-16 will-change-transform">
+          <div class="grid grid-cols-1 gap-6 items-stretch">
+        
+        <!-- BOX 1 (RECTANGULAR ANCHO): CLIMA GENERAL -->
+        <div class="relative overflow-hidden rounded-[2rem] bg-[#ECEEF2]/88 backdrop-blur-md text-[#111114] p-7 sm:p-9 flex flex-col justify-between gap-8 shadow-2xl border border-white/40 reveal-blur hover:-translate-y-1 transition-all duration-500">
+          <!-- Aura luminosa pulsante en la base -->
+          <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[115%] h-56 rounded-full bg-[radial-gradient(circle,rgba(234,255,50,0.85)_0%,rgba(250,204,21,0.45)_45%,transparent_72%)] blur-2xl pointer-events-none animate-pulse"></div>
+
+          <div class="relative z-10 flex items-start justify-between gap-6">
             <div>
-              <h4 class="font-[900] text-4xl sm:text-6xl tracking-tighter leading-none text-[#111114]">
-                Sol a noche.
+              <h4 class="font-[900] text-4xl sm:text-5xl tracking-tighter leading-none text-[#111114]">
+                Tarde cálida, noche fresca.
               </h4>
               <p class="text-xs sm:text-sm font-[400] text-[#111114]/75 mt-2">
-                27°C aire · viento 18 km/h · &lt;5% lluvia
+                Domingo 6 de diciembre · 10:00hs ARG / 17:00hs Yas Marina
               </p>
             </div>
-            <span class="px-3.5 py-1 rounded-full border border-[#111114]/25 text-[11px] font-[700] text-[#111114] shrink-0">
-              Yas Marina
-            </span>
+            <div class="text-right leading-none shrink-0">
+              <span class="text-[11px] font-sans uppercase tracking-widest text-[#111114]/60 block mb-1.5">AIRE EN LARGADA</span>
+              <span class="font-[900] text-5xl sm:text-6xl tracking-tighter text-[#111114]">26<sup class="text-2xl font-[700] ml-0.5">°C</sup></span>
+            </div>
           </div>
 
-          <!-- PÍLDORAS DE EVOLUCIÓN TÉRMICA EN PISTA + TEMPERATURA MONUMENTAL -->
-          <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-8">
-            <div class="flex items-center gap-2 overflow-x-auto pb-1">
-              <div class="px-3 py-3 rounded-full bg-[#111114] text-white flex flex-col items-center gap-1.5 min-w-[54px] shadow-md hover:-translate-y-1 transition-transform">
-                <span class="text-[10px] font-[700]">42°</span>
-                <span class="w-2 h-2 rounded-full bg-[#d4ff32] animate-ping"></span>
-                <span class="text-[9px] text-white/70 font-mono">V1</span>
-              </div>
-              <div class="px-3 py-3 rounded-full border border-[#111114]/20 bg-white/45 flex flex-col items-center gap-1.5 min-w-[54px] hover:-translate-y-1 transition-transform">
-                <span class="text-[10px] font-[700]">39°</span>
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span class="text-[9px] text-[#111114]/65 font-mono">V15</span>
-              </div>
-              <div class="px-3 py-3 rounded-full border border-[#111114]/20 bg-white/45 flex flex-col items-center gap-1.5 min-w-[54px] hover:-translate-y-1 transition-transform">
-                <span class="text-[10px] font-[700]">35°</span>
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span class="text-[9px] text-[#111114]/65 font-mono">V30</span>
-              </div>
-              <div class="px-3 py-3 rounded-full border border-[#111114]/20 bg-white/45 flex flex-col items-center gap-1.5 min-w-[54px] hover:-translate-y-1 transition-transform">
-                <span class="text-[10px] font-[700]">32°</span>
-                <span class="w-2 h-2 rounded-full bg-[#111114]/40"></span>
-                <span class="text-[9px] text-[#111114]/65 font-mono">V45</span>
-              </div>
-              <div class="px-3 py-3 rounded-full border border-[#111114]/20 bg-white/45 flex flex-col items-center gap-1.5 min-w-[54px] hover:-translate-y-1 transition-transform">
-                <span class="text-[10px] font-[700]">31°</span>
-                <span class="w-2 h-2 rounded-full bg-[#111114]/70"></span>
-                <span class="text-[9px] text-[#111114]/65 font-mono">V58</span>
-              </div>
+          <!-- 3 MÉTRICAS CLARAS CON ESPACIO EN BLANCO -->
+          <div class="relative z-10 grid grid-cols-3 gap-6 pt-6 border-t border-[#111114]/15">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">LLUVIA</span>
+              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">0%</span>
             </div>
-
-            <div class="text-left sm:text-right leading-none shrink-0">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-[#111114]/60 block mb-1">ASFALTO EN LARGADA</span>
-              <span class="font-[900] text-5xl sm:text-6xl tracking-tighter text-[#111114]">42<sup class="text-2xl font-[700] ml-0.5">°C</sup></span>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">VIENTO NO</span>
+              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">19 <span class="text-sm font-[600]">km/h</span></span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">HUMEDAD</span>
+              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">62%</span>
             </div>
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: RANGO TÉRMICO + QUÉ PASA EN CARRERA -->
-        <div class="lg:col-span-5 flex flex-col gap-5">
+        <!-- FILA INFERIOR: DOS BOXES RECTANGULARES CON MAYOR ESPACIO EN BLANCO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           
-          <!-- CARD SUPERIOR: RANGO DEL DÍA (OPACIDAD SUTIL + HOVER) -->
-          <div class="rounded-[2rem] bg-[#18191D]/82 backdrop-blur-md border border-white/15 p-6 space-y-4 shadow-xl reveal-blur hover:-translate-y-1.5 transition-all duration-500">
-            <div class="flex items-center justify-between">
+          <!-- BOX 2: ASFALTO Y SAFETY CAR -->
+          <div class="rounded-[2rem] bg-[#18191D]/82 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xl reveal-blur hover:-translate-y-1 transition-all duration-500">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <h5 class="font-[700] text-xl text-white tracking-tight">Rango Térmico</h5>
-                <span class="text-xs text-white/60">caída de pista durante las 58 vueltas</span>
+                <h5 class="font-[800] text-xl text-white tracking-tight">Asfalto &amp; Safety Car</h5>
+                <span class="text-xs sm:text-sm text-white/60 block mt-1">pista 32°C → 24°C en carrera</span>
               </div>
-              <span class="px-3 py-1 rounded-full bg-white/10 text-[#d4ff32] font-mono font-[800] text-xs">-11°C</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-[#d4ff32] font-sans font-[800] text-xs sm:text-sm shrink-0">38% SC</span>
             </div>
 
-            <div class="space-y-2 pt-1">
-              <div class="flex items-center justify-between text-xs font-mono text-white/75">
-                <span>42°C (Sol)</span>
-                <span class="text-[#d4ff32] font-[800]">35.5°C prom</span>
-                <span>31°C (Noche)</span>
+            <div class="space-y-2.5 pt-2">
+              <div class="flex items-center justify-between text-xs font-sans text-white/80">
+                <span>24°C Noche</span>
+                <span class="text-[#d4ff32] font-[800]">28°C Máx</span>
+                <span>32°C Asfalto</span>
               </div>
               <div class="h-3 w-full rounded-full bg-white/10 p-0.5 flex items-center overflow-hidden">
-                <div class="h-full w-full rounded-full bg-gradient-to-r from-[#FFA726] via-[#d4ff32] to-[#60A5FA] animate-pulse"></div>
+                <div class="h-full w-full rounded-full bg-gradient-to-r from-[#60A5FA] via-[#d4ff32] to-[#FFA726] animate-pulse"></div>
               </div>
             </div>
           </div>
 
-          <!-- CARD INFERIOR: QUÉ PASA EN CARRERA POR EL CLIMA (VOLT TRANSLÚCIDO + HOVER) -->
-          <div class="flex-1 rounded-[2rem] bg-[#d4ff32]/88 backdrop-blur-md text-[#111114] p-6 flex flex-col justify-between gap-4 shadow-xl border border-white/25 reveal-blur hover:-translate-y-1.5 transition-all duration-500">
+          <!-- BOX 3: QUÉ PASA EN CARRERA -->
+          <div class="rounded-[2rem] bg-[#d4ff32]/88 backdrop-blur-md text-[#111114] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-xl border border-white/25 reveal-blur hover:-translate-y-1 transition-all duration-500">
             <div class="flex items-center justify-between">
               <h5 class="font-[900] text-xl tracking-tight text-[#111114]">Qué pasa en carrera</h5>
-              <span class="text-[10px] font-mono font-[800] uppercase px-2.5 py-1 rounded-full bg-[#111114]/10 text-[#111114]">IMPACTO CLIMA</span>
+              <span class="text-[11px] font-sans font-[800] uppercase px-3 py-1 rounded-full bg-[#111114]/10 text-[#111114]">ESTRATEGIA</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-4 rounded-2xl bg-[#111114]/90 text-white space-y-1">
-                <span class="text-[10px] font-mono text-[#d4ff32] uppercase">BALANCE TRASERO</span>
-                <p class="text-xs font-[600] leading-snug">El eje trasero gana agarre al caer la noche; exige ajustar el ala en boxes.</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-black/10 text-[#111114] space-y-1">
-                <span class="text-[10px] font-mono text-[#111114]/75 uppercase">GOMAS C4 → C3</span>
-                <p class="text-xs font-[700] leading-snug">42°C castigan al Medio al inicio; el frío nocturno estabiliza el Duro (V17–23).</p>
-              </div>
-            </div>
+            <p class="text-xs sm:text-sm font-[500] leading-relaxed text-[#111114]/90">
+              <strong>1 parada nominal (V20–26):</strong> Medio (C4) a Duro (C3). Al bajar 8°C el asfalto de noche, el auto pierde agarre delantero si no ajustan el ala en boxes.
+            </p>
           </div>
 
         </div>
 
       </div>
+      </div>
+
+      <!-- GRADIENTE INFERIOR: TRANSICIÓN SUAVE DEL VERDE AL BLANCO DE GEMELO -->
+      <div class="absolute bottom-0 inset-x-0 h-28 sm:h-40 bg-gradient-to-b from-transparent via-pureWhite/70 to-pureWhite pointer-events-none z-20"></div>
     </div>
 
   </section>
@@ -1396,8 +1379,26 @@
   <!-- ========================================================
        PANTALLA 03: GEMELO CINEMÁTICO (REVELACIÓN PROGRESIVA CON SCROLL)
        ======================================================== -->
-  <section id="signal" class="relative w-full min-h-screen bg-pureWhite text-carbon overflow-hidden pt-24 sm:pt-32 pb-24 sm:pb-32 scroll-mt-0 flex flex-col justify-between">
+  <section id="signal" class="relative w-full min-h-screen bg-pureWhite text-carbon overflow-hidden pt-24 sm:pt-32 pb-24 sm:pb-32 scroll-mt-0 flex flex-col justify-between cursor-col-resize" style="--compare-x: 50%;">
     
+    <!-- SLIDER COMPARATIVO DE FONDO SUTIL (EMPIEZA EN EL MEDIO: VERDE A LA IZQUIERDA, LILA A LA DERECHA) -->
+    <!-- Fondo Derecho (Monza): Tinte lila más visible sobre blanco -->
+    <div class="absolute inset-0 bg-[#9333EA]/[0.18] pointer-events-none z-0"></div>
+    <!-- Fondo Izquierdo (Yas Marina): Tinte verde muy sutil recortado dinámicamente -->
+    <div id="signalCompareLeftBg" class="absolute inset-0 bg-[#d4ff32]/[0.14] pointer-events-none z-0" style="clip-path: inset(0 calc(100% - var(--compare-x, 50%)) 0 0);"></div>
+
+    <!-- LÍNEA DIVISORA LÁSER ESTILO COMPARE (SIGUE AL CURSOR EN HOVER) -->
+    <div id="signalCompareBar" class="absolute top-0 bottom-0 w-px z-[5] pointer-events-none bg-gradient-to-b from-transparent via-carbon/35 to-transparent" style="left: var(--compare-x, 50%);">
+      <div class="w-28 h-full absolute top-1/2 -translate-y-1/2 right-0 bg-gradient-to-l from-[#d4ff32]/20 via-transparent to-transparent"></div>
+      <div class="top-[80%] -translate-y-1/2 -translate-x-1/2 bg-pureWhite/95 border border-black/20 shadow-md px-2.5 py-1 rounded-full absolute flex items-center justify-center">
+        <svg class="w-4 h-4 text-carbon/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8l4 4-4 4" />
+          <path d="M6 8l-4 4 4 4" />
+          <path d="M2 12h20" />
+        </svg>
+      </div>
+    </div>
+
     <!-- LÍNEAS TOPOGRÁFICAS CURVAS DE FONDO -->
     <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
       <path d="M-100 300 C200 150, 500 500, 800 250 C1100 100, 1300 450, 1600 300" stroke="#111114" stroke-width="1.2" />
@@ -1415,13 +1416,13 @@
         <h2 class="font-[900] text-2xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.2rem] uppercase leading-[1.05] tracking-tight text-carbon lg:whitespace-nowrap">
           YAS MARINA <span class="font-[200] text-muted lowercase">y</span> MONZA <span class="font-[200] text-muted">COMPARTEN ADN</span>
         </h2>
-        <p class="text-xs sm:text-sm font-[300] text-carbon/75 leading-tight pt-2 max-w-2xl">
+        <p class="text-xs sm:text-sm font-[300] text-carbon/75 leading-tight pt-2 max-w-none lg:whitespace-nowrap">
           trazados espejo: misma familia stop-and-go con aceleraciones largas seguidas de frenadas fuertes 4/5 y compromiso entre baja resistencia al avance y tracción.
         </p>
       </div>
 
-      <!-- COMPARATIVA EN 3 COLUMNAS: REVELACIÓN PROGRESIVA Y GENEROSA RESPIRACIÓN -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center mt-10 sm:mt-16 pt-8 sm:pt-12 pb-6">
+      <!-- COMPARATIVA EN 3 COLUMNAS: MAYOR ESPACIO EN BLANCO DEBAJO DEL SUBTÍTULO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center mt-16 sm:mt-24 pt-12 sm:pt-16 pb-6">
         
         <!-- PASO 1: YAS MARINA (REVELACIÓN INICIAL) -->
         <div id="gemeloColInterlagos" class="lg:col-span-5 flex flex-col justify-between relative group opacity-0 translate-y-8 transition-all duration-700 ease-out">
@@ -1437,20 +1438,28 @@
             </div>
           </div>
 
-          <!-- BLOQUE DE DATOS CON AIRE Y RESPIRACIÓN EXPANSIVA -->
+          <!-- BLOQUE DE DATOS COMPARABLES (MISMA ESTRUCTURA QUE MONZA) -->
           <div class="mt-8 sm:mt-12 space-y-4">
-            <div class="flex items-center gap-2">
-              <strong class="font-[900] text-carbon uppercase text-sm tracking-wider">
-                1.2 KM RECTA &amp; DOBLE DRS
-              </strong>
-              <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#d4ff32] text-black font-[900] shadow-xs">336 km/h</span>
+            <div class="grid grid-cols-3 gap-3 max-w-sm border-y border-black/10 py-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">A FONDO</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">62%</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">ABRASIÓN</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">3 <span class="text-xs font-[400] text-carbon/50">/ 5</span></span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">FRENADA</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">4 <span class="text-xs font-[400] text-carbon/50">/ 5</span></span>
+              </div>
             </div>
             <p class="text-xs sm:text-sm font-[300] text-carbon/80 leading-relaxed max-w-sm">
-              yas marina combina dos zonas de drs en recta trasera con frenadas de alta severidad (4/5) en curvas 6 y 9 y tracción lenta en el hotel.
+              familia stop-and-go · 5.281 km · 16 curvas: rectas largas con doble drs seguidas de frenadas fuertes y tracción lenta en sector 3.
             </p>
           </div>
 
-          <div class="flex items-center gap-2 pt-3">
+          <div class="flex items-center gap-2 pt-8 sm:pt-10">
             <span class="text-[11px] font-[900] uppercase tracking-wider text-black bg-[#d4ff32] px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-xs">
               <span class="w-2 h-2 rounded-full bg-black animate-pulse"></span>
               Trazado Anfitrión
@@ -1498,20 +1507,28 @@
             </div>
           </div>
 
-          <!-- BLOQUE DE DATOS CON AIRE Y RESPIRACIÓN EXPANSIVA -->
+          <!-- BLOQUE DE DATOS COMPARABLES (MISMA ESTRUCTURA QUE YAS MARINA) -->
           <div class="mt-8 sm:mt-12 space-y-4">
-            <div class="flex items-center gap-2 justify-start lg:justify-end">
-              <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#C084FC] text-black font-[900] shadow-xs">76% gas a fondo</span>
-              <strong class="font-[900] text-carbon uppercase text-sm tracking-wider">
-                STOP-AND-GO &amp; FRENADA 5/5
-              </strong>
+            <div class="grid grid-cols-3 gap-3 max-w-sm lg:ml-auto border-y border-black/10 py-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">A FONDO</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">76%</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">ABRASIÓN</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">3 <span class="text-xs font-[400] text-carbon/50">/ 5</span></span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-carbon/60 font-[700] block">FRENADA</span>
+                <span class="font-[900] text-lg sm:text-xl text-carbon">5 <span class="text-xs font-[400] text-carbon/50">/ 5</span></span>
+              </div>
             </div>
             <p class="text-xs sm:text-sm font-[300] text-carbon/80 leading-relaxed max-w-sm lg:ml-auto">
-              misma familia stop-and-go con abrasión 3/5: exige frenar estable tras rectas largas y conservar la tracción a la salida de chicanas.
+              familia stop-and-go · 5.793 km · 11 curvas: rectas largas con mínima carga aerodinámica, frenadas extremas y tracción en chicanas.
             </p>
           </div>
 
-          <div class="flex items-center gap-2 justify-start lg:justify-end pt-3">
+          <div class="flex items-center gap-2 justify-start lg:justify-end pt-8 sm:pt-10">
             <span class="text-[11px] font-[600] text-carbon/60 uppercase">Ronda 16 · Correlación directa</span>
             <span class="text-[11px] font-[800] uppercase tracking-wider text-[#C084FC] bg-[#C084FC]/15 px-3.5 py-1 rounded-full flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-[#C084FC]"></span>
@@ -1862,36 +1879,36 @@
               <span id="pilotCarModel" class="text-sm text-white/70 font-[400] block mt-1">McLaren MCL38 · Mercedes</span>
             </div>
 
-            <!-- TIRA DE 3 MÉTRICAS EXPANDIDA Y ULTRA LEGIBLE -->
-            <div class="grid grid-cols-3 gap-3 py-3 border-y border-white/15 text-center font-mono bg-white/5 rounded-2xl px-3 border border-white/10">
-              <div class="p-1">
-                <span class="text-[10px] uppercase text-white/60 block font-[600]">ganancia</span>
-                <span id="pilotGain" class="text-sm sm:text-base font-[900] text-[#d4ff32] block mt-0.5">+1.32 pos</span>
+            <!-- TIRA DE 3 MÉTRICAS LIMPIA SIN CAJA PESADA -->
+            <div class="grid grid-cols-3 gap-4 py-4 border-y border-white/15 text-left font-sans">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-white/50 block font-[700]">ganancia</span>
+                <span id="pilotGain" class="text-lg sm:text-xl font-[900] text-[#d4ff32] block mt-0.5">+1.32 pos</span>
               </div>
-              <div class="border-x border-white/15 p-1">
-                <span class="text-[10px] uppercase text-white/60 block font-[600]">consistencia</span>
-                <span id="pilotConsist" class="text-sm sm:text-base font-[900] text-white block mt-0.5">1.32 seg</span>
+              <div class="border-l border-white/15 pl-4">
+                <span class="text-[10px] uppercase tracking-wider text-white/50 block font-[700]">consistencia</span>
+                <span id="pilotConsist" class="text-lg sm:text-xl font-[900] text-white block mt-0.5">1.32 seg</span>
               </div>
-              <div class="p-1">
-                <span class="text-[10px] uppercase text-white/60 block font-[600]">neumáticos</span>
-                <span id="pilotTyre" class="text-sm sm:text-base font-[900] text-white block mt-0.5">76 / 100</span>
+              <div class="border-l border-white/15 pl-4">
+                <span class="text-[10px] uppercase tracking-wider text-white/50 block font-[700]">neumáticos</span>
+                <span id="pilotTyre" class="text-lg sm:text-xl font-[900] text-white block mt-0.5">76 / 100</span>
               </div>
             </div>
 
             <!-- ANÁLISIS EDITORIAL -->
-            <p id="pilotFact" class="text-sm sm:text-base text-zinc-200 font-[300] leading-relaxed">
+            <p id="pilotFact" class="text-sm text-white/80 font-[300] leading-relaxed">
               En San Pablo el asfalto templado resucita el rendimiento aerodinámico y anula la degradación térmica que sufrió en Austin.
             </p>
 
-            <!-- HOOK PARA TRANSMISIÓN -->
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2 shadow-sm">
+            <!-- HOOK PARA TRANSMISIÓN (SIN CAJA NI ITÁLICA, CON ACENTO LATERAL) -->
+            <div class="border-l-2 border-[#d4ff32] pl-4 py-0.5 space-y-1.5 font-sans">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] uppercase font-mono tracking-widest text-[#d4ff32] font-[800]">hook para transmisión</span>
-                <button onclick="copyPilotHook()" id="btnCopyHook" class="text-[10px] uppercase font-mono text-white/70 hover:text-white transition-colors flex items-center gap-1.5 font-[700]">
-                  <span>copiar</span>
+                <span class="text-[10px] uppercase tracking-wider text-[#d4ff32] font-[800]">hook para transmisión</span>
+                <button onclick="copyPilotHook()" id="btnCopyHook" class="text-[10px] uppercase tracking-wider text-white/60 hover:text-white transition-colors font-[700]">
+                  copiar
                 </button>
               </div>
-              <p id="pilotHook" class="text-sm italic text-white/95 font-[300] leading-snug">
+              <p id="pilotHook" class="text-sm text-white font-[500] leading-snug">
                 «No midan a McLaren por el calor diurno: el asfalto gélido de Las Vegas (12°C) activa su ventana térmica óptima.»
               </p>
             </div>
@@ -1938,128 +1955,149 @@
           </h2>
         </div>
         <span class="text-[11px] font-mono text-white/55 uppercase tracking-wider shrink-0">
-          5.281 KM · 58 VUELTAS · 42°C → 31°C
+          5.281 KM · 58 VUELTAS · 26°C → 24°C · 0% LLUVIA
         </span>
       </div>
 
-      <!-- BENTO GRID INSPIRADO EN DASHBOARD MODERNO (CLARO Y FÁCIL DE LEER AL AIRE) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- CARRUSEL CILÍNDRICO 3D CON MINI ÍNDICE LATERAL A LA IZQUIERDA (CON BASTANTE AIRE SUPERIOR) -->
+      <div class="relative w-full mt-24 sm:mt-32 pt-10 pb-2 select-none flex flex-col lg:flex-row items-center gap-6">
         
-        <!-- CARD 1 (VOLT #d4ff32): LA CLAVE DE CARRERA (ESTILO OXELIAMETRIX) -->
-        <div class="lg:col-span-5 rounded-[2rem] bg-[#d4ff32] text-[#111114] p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-2xl">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-mono font-[800] uppercase tracking-wider bg-[#111114]/10 px-2.5 py-1 rounded-full inline-block mb-2">
-                VEREDICTO DE PISTA
-              </span>
-              <h3 class="font-[900] text-3xl sm:text-4xl tracking-tight leading-none text-[#111114]">
-                Cuidar atrás.<br>Atacar al final.
-              </h3>
-            </div>
-            <span class="w-10 h-10 rounded-full bg-[#111114] text-[#d4ff32] flex items-center justify-center font-bold text-lg shrink-0">
-              ↗
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-[800] uppercase">
-              <span>PESO DEL ÚLTIMO STINT (NOCHE 31°C)</span>
-              <span class="font-mono">60%</span>
-            </div>
-            <div class="h-2.5 w-full rounded-full bg-[#111114]/15 overflow-hidden">
-              <div class="h-full w-[60%] rounded-full bg-[#111114]"></div>
-            </div>
-          </div>
-
-          <p class="text-xs sm:text-sm font-[600] text-[#111114]/85 leading-snug">
-            Quien proteja la goma trasera en el calor inicial de Yas Marina llega con ventaja real cuando baja la temperatura.
-          </p>
+        <!-- MINI ÍNDICE DE TITULARES DE BOX (UBICADO EN EL CÍRCULO ROJO A LA IZQUIERDA) -->
+        <div id="crossoverIndexList" class="hidden lg:flex flex-col gap-2.5 w-48 shrink-0 text-left border-l border-white/10 pl-4 z-30">
+          <button type="button" onclick="focusCrossoverCard(0)" data-cidx="0" class="crossover-idx-btn text-left text-xs font-[800] text-[#d4ff32] transition-all">01 · Último Stint</button>
+          <button type="button" onclick="focusCrossoverCard(1)" data-cidx="1" class="crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all">02 · Estrategia</button>
+          <button type="button" onclick="focusCrossoverCard(2)" data-cidx="2" class="crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all">03 · Red Bull Recta</button>
+          <button type="button" onclick="focusCrossoverCard(3)" data-cidx="3" class="crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all">04 · McLaren S3</button>
+          <button type="button" onclick="focusCrossoverCard(4)" data-cidx="4" class="crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all">05 · Frenada 4/5</button>
+          <button type="button" onclick="focusCrossoverCard(5)" data-cidx="5" class="crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all">06 · Safety Car</button>
         </div>
 
-        <!-- CARD 2 (BLANCA): HOJA DE RUTA DE LAS 58 VUELTAS (ESTILO PROJECT ROADMAP) -->
-        <div class="lg:col-span-7 rounded-[2rem] bg-[#F3F4F6] text-[#111114] p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-2xl">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-[900] text-2xl sm:text-3xl tracking-tight text-[#111114]">Hoja de Ruta · 58 Vueltas</h3>
-              <span class="text-xs text-[#111114]/60">estrategia nominal: 1 parada (C4 Medio → C3 Duro)</span>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#111114] text-white text-[10px] font-mono font-[800] uppercase shrink-0">
-              1 PARADA
-            </span>
-          </div>
+        <div class="flex-1 w-full">
+        <div id="crossover3DStage" class="relative w-full h-[220px] sm:h-[240px] flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing" style="perspective: 1200px;">
+          <div id="crossover3DCylinder" class="relative w-[250px] sm:w-[300px] h-[165px] sm:h-[180px]" style="transform-style: preserve-3d; transform: rotateY(0deg); transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);">
 
-          <div class="space-y-3 text-xs font-[700]">
-            <!-- Barra 1 -->
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] text-[#111114]/70">
-                <span>V1 – V16 · LARGADA AL SOL (42°C)</span>
-                <span class="font-mono text-[#111114]">C4 MEDIO</span>
+            <!-- CARA 1 (0°): PESO DEL ÚLTIMO STINT (60%) -->
+            <div onclick="focusCrossoverCard(0)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 text-white p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(0deg) translateZ(310px);">
+              <div class="flex-1 space-y-1.5">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#d4ff32] block">01 · ÚLTIMO STINT</span>
+                <p class="text-xs font-[600] text-white leading-snug">El 60% de la carrera se define de noche a 24°C.</p>
+                <div class="h-2 w-full rounded-full flex gap-0.5 overflow-hidden pt-0.5">
+                  <div class="h-full w-[60%] rounded-l-full bg-gradient-to-r from-[#d4ff32] to-[#A855F7]"></div>
+                  <div class="h-full w-[40%] rounded-r-full bg-white/15"></div>
+                </div>
               </div>
-              <div class="h-7 rounded-full bg-black/10 p-1 flex items-center">
-                <div class="h-full w-[32%] rounded-full bg-[#111114] text-white text-[10px] font-mono flex items-center px-3">Tracción S3</div>
+              <div class="w-16 h-16 rounded-full shrink-0 flex flex-col items-center justify-center bg-[radial-gradient(circle,#141519_48%,rgba(212,255,50,0.65)_85%,rgba(168,85,247,0.9)_100%)]">
+                <span class="font-[900] text-lg text-white leading-none">60%</span>
               </div>
             </div>
 
-            <!-- Barra 2 -->
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] text-[#111114]/70">
-                <span>V17 – V23 · VENTANA DE BOXES</span>
-                <span class="font-mono text-[#111114]">UNDERCUT</span>
+            <!-- CARA 2 (60°): ESTRATEGIA 1 PARADA -->
+            <div onclick="focusCrossoverCard(1)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#F3F4F6] text-[#111114] p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(60deg) translateZ(310px);">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#111114]/60">02 · ESTRATEGIA</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#111114] text-white text-[9px] font-[800]">1 PARADA</span>
               </div>
-              <div class="h-7 rounded-full bg-black/10 p-1 flex items-center">
-                <div class="h-full ml-[30%] w-[24%] rounded-full bg-[#d4ff32] text-[#111114] text-[10px] font-mono font-[900] flex items-center justify-center shadow-xs">Parada</div>
+              <div class="space-y-1.5 text-[10px] font-[700]">
+                <div class="flex items-center gap-2">
+                  <span class="w-14 text-[#111114]/70">V1–19</span>
+                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full w-[33%] rounded-full bg-[#111114]"></div></div>
+                  <span class="text-[9px]">C4</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-14 text-[#111114]/70">V20–26</span>
+                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[33%] w-[22%] rounded-full bg-[#d4ff32]"></div></div>
+                  <span class="text-[9px]">Pit</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-14 text-[#111114]/70">V27–58</span>
+                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[53%] w-[47%] rounded-full bg-[#778562]"></div></div>
+                  <span class="text-[9px]">C3</span>
+                </div>
               </div>
             </div>
 
-            <!-- Barra 3 -->
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] text-[#111114]/70">
-                <span>V24 – V58 · NOCHE EN YAS ISLAND (31°C)</span>
-                <span class="font-mono text-[#111114]">C3 DURO</span>
+            <!-- CARA 3 (120°): RED BULL EN RECTA -->
+            <div onclick="focusCrossoverCard(2)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(120deg) translateZ(310px);">
+              <div class="flex-1 space-y-1.5">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#FFA726] block">03 · VELOCIDAD RECTA</span>
+                <p class="text-xs font-[600] text-white leading-snug">Máxima velocidad punta en las rectas del Sector 2.</p>
               </div>
-              <div class="h-7 rounded-full bg-black/10 p-1 flex items-center">
-                <div class="h-full ml-[52%] w-[48%] rounded-full bg-[#778562] text-white text-[10px] font-mono flex items-center justify-center">Ritmo Final</div>
+              <div class="w-16 h-16 rounded-full shrink-0 border-2 border-[#FFA726] shadow-[0_0_16px_rgba(255,167,38,0.4)] flex flex-col items-center justify-center text-center">
+                <span class="text-[8px] font-[800] text-white/70">RED BULL</span>
+                <span class="text-xs font-[900] text-[#FFA726]">336 km/h</span>
               </div>
             </div>
+
+            <!-- CARA 4 (180°): MCLAREN EN SECTOR 3 -->
+            <div onclick="focusCrossoverCard(3)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(180deg) translateZ(310px);">
+              <div class="flex-1 space-y-1.5">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#d4ff32] block">04 · TRACCIÓN S3</span>
+                <p class="text-xs font-[600] text-white leading-snug">Mayor agarre mecánico saliendo del hotel en 2ª marcha.</p>
+              </div>
+              <div class="w-16 h-16 rounded-full shrink-0 border-2 border-[#d4ff32] shadow-[0_0_16px_rgba(212,255,50,0.4)] flex flex-col items-center justify-center text-center">
+                <span class="text-[8px] font-[800] text-white/70">MCLAREN</span>
+                <span class="text-xs font-[900] text-[#d4ff32]">+1.32</span>
+              </div>
+            </div>
+
+            <!-- CARA 5 (240°): FRENADA CRÍTICA CON ONDA LUMINOSA ESTILO REFERENCIA -->
+            <div onclick="focusCrossoverCard(4)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer overflow-hidden" style="transform: rotateY(240deg) translateZ(310px);">
+              <!-- Aura difuminada multicolor de fondo -->
+              <div class="absolute inset-x-4 bottom-3 h-16 bg-gradient-to-r from-blue-500/25 via-purple-500/25 to-amber-400/30 blur-xl pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#FFA726]">05 · FRENADA 4/5</span>
+                <span class="font-[900] text-sm text-white">1.2 <span class="text-[10px] text-[#d4ff32]">km DRS</span></span>
+              </div>
+              <!-- Gráfico de onda doble luminosa con línea punteada y puntos blancos -->
+              <svg viewBox="0 0 220 64" class="relative z-10 w-full h-16 overflow-visible">
+                <defs>
+                  <linearGradient id="waveGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="50%" stop-color="#C084FC" />
+                    <stop offset="100%" stop-color="#d4ff32" />
+                  </linearGradient>
+                  <linearGradient id="waveGradBot" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F59E0B" />
+                    <stop offset="50%" stop-color="#A855F7" />
+                    <stop offset="100%" stop-color="#34D399" />
+                  </linearGradient>
+                </defs>
+                <!-- Onda superior -->
+                <path d="M 10 34 C 45 34, 60 12, 85 12 C 110 12, 120 34, 145 20 C 170 8, 190 46, 210 26" fill="none" stroke="url(#waveGradTop)" stroke-width="1.5" opacity="0.8" />
+                <!-- Onda inferior -->
+                <path d="M 10 34 C 45 34, 60 54, 85 54 C 110 54, 120 32, 145 44 C 170 56, 190 18, 210 26" fill="none" stroke="url(#waveGradBot)" stroke-width="1.5" opacity="0.8" />
+                <!-- Línea punteada central con nodos -->
+                <path d="M 10 34 Q 55 20, 95 34 T 165 32 T 210 26" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="2 3" />
+                <circle cx="10" cy="34" r="2.2" fill="#FFFFFF" />
+                <circle cx="95" cy="34" r="2.2" fill="#FFFFFF" />
+                <circle cx="165" cy="32" r="2.2" fill="#FFFFFF" />
+                <circle cx="210" cy="26" r="2.5" fill="#d4ff32" />
+              </svg>
+              <p class="relative z-10 text-[10px] font-[500] text-white/75 leading-tight">
+                Curva 6 &amp; C9: máxima exigencia de frenos tras la recta doble DRS.
+              </p>
+            </div>
+
+            <!-- CARA 6 (300°): SAFETY CAR -->
+            <div onclick="focusCrossoverCard(5)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#d4ff32] text-[#111114] p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(300deg) translateZ(310px);">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#111114]/70">06 · SAFETY CAR</span>
+                <span class="font-[900] text-2xl text-[#111114] leading-none">38%</span>
+              </div>
+              <p class="text-xs font-[600] text-[#111114]/90 leading-snug">
+                Probabilidad histórica en Yas Marina: parar bajo neutralización ahorra 12s netos.
+              </p>
+            </div>
+
           </div>
         </div>
 
-        <!-- CARD 3 (OSCURA CON CURVA): VELOCIDAD VS TRACCIÓN (ESTILO EFFICIENCY +40%) -->
-        <div class="lg:col-span-6 rounded-[2rem] bg-[#16171B] border border-white/15 p-6 flex items-center justify-between gap-4 shadow-xl">
-          <div class="space-y-2">
-            <span class="text-[10px] font-mono uppercase text-white/50 block">DUELO DE ESTILOS</span>
-            <h4 class="font-[900] text-xl sm:text-2xl text-white leading-tight">
-              Red Bull en recta.<br>
-              <span class="text-[#d4ff32]">McLaren en Sector 3.</span>
-            </h4>
-            <p class="text-xs text-white/65 max-w-xs">
-              336 km/h en la recta DRS vs tracción limpia saliendo del hotel en 2ª marcha.
-            </p>
-          </div>
-          <div class="w-28 sm:w-36 shrink-0 flex flex-col items-end">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#d4ff32] text-[#111114] font-mono font-[900] text-[10px] mb-1">+1.32 pos</span>
-            <svg viewBox="0 0 120 60" class="w-full h-14 overflow-visible">
-              <path d="M 0 50 Q 30 48, 55 24 T 120 12" fill="none" stroke="#d4ff32" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="55" cy="24" r="4" fill="#111114" stroke="#d4ff32" stroke-width="2.5" />
-            </svg>
-          </div>
+        <!-- CONTROLES DEL CARRUSEL 3D -->
+        <div class="flex items-center justify-center gap-6 pt-5">
+          <button type="button" onclick="rotateCrossover3D(1)" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-[700] transition-colors">← anterior</button>
+          <button type="button" onclick="rotateCrossover3D(-1)" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-[700] transition-colors">siguiente →</button>
         </div>
-
-        <!-- CARD 4 (OSCURA CON PESTAÑA SUPERIOR): FRENADA CRÍTICA (ESTILO TASKELLO) -->
-        <div class="lg:col-span-6 rounded-[2rem] bg-[#16171B] border border-white/15 p-6 flex flex-col justify-between gap-3 shadow-xl relative overflow-hidden">
-          <div class="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl bg-[#FFA726]/20 text-[#FFA726] font-mono font-[900] text-[10px] uppercase">
-            FRENADA 4 / 5
-          </div>
-          <div class="space-y-1">
-            <span class="text-[10px] font-mono uppercase text-white/50 block">PUNTO DE SOBREPASO</span>
-            <h4 class="font-[900] text-xl sm:text-2xl text-white">Horquilla Curva 6 &amp; C9</h4>
-          </div>
-          <div class="flex items-end justify-between pt-2 border-t border-white/10">
-            <span class="text-xs text-white/70 max-w-xs">1.2 km de recta con doble DRS antes de clavar los frenos.</span>
-            <span class="font-mono font-[900] text-2xl text-white shrink-0">1.2 <span class="text-xs text-[#d4ff32]">km</span></span>
-          </div>
         </div>
-
       </div>
 
     </div>
@@ -3172,8 +3210,8 @@
     if (!grid) return;
 
     const allPilots = [...(typeof deck1Pilots !== 'undefined' ? deck1Pilots : []), ...(typeof deck2Pilots !== 'undefined' ? deck2Pilots : [])];
-    const favoredIds = ['verstappen', 'norris', 'colapinto', 'piastri'];
-    const neutralIds = ['leclerc', 'russell', 'sainz', 'antonelli', 'gasly', 'hulkenberg'];
+    const favoredIds = ['verstappen', 'norris', 'piastri', 'colapinto', 'sainz', 'albon', 'hadjar'];
+    const neutralIds = ['antonelli', 'russell', 'gasly', 'hulkenberg', 'bortoleto'];
 
     const groups = [
       {
@@ -3528,8 +3566,8 @@
     if (logo) logo.src = p.teamLogo;
     const team = document.getElementById('pilotTeam');
     if (team) team.textContent = p.team;
-    const favoredIds = ['verstappen', 'norris', 'colapinto', 'piastri'];
-    const neutralIds = ['leclerc', 'russell', 'sainz', 'antonelli', 'gasly', 'hulkenberg'];
+    const favoredIds = ['verstappen', 'norris', 'piastri', 'colapinto', 'sainz', 'albon', 'hadjar'];
+    const neutralIds = ['antonelli', 'russell', 'gasly', 'hulkenberg', 'bortoleto'];
     const pid = (p.id || p.name || '').toLowerCase();
     const abuCategory = favoredIds.some(k => pid.includes(k))
       ? 'BENEFICIADO'
@@ -3934,6 +3972,174 @@
 
   window.addEventListener('scroll', updateCrossoverSpineScroll, { passive: true });
   updateCrossoverSpineScroll();
+
+  // ========================================================
+  // ANIMACIÓN DE SCROLL: 02 / CLIMA (ARRANCA CENTRADO -> SE VA A LA IZQUIERDA -> APARECEN BOXES A LA DERECHA)
+  // ========================================================
+  function updateWeatherScrollChoreography() {
+    const section = document.getElementById('transition-weather');
+    const hookWrap = document.getElementById('weatherHookWrap');
+    const pressureBox = document.getElementById('pressure');
+    if (!section || !hookWrap || !pressureBox) return;
+
+    if (window.innerWidth < 1024) {
+      hookWrap.style.transform = '';
+      pressureBox.style.opacity = '1';
+      pressureBox.style.transform = '';
+      pressureBox.style.pointerEvents = 'auto';
+      return;
+    }
+
+    const rect = section.getBoundingClientRect();
+    const winH = window.innerHeight;
+    const maxScroll = rect.height - winH;
+    if (maxScroll <= 0) return;
+
+    const p = Math.max(0, Math.min(1, -rect.top / maxScroll));
+
+    // Fase 1 (0 -> 0.45): El hook arranca centrado (text-center) y al iniciar scroll (p > 0.03) se alinea suavemente a la izquierda
+    const phase1 = Math.min(1, p / 0.45);
+    const ease1 = 1 - Math.pow(1 - phase1, 3);
+    const shiftX = (1 - ease1) * 72;
+    hookWrap.style.transform = `translate3d(${shiftX.toFixed(2)}%, 0, 0)`;
+
+    const h2El = document.getElementById('weatherHookH2');
+    const pEl = document.getElementById('weatherHookP');
+    if (p > 0.03) {
+      hookWrap.classList.remove('text-center');
+      hookWrap.classList.add('text-left');
+      if (h2El) { h2El.classList.remove('items-center'); h2El.classList.add('items-start'); }
+      if (pEl) { pEl.classList.remove('mx-auto'); }
+    } else {
+      hookWrap.classList.remove('text-left');
+      hookWrap.classList.add('text-center');
+      if (h2El) { h2El.classList.remove('items-start'); h2El.classList.add('items-center'); }
+      if (pEl) { pEl.classList.add('mx-auto'); }
+    }
+
+    // Fase 2 (0.38 -> 0.72): Una vez alineado a la izquierda, aparecen los boxes de clima a la derecha
+    if (p < 0.38) {
+      pressureBox.style.opacity = '0';
+      pressureBox.style.transform = 'translate3d(40px, 0, 0)';
+      pressureBox.style.pointerEvents = 'none';
+    } else {
+      const phase2 = Math.min(1, (p - 0.38) / 0.34);
+      const ease2 = 1 - Math.pow(1 - phase2, 3);
+      pressureBox.style.opacity = ease2.toFixed(3);
+      pressureBox.style.transform = `translate3d(${((1 - ease2) * 40).toFixed(1)}px, 0, 0)`;
+      pressureBox.style.pointerEvents = phase2 > 0.5 ? 'auto' : 'none';
+    }
+  }
+
+  window.addEventListener('scroll', updateWeatherScrollChoreography, { passive: true });
+  window.addEventListener('resize', updateWeatherScrollChoreography, { passive: true });
+  updateWeatherScrollChoreography();
+
+  // ========================================================
+  // SLIDER COMPARATIVO DE FONDO SUTIL EN 03 / GEMELO CINEMÁTICO
+  // (Solo mueve el fondo de color y la línea láser; la data permanece fija)
+  // ========================================================
+  (function initSignalCompareSlider() {
+    const signalSection = document.getElementById('signal');
+    if (!signalSection) return;
+
+    let rafId = null;
+    function setComparePercent(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      signalSection.style.setProperty('--compare-x', clamped.toFixed(2) + '%');
+    }
+
+    signalSection.addEventListener('mousemove', (e) => {
+      const rect = signalSection.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => setComparePercent(pct));
+    });
+
+    signalSection.addEventListener('touchmove', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      const rect = signalSection.getBoundingClientRect();
+      const pct = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => setComparePercent(pct));
+    }, { passive: true });
+
+    signalSection.addEventListener('mouseleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      setComparePercent(50);
+    });
+  })();
+
+  // ========================================================
+  // CARRUSEL CILÍNDRICO 3D SUAVE EN 05 / EL CRUCE (6 CARAS A 60° + DRAG EN VIVO + MINI ÍNDICE)
+  // ========================================================
+  let crossoverAngle = 0;
+
+  function syncCrossoverIndex() {
+    const rawIdx = Math.round(-crossoverAngle / 60);
+    const activeIdx = ((rawIdx % 6) + 6) % 6;
+    document.querySelectorAll('.crossover-idx-btn').forEach((btn) => {
+      const idx = parseInt(btn.getAttribute('data-cidx'), 10);
+      if (idx === activeIdx) {
+        btn.className = 'crossover-idx-btn text-left text-xs font-[800] text-[#d4ff32] transition-all';
+      } else {
+        btn.className = 'crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all';
+      }
+    });
+  }
+
+  window.rotateCrossover3D = function(dir) {
+    crossoverAngle += dir * 60;
+    const cyl = document.getElementById('crossover3DCylinder');
+    if (cyl) {
+      cyl.style.transition = 'transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)';
+      cyl.style.transform = `rotateY(${crossoverAngle}deg)`;
+    }
+    syncCrossoverIndex();
+  };
+
+  window.focusCrossoverCard = function(idx) {
+    const target = -idx * 60;
+    crossoverAngle = target;
+    const cyl = document.getElementById('crossover3DCylinder');
+    if (cyl) {
+      cyl.style.transition = 'transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)';
+      cyl.style.transform = `rotateY(${crossoverAngle}deg)`;
+    }
+    syncCrossoverIndex();
+  };
+
+  (function initCrossover3DDrag() {
+    const stage = document.getElementById('crossover3DStage');
+    const cyl = document.getElementById('crossover3DCylinder');
+    if (!stage || !cyl) return;
+    let isDragging = false;
+    let startX = 0;
+    let baseAngle = 0;
+
+    stage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      baseAngle = crossoverAngle;
+      cyl.style.transition = 'none';
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      crossoverAngle = baseAngle + dx * 0.25;
+      cyl.style.transform = `rotateY(${crossoverAngle.toFixed(2)}deg)`;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      crossoverAngle = Math.round(crossoverAngle / 60) * 60;
+      cyl.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+      cyl.style.transform = `rotateY(${crossoverAngle}deg)`;
+      syncCrossoverIndex();
+    });
+  })();
 
 
   // ========================================================

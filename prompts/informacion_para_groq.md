@@ -177,11 +177,12 @@ Clasificación de los pilotos de la grilla según su consistencia cronométrica 
 * **Fecha y Horario:** Domingo 6 de diciembre de 2026, 17:00hs local (10:00hs ARG) — Carrera Crepuscular / Nocturna.
 * **Longitud y Distancia:** 5.281 km (58 vueltas — 306.183 km), 16 curvas.
 * **Familia:** Familia 1 — Stop-and-Go y Transición Crepuscular. Gemelos: Albert Park ($r = 0.812$), Red Bull Ring ($r = 0.795$), Montreal ($r = 0.788$).
-* **Condiciones Meteorológicas Confirmadas:**
-  * **Cielo:** Cielos despejados, jornada seca y soleada.
-  * **Temperatura Ambiente:** Máximas de **26°C – 28°C** de día, descendiendo a **19°C – 21°C** de noche.
-  * **Lluvia:** 0% (Seco absoluto).
-  * **Viento:** Suave a moderado (8 a 14 km/h).
+* **Condiciones Meteorológicas Confirmadas (Actualizadas):**
+  * **Cielo:** Soleado en la largada (10:00hs ARG / 17:00hs local), despejado o algo nuboso al caer la noche.
+  * **Temperatura Ambiente:** **26°C** en largada, bajando levemente hacia **24°C – 25°C** en carrera (Máx 28°C / Mín 21°C).
+  * **Lluvia:** **0%** (Seco absoluto).
+  * **Humedad:** **62%** | **Índice UV:** **0**.
+  * **Viento:** Del **noroeste a 19 km/h (12 mph)**.
 * **El Fenómeno Crítico: La Caída Térmica Crepuscular (Twilight Drop):**
   * La carrera arranca al atardecer con asfalto a 32°C–34°C y cae más de 8°C hasta los 24°C al anochecer.
   * Modifica drásticamente el balance del auto: quienes no ajusten el alerón delantero en pitstop sufrirán subviraje severo en el stint final.
