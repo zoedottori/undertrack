@@ -687,6 +687,7 @@
       color: #FFFFFF !important;
     }
 </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-canvas text-carbon antialiased selection:bg-carbon selection:text-pureWhite">
 
@@ -4146,5 +4147,185 @@
   // INICIALIZACIÓN
   // ========================================================
 </script>
+
+  <!-- ========================================================
+       MODAL DE INICIO DE SESIÓN VIDRIOSO (ESTILO REFERENCIA + SUPABASE AUTH)
+       ======================================================== -->
+  <div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/55 backdrop-blur-md transition-opacity duration-300 font-sans">
+    <div class="absolute inset-0 cursor-pointer" onclick="closeAuthModal()"></div>
+
+    <div class="relative z-10 w-full max-w-[400px] rounded-[2rem] bg-[#EFECE6]/90 backdrop-blur-2xl border border-white/60 shadow-[0_30px_90px_rgba(0,0,0,0.5)] p-7 sm:p-8 text-[#1C1A17] space-y-6">
+      
+      <!-- Top bar: Marca + Toggle Sign up / Log in -->
+      <div class="flex items-center justify-between text-xs font-[500]">
+        <span class="text-[#1C1A17]/55 tracking-tight font-[700]">UNDERTRACK</span>
+        <button type="button" id="authModeToggleBtn" onclick="toggleAuthMode()" class="text-[#1C1A17] font-[700] hover:opacity-70 transition-opacity">
+          Sign up
+        </button>
+      </div>
+
+      <!-- Título principal -->
+      <div class="flex items-center justify-between">
+        <h3 id="authTitle" class="text-3xl font-[400] tracking-tight text-[#1C1A17]">Log in</h3>
+        <button type="button" onclick="closeAuthModal()" class="w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-xs text-[#1C1A17]/60">✕</button>
+      </div>
+
+      <!-- Formulario (sin globos feos del navegador) -->
+      <form id="authForm" novalidate onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <!-- Input Email -->
+        <div class="flex items-center gap-3 bg-white/55 border border-white/70 rounded-full px-2.5 py-2 shadow-xs focus-within:bg-white/80 transition-colors">
+          <span class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs font-[700] text-[#1C1A17]/70 shrink-0">@</span>
+          <input id="authEmail" type="email" required placeholder="e-mail address" class="w-full bg-transparent text-xs sm:text-sm text-[#1C1A17] placeholder-[#1C1A17]/45 focus:outline-none pr-3">
+        </div>
+
+        <!-- Input Password -->
+        <div class="flex items-center gap-3 bg-white/55 border border-white/70 rounded-full px-2.5 py-2 shadow-xs focus-within:bg-white/80 transition-colors">
+          <span class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-xs text-[#1C1A17]/70 shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </span>
+          <input id="authPassword" type="password" required minlength="6" placeholder="password" class="w-full bg-transparent text-xs sm:text-sm text-[#1C1A17] placeholder-[#1C1A17]/45 focus:outline-none">
+          <button type="button" onclick="handleForgotPassword()" class="px-3 py-1 rounded-full bg-white/90 hover:bg-white text-[10px] font-[700] text-[#1C1A17] shadow-xs shrink-0 transition-colors">
+            I forgot
+          </button>
+        </div>
+
+        <!-- Mensaje de estado / error -->
+        <p id="authFeedback" class="text-[11px] font-[500] text-red-600 min-h-[16px] px-2 hidden"></p>
+
+        <!-- Pie del modal: texto + botón negro con flecha -->
+        <div class="flex items-center justify-between gap-4 pt-3">
+          <p class="text-[10px] leading-snug text-[#1C1A17]/55 max-w-[200px]">
+            Iniciá sesión para guardar y sincronizar tu historial de redacción con IA en la nube.
+          </p>
+          <button id="authSubmitBtn" type="submit" class="w-16 h-10 rounded-full bg-[#1C1A17] hover:bg-black text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0">
+            <span class="text-base font-[700]">›</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    // ========================================================
+    // SUPABASE AUTH & PROTECCIÓN DE ACCESO A REDACCIÓN
+    // ========================================================
+    const SUPABASE_URL = 'https://czajohbrtqsjvxwaakrk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_dDfdsNri4hKfZsvjfQ-f3g_7UNJxWTW';
+    const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    let authIsSignUp = false;
+
+    window.openAuthModal = function() {
+      const m = document.getElementById('authModal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    };
+
+    window.closeAuthModal = function() {
+      const m = document.getElementById('authModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    };
+
+    window.toggleAuthMode = function() {
+      authIsSignUp = !authIsSignUp;
+      document.getElementById('authTitle').textContent = authIsSignUp ? 'Sign up' : 'Log in';
+      document.getElementById('authModeToggleBtn').textContent = authIsSignUp ? 'Log in' : 'Sign up';
+      const fb = document.getElementById('authFeedback');
+      if (fb) fb.classList.add('hidden');
+    };
+
+    window.handleForgotPassword = async function() {
+      const email = document.getElementById('authEmail').value.trim();
+      const fb = document.getElementById('authFeedback');
+      if (!email) {
+        fb.textContent = 'Escribí tu e-mail arriba para enviarte el enlace de recuperación.';
+        fb.className = 'text-[11px] font-[500] text-amber-700 px-2 block';
+        return;
+      }
+      if (!sbClient) return;
+      const { error } = await sbClient.auth.resetPasswordForEmail(email);
+      if (error) {
+        fb.textContent = error.message;
+        fb.className = 'text-[11px] font-[500] text-red-600 px-2 block';
+      } else {
+        fb.textContent = 'Te enviamos un e-mail para restablecer tu contraseña.';
+        fb.className = 'text-[11px] font-[500] text-emerald-700 px-2 block';
+      }
+    };
+
+    window.handleAuthSubmit = async function(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const fb = document.getElementById('authFeedback');
+      const btn = document.getElementById('authSubmitBtn');
+
+      if (!email || !email.includes('@')) {
+        fb.textContent = 'Ingresá un e-mail válido.';
+        fb.className = 'text-[11px] font-[500] text-red-600 px-2 block';
+        return;
+      }
+      if (!password || password.length < 6) {
+        fb.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        fb.className = 'text-[11px] font-[500] text-red-600 px-2 block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin"></span>';
+      fb.classList.add('hidden');
+
+      let result;
+      if (authIsSignUp) {
+        result = await sbClient.auth.signUp({ email, password });
+      } else {
+        result = await sbClient.auth.signInWithPassword({ email, password });
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span class="text-base font-[700]">›</span>';
+
+      if (result.error) {
+        fb.textContent = result.error.message;
+        fb.className = 'text-[11px] font-[500] text-red-600 px-2 block';
+        return;
+      }
+
+      if (authIsSignUp && !result.data.session) {
+        fb.textContent = 'Cuenta creada. Revisá tu e-mail para confirmar o iniciá sesión.';
+        fb.className = 'text-[11px] font-[500] text-emerald-700 px-2 block';
+        return;
+      }
+
+      window.location.href = 'redaccion.html';
+    };
+
+    // Interceptar clics a redaccion.html o /redaccion para pedir login si no hay sesión
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href*="redaccion"]').forEach(link => {
+        link.addEventListener('click', async (e) => {
+          if (!sbClient) return;
+          e.preventDefault();
+          const { data } = await sbClient.auth.getSession();
+          if (data && data.session) {
+            window.location.href = 'redaccion.html';
+          } else {
+            openAuthModal();
+          }
+        });
+      });
+
+      if (new URLSearchParams(window.location.search).get('login') === '1') {
+        openAuthModal();
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1410,7 +1410,7 @@ REGLAS ESTRICTAS DE RESPUESTA:
       async function checkAuthAndLoadHistory() {
         const { data } = await sbClient.auth.getSession();
         if (!data || !data.session) {
-          window.location.href = 'index.html?login=1';
+          window.location.href = (window.location.hostname.includes('vercel.app') || window.location.pathname === '/redaccion') ? '/?login=1' : 'index.html?login=1';
           return;
         }
         currentUser = data.session.user;
