@@ -64,14 +64,54 @@
     }
 
     .toggle-pill {
-      background-color: #1C1A17;
+      position: relative;
+      background: linear-gradient(180deg, #161412 0%, #23201C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 9999px;
-      padding: 3px;
+      height: 32px;
       display: inline-flex;
       align-items: center;
       cursor: pointer;
       user-select: none;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(28, 26, 23, 0.14);
       transition: all 0.3s ease;
+    }
+    .toggle-thumb {
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: 57%;
+      height: calc(100% + 10px);
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(218, 209, 194, 0.78), rgba(186, 175, 156, 0.62));
+      backdrop-filter: blur(12px) saturate(120%);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      border: 1px solid rgba(255, 250, 242, 0.68);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 252, 246, 0.75),
+        inset 0 -2px 5px rgba(28, 26, 23, 0.18),
+        0 8px 20px rgba(28, 26, 23, 0.25);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .toggle-thumb::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 12px;
+      background-image: radial-gradient(rgba(28, 26, 23, 0.32) 1.1px, transparent 1.1px);
+      background-size: 4.5px 4.5px;
+    }
+    .toggle-pill.is-pirueta .toggle-thumb {
+      transform: translateX(84%);
+    }
+    .toggle-pill:not(.is-pirueta) .toggle-thumb::before {
+      left: auto;
+      right: 11px;
     }
 
     /* EFECTO MÁQUINA DE ESCRIBIR PARA LA VISTA PIRUETA */
@@ -98,6 +138,44 @@
       opacity: 1 !important;
       transform: translateY(0) !important;
     }
+
+    /* COTAS ARQUITECTÓNICAS EN HUECOS (REVELADAS AL FINALIZAR LA PIRUETA) */
+    .gap-measure {
+      position: relative;
+      vertical-align: middle;
+    }
+    .pirueta-ready .gap-measure {
+      border-bottom: 1px dashed rgba(28, 26, 23, 0.22);
+      cursor: crosshair;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .pirueta-ready .gap-measure:hover {
+      border-bottom: 1.5px solid #1C1A17;
+      background-color: rgba(212, 255, 50, 0.22);
+    }
+    .pirueta-ready .gap-measure::after {
+      content: attr(data-gap);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      background: #1C1A17;
+      color: #F4F2EE;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 30;
+    }
+    .pirueta-ready .gap-measure:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body class="bg-crema text-tinta antialiased">
@@ -106,11 +184,12 @@
        INTERRUPTOR MINIMALISTA ARRIBA A LA DERECHA (SIN NÚMEROS)
        ======================================================== -->
   <nav class="fixed top-6 right-6 sm:right-10 z-50 flex items-center gap-4">
-    <div id="switchPirueta" onclick="toggleVistaPirueta()" class="toggle-pill shadow-xs">
-      <span id="tabRacional" class="px-4 py-1.5 text-xs font-[800] rounded-full transition-all bg-crema text-tinta lowercase">
+    <div id="switchPirueta" onclick="toggleVistaPirueta()" class="toggle-pill w-[210px] px-1">
+      <div class="toggle-thumb"></div>
+      <span id="tabRacional" class="relative z-10 w-1/2 text-center py-1.5 text-[11px] font-[800] tracking-wide text-tinta transition-colors lowercase">
         racional
       </span>
-      <span id="tabPirueta" class="px-4 py-1.5 text-xs font-[500] text-tintaMuted rounded-full transition-all lowercase">
+      <span id="tabPirueta" class="relative z-10 w-1/2 text-center py-1.5 text-[11px] font-[500] tracking-wide text-[#F4F2EE]/65 transition-colors lowercase">
         pirueta
       </span>
     </div>
@@ -123,7 +202,7 @@
   <div class="w-full min-h-screen flex flex-col lg:flex-row">
     
     <!-- LATERAL IZQUIERDO: ÍNDICE ROTATIVO -->
-    <aside class="w-full lg:w-72 shrink-0 pl-6 sm:pl-10 pr-2 py-8 lg:py-16 sticky top-0 lg:h-screen flex flex-col justify-start z-30">
+    <aside id="racionalSidebar" class="w-full lg:w-72 shrink-0 pl-6 sm:pl-10 pr-2 py-8 lg:py-16 sticky top-0 lg:h-screen flex flex-col justify-start z-30">
       
       <div class="space-y-8">
         <div class="space-y-0.5">
@@ -697,23 +776,58 @@
          2. SONIDO DEL MOTOR CON EFECTO DOPPLER AL CRUZAR LA LÍNEA DE CUADROS (WEB AUDIO API)
          3. COLORES OFICIALES DE ESCUDERÍA EN TODOS LOS NOMBRES DE PILOTOS
          ======================================================== -->
-    <main id="vistaPirueta" class="hidden flex-1 w-full max-w-5xl px-6 sm:px-12 lg:px-16 py-12 sm:py-20 space-y-12 transition-opacity duration-500">
+    <main id="vistaPirueta" class="hidden flex-1 w-full max-w-5xl mx-auto px-6 sm:px-12 lg:px-16 py-12 sm:py-20 space-y-12 transition-opacity duration-500">
       
-      <!-- 1. SIMULADOR CINEMÁTICO EN TIEMPO REAL: RECTA PRINCIPAL DE INTERLAGOS -->
-      <!-- BOTÓN ÚNICO DE PLAY ANTES DE INICIAR LA PIRUETA -->
-      <div id="piruetaPlayGate" class="min-h-[60vh] flex flex-col items-center justify-center">
-        <button type="button" onclick="startPiruetaExperience()" class="group inline-flex items-center gap-3.5 px-6 py-3 rounded-full border border-[#111114]/20 bg-transparent hover:border-[#111114] hover:bg-[#111114]/5 text-[#111114] transition-all duration-300 cursor-pointer">
-          <svg class="w-11 h-4 text-[#111114] transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 64 20" fill="currentColor" aria-hidden="true">
-            <path d="M5 13.5h5.5a3.5 3.5 0 0 0 6.8 0h25.4a3.5 3.5 0 0 0 6.8 0H58c1.7 0 3-.9 3-2 0-.9-.9-1.6-2.2-1.8l-7.8-1-5.5-2.7c-1.8-.9-3.9-1.3-6-1.3H28.5L25 2.5h-4l2 2.2H13L9.5 1.5H5l1.8 4.2L4 7.5v4.2c0 1 .4 1.8 1 1.8Zm9 2a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm32.2 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z"/>
-          </svg>
-          <span class="text-[11px] font-[500] uppercase tracking-[0.22em]">play</span>
-        </button>
+      <!-- MINI INTRO + BOTÓN DE PLAY CON SILUETA OFICIAL Y HOOK DE QATAR -->
+      <div id="piruetaPlayGate" class="min-h-[76vh] flex flex-col items-center justify-center text-center space-y-12 max-w-xl mx-auto">
+        <div class="space-y-2">
+          <span class="text-[10px] font-[900] uppercase tracking-[0.22em] text-tintaMuted block">
+            gp de qatar · lusail · 29 nov 2026
+          </span>
+          <p class="text-xs sm:text-sm font-[300] text-tinta leading-relaxed">
+            estás por ver la llegada oficial de la última carrera sin gráficos, sin barras y sin tablas.
+          </p>
+        </div>
+
+        <div class="py-4">
+          <button type="button" onclick="startPiruetaExperience()" class="group relative inline-flex items-center justify-center w-48 sm:w-52 h-14 px-5 rounded-full cursor-pointer transition-all duration-300 hover:scale-[1.03] overflow-hidden" style="background: linear-gradient(145deg, rgba(255, 252, 247, 0.72), rgba(224, 216, 202, 0.45)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 10px 24px rgba(28, 26, 23, 0.08);" aria-label="Play">
+            <div class="relative w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1.5">
+              <img src="assets/pirueta%20y%20racional/otro.png" alt="Auto F1" class="w-36 sm:w-40 h-10 object-cover object-center select-none pointer-events-none" />
+              <span class="absolute inset-0 flex items-center justify-center pr-1.5 pt-2.5 text-[9px] font-[900] uppercase tracking-[0.24em] text-[#F4F2EE] pointer-events-none">
+                ▶ play
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div class="space-y-1.5 max-w-md mx-auto">
+          <p class="text-xs sm:text-sm font-[300] text-tintaSuave leading-relaxed">
+            verstappen quedó afuera del podio en qatar por <strong class="font-[900] text-tinta">1.237 segundos</strong>.
+          </p>
+          <p class="text-base sm:text-lg font-[900] text-tinta leading-snug pt-1">
+            ¿cuánto mide en la vida real una milésima de segundo?
+          </p>
+        </div>
       </div>
 
-      <div id="piruetaSimulatorWrap" class="hidden w-full">
+      <div id="piruetaSimulatorWrap" class="hidden w-full space-y-2">
+        <!-- CRONÓMETRO EN VIVO DE META -->
+        <div class="flex items-center justify-between text-[10px] font-[700] uppercase tracking-wider text-tintaMuted border-b border-cremaBorde pb-1.5">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 text-tinta">
+              <span class="w-1.5 h-1.5 rounded-full bg-accentRed animate-pulse"></span>
+              META LUSAIL · <span id="piruetaClock" class="font-mono">+00.000s</span>
+            </span>
+            <span id="piruetaLastFinisher" class="text-tintaMuted font-[600]">1° ANTONELLI</span>
+          </div>
+          <button type="button" onclick="skipPiruetaToEnd()" class="text-[10px] font-[700] uppercase tracking-wider text-tintaMuted hover:text-tinta transition-colors cursor-pointer">
+            saltar al final →
+          </button>
+        </div>
 
         <!-- PISTA TRANSPARENTE: ÚNICAMENTE LOS AUTOS PASANDO -->
         <div id="trackAsphalt" class="relative w-full h-20 sm:h-24 overflow-hidden flex items-center">
+          <div id="finishBeam" class="absolute top-2 bottom-2 w-[2px] bg-tinta/20 transition-shadow duration-200" style="left: 62%;"></div>
 
           <!-- AUTO DE F1 ANIMADO EN TIEMPO REAL -->
           <div id="f1CarWrap" class="absolute top-1/2 -translate-y-1/2 z-20 pointer-events-none transition-none" style="left: -160px;">
@@ -749,69 +863,101 @@
           en cualquier pantalla o transmisión de fórmula 1 tradicional, el tiempo se aplana en tablas de renglones idénticos de cuarenta píxeles.
         </p>
 
-        <!-- LAS PALABRAS SE EMPIEZAN A ALEJAR SIN EXPLICACIÓN PREVIA (CON COLORES DE ESCUDERÍA) -->
+        <!-- LAS PALABRAS SE EMPIEZAN A ALEJAR SIN EXPLICACIÓN PREVIA (GP QATAR 2026 + COTAS EN HOVER) -->
         <p id="piruetaStoryParagraph" class="text-xs sm:text-sm font-[400] text-tinta leading-loose">
-          cuando cayó la bandera a cuadros en las vegas, 
-          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #3671C6;" title="Red Bull Racing #1 · Líder (0.0 m)">verstappen</span>
-          <span class="inline-block w-10 sm:w-16"></span>
-          cruzó la meta adelante de 
-          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #FF8000;" title="McLaren F1 Team #4 · +0.639s (56.8 m)">norris</span>
-          <span class="inline-block w-14 sm:w-20"></span>
+          cuando cayó la bandera a cuadros en qatar, 
+          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #27F4D2;" title="Mercedes-AMG #12 · Ganador (0.0 m)">antonelli</span>
+          <span class="gap-measure inline-block w-80 sm:w-[680px]" data-gap="← 2.797,6 m · +31.476s →"></span>
+          cruzó la meta muy adelante de 
+          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #00A19B;" title="Mercedes-AMG #63 · +31.476s (2.797,6 m)">russell</span>
+          <span class="gap-measure inline-block w-20 sm:w-32" data-gap="← 137,0 m · +1.541s →"></span>
           que dejaba atrás a 
-          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #FF8000;" title="McLaren F1 Team #81 · +0.890s (79.1 m)">piastri</span>
-          <span class="inline-block w-16 sm:w-24"></span>
-          seguido por 
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #27F4D2;" title="Mercedes-AMG #12 · +1.045s (92.9 m)">antonelli</span>
-          <span class="inline-block w-6 sm:w-10"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #0090FF;" title="BWT Alpine #10 · +0.353s (31.4 m)">gasly</span>
-          <span class="inline-block w-44 sm:w-72"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #0090FF;" title="BWT Alpine #43 · +5.028s (446.9 m)">colapinto</span>
-          <span class="inline-block w-40 sm:w-64"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #E80020;" title="Scuderia Ferrari #44 · +4.840s (430.2 m)">hamilton</span>
-          <span class="inline-block w-3 sm:w-5"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #1868DB;" title="Williams Racing #55 · +0.143s (12.7 m)">sainz</span>
-          <span class="inline-block w-5 sm:w-8"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #00A19B;" title="Mercedes-AMG #63 · +0.254s (22.6 m)">russell</span>
-          <span class="inline-block w-36 sm:w-56"></span>
-          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #E80020;" title="Scuderia Ferrari #16 · +4.362s (387.7 m)">leclerc</span>
-          <span class="inline-block w-44 sm:w-72"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #52E252;" title="Stake Kick / Audi #27 · +5.166s (459.2 m)">hulkenberg</span>
-          <span class="inline-block w-48 sm:w-80"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #52E252;" title="Stake Kick / Audi #5 · +5.882s (522.8 m)">bortoleto</span>
-          <span class="inline-block w-4 sm:w-7"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #B6BABD;" title="Haas F1 Team #87 · +0.241s (21.4 m)">bearman</span>
-          <span class="inline-block w-56 sm:w-96"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #4466EE;" title="Racing Bulls #30 · +7.745s (688.4 m)">lawson</span>
-          <span class="inline-block w-64 sm:w-[440px]"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #4E78E8;" title="Red Bull Racing #6 · +9.900s (880.0 m)">hadjar</span>
-          <span class="inline-block w-20 sm:w-28"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #B6BABD;" title="Haas F1 Team #50 · +1.326s (117.9 m)">câmara</span>
-          <span class="inline-block w-80 sm:w-[620px]"></span>
-          <span class="driver-tag font-[500]" style="--team-color: #006F62;" title="Aston Martin #18 · +20.539s (1.825,7 m)">stroll</span>
-          <span class="inline-block w-28 sm:w-44"></span>
-          y <span class="driver-tag font-[500]" style="--team-color: #888888;" title="Cadillac / Bottas · +3.320s (295.1 m)">bottas</span>
-          <span class="inline-block w-32 sm:w-52"></span>
-          mientras el vacío del DNF dejaba fuera a 
-          <span class="driver-tag font-[500]" style="--team-color: #006F62;" title="Aston Martin #14 · DNF">alonso</span>, 
-          <span class="driver-tag font-[500]" style="--team-color: #4466EE;" title="Racing Bulls #41 · DNF">lindblad</span>, 
-          <span class="driver-tag font-[500]" style="--team-color: #888888;" title="Cadillac #11 · DNF">perez</span> y 
-          <span class="driver-tag font-[500]" style="--team-color: #1868DB;" title="Williams Racing #23 · DNF">albon</span>.
+          <span class="driver-tag font-[900] text-base sm:text-xl" style="--team-color: #FF8000;" title="McLaren F1 Team #81 · +33.017s (+1.541s)">piastri</span>
+          <span class="gap-measure inline-block w-16 sm:w-28" data-gap="← 109,9 m · +1.237s →"></span>
+          seguido de cerca por 
+          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #3671C6;" title="Red Bull Racing #3 · +34.254s (+1.237s)">verstappen</span>
+          <span class="gap-measure inline-block w-40 sm:w-64" data-gap="← 433,5 m · +4.877s →"></span>
+          y 
+          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #FF8000;" title="McLaren F1 Team #1 · +39.131s (+4.877s)">norris</span>
+          <span class="gap-measure inline-block w-72 sm:w-[540px]" data-gap="← 1.634,2 m · +18.387s →"></span>
+          hasta encontrar a 
+          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #E80020;" title="Scuderia Ferrari #44 · +57.518s (+18.387s)">hamilton</span>
+          <span class="gap-measure inline-block w-6 sm:w-10" data-gap="← 42,9 m · +0.483s →"></span>
+          pegado a 
+          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #E80020;" title="Scuderia Ferrari #16 · +58.001s (+0.483s)">leclerc</span>
+          <span class="gap-measure inline-block w-16 sm:w-28" data-gap="← 117,5 m · +1.322s →"></span>
+          y 
+          <span class="driver-tag font-[700] text-sm sm:text-base" style="--team-color: #4E78E8;" title="Red Bull Racing #6 · +59.323s (+1.322s)">hadjar</span>
+          <span class="gap-measure inline-block w-80 sm:w-[680px]" data-gap="← +1 vuelta (5.419 m) →"></span>
+          mientras una vuelta entera atrás cerraban 
+          <span class="driver-tag font-[500]" style="--team-color: #4466EE;" title="RB F1 Team #30 · +1 vuelta">lawson</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #52E252;" title="Audi #5 · +1 vuelta">bortoleto</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #B6BABD;" title="Haas #87 · +1 vuelta">bearman</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #52E252;" title="Audi #27 · +1 vuelta">hulkenberg</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #0090FF;" title="BWT Alpine #43 · +1 vuelta">colapinto</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #0090FF;" title="BWT Alpine #10 · +1 vuelta">gasly</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #1868DB;" title="Williams #55 · +1 vuelta">sainz</span> y 
+          <span class="driver-tag font-[500]" style="--team-color: #B6BABD;" title="Haas #51 · +1 vuelta">câmara</span>
+          <span class="gap-measure inline-block w-64 sm:w-[460px]" data-gap="← +2 vueltas →"></span>
+          seguidos a dos giros por 
+          <span class="driver-tag font-[500]" style="--team-color: #1868DB;" title="Williams #23 · +2 vueltas">albon</span> y 
+          <span class="driver-tag font-[500]" style="--team-color: #888888;" title="Cadillac #11 · +2 vueltas">perez</span>
+          <span class="gap-measure inline-block w-52 sm:w-80" data-gap="← +3 vueltas →"></span>
+          con 
+          <span class="driver-tag font-[500]" style="--team-color: #888888;" title="Cadillac #77 · +3 vueltas">bottas</span>
+          y el vacío del DNF de 
+          <span class="driver-tag font-[500]" style="--team-color: #006F62;" title="Aston Martin #14 · DNF (V34)">alonso</span>, 
+          <span class="driver-tag font-[500]" style="--team-color: #006F62;" title="Aston Martin #18 · DNF (V25)">stroll</span> y 
+          <span class="driver-tag font-[500]" style="--team-color: #4466EE;" title="RB #41 · DNF (V12)">lindblad</span>.
         </p>
 
         <!-- RECIÉN CUANDO TERMINA EL TEXTO SE EXPLICA POR QUÉ ESTÁN TAN SEPARADAS -->
-        <div class="pt-12 border-t border-cremaBorde space-y-4 max-w-2xl">
+        <div class="pt-12 border-t border-cremaBorde space-y-5 max-w-2xl">
           <p class="font-[900] text-tinta text-base sm:text-lg leading-snug">
             si te preguntás por qué estas palabras están tan separadas...
           </p>
           <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
-            lo que acabás de recorrer con los ojos no fue un error de maquetación: fue la <strong class="font-[900] text-tinta">distancia física real a la que estaban los 22 pilotos de fórmula 1</strong> al cruzar la línea de meta en la última carrera oficial de las vegas 2026.
+            lo que acabás de recorrer con los ojos no fue un error de maquetación: fue la <strong class="font-[900] text-tinta">distancia física real a la que estaban los 22 pilotos de fórmula 1</strong> al cruzar la línea de meta en el gp de qatar 2026 (lusail, 29 de noviembre). pasá el mouse por cualquiera de los huecos de arriba para medirlo.
           </p>
           <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
-            a 320 km/h en la recta principal, cada milésima de segundo (0.001s) equivale exactamente a <strong class="font-[900] text-tinta">8.8 centímetros de asfalto</strong> (el ancho exacto de una mano humana) y <strong class="font-[900] text-tinta">1 segundo a 88.88 metros</strong>.
+            a 320 km/h en la recta principal, cada milésima de segundo (0.001s) equivale exactamente a <strong class="font-[900] text-tinta">8.8 centímetros de asfalto</strong> y <strong class="font-[900] text-tinta">1 segundo a 88.88 metros</strong>. por eso, entre antonelli y russell viste un abismo de <strong class="font-[900] text-tinta">2.797,6 metros (+31.476s)</strong>; luego <strong class="font-[900] text-tinta">137 m</strong> a piastri, <strong class="font-[900] text-tinta">109,9 m</strong> a verstappen, <strong class="font-[900] text-tinta">433,5 m</strong> a norris, otro salto de <strong class="font-[900] text-tinta">1.634,2 metros (+18.387s)</strong> hasta hamilton —con leclerc pegado a <strong class="font-[900] text-tinta">42,9 m</strong> y hadjar a <strong class="font-[900] text-tinta">117,5 m</strong>—, antes de que el pelotón de colapinto quedara a una vuelta entera (<strong class="font-[900] text-tinta">5.419 m</strong>).
           </p>
-          <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
-            el espacio que viste entre verstappen y norris son los <strong class="font-[900] text-tinta">56.8 metros</strong> (+0.639s · 639 manos) que los separaban. entre norris y piastri hubo <strong class="font-[900] text-tinta">79.1 metros</strong> (+0.890s). entre piastri y antonelli <strong class="font-[900] text-tinta">92.9 metros</strong> (+1.045s) y entre antonelli y gasly apenas <strong class="font-[900] text-tinta">31.4 metros</strong> (+0.353s). después el pelotón se partió: <strong class="font-[900] text-tinta">446.9 metros</strong> hasta colapinto, <strong class="font-[900] text-tinta">430.2 metros</strong> hasta hamilton —con sainz a <strong class="font-[900] text-tinta">12.7 metros</strong> y russell a <strong class="font-[900] text-tinta">22.6 metros</strong>—, luego <strong class="font-[900] text-tinta">387.7 m</strong> a leclerc, <strong class="font-[900] text-tinta">459.2 m</strong> a hulkenberg, <strong class="font-[900] text-tinta">522.8 m</strong> a bortoleto (con bearman pegado a <strong class="font-[900] text-tinta">21.4 m</strong>), <strong class="font-[900] text-tinta">688.4 m</strong> a lawson, <strong class="font-[900] text-tinta">880.0 m</strong> a hadjar, <strong class="font-[900] text-tinta">117.9 m</strong> a câmara, y un abismo de <strong class="font-[900] text-tinta">1.825,7 metros (1.8 km)</strong> hasta stroll antes de cerrar con bottas a <strong class="font-[900] text-tinta">295.1 metros</strong> y el vacío del DNF de alonso, lindblad, perez y albon.
-          </p>
+
+          <!-- REGLA FÍSICA DE 8.8 CM (0.001s A 320 KM/H) -->
+          <div class="py-3 space-y-2">
+            <div class="border-b-2 border-tinta relative flex justify-between items-end pb-1" style="width: 8.8cm; max-width: 100%;">
+              <span class="w-[1.5px] h-3 bg-tinta inline-block"></span>
+              <span class="w-[1px] h-1.5 bg-tinta/40 inline-block"></span>
+              <span class="w-[1px] h-2 bg-tinta/60 inline-block"></span>
+              <span class="w-[1px] h-1.5 bg-tinta/40 inline-block"></span>
+              <span class="w-[1px] h-2 bg-tinta/60 inline-block"></span>
+              <span class="w-[1px] h-1.5 bg-tinta/40 inline-block"></span>
+              <span class="w-[1px] h-2 bg-tinta/60 inline-block"></span>
+              <span class="w-[1px] h-1.5 bg-tinta/40 inline-block"></span>
+              <span class="w-[1.5px] h-3 bg-tinta inline-block"></span>
+            </div>
+            <p class="text-[10px] font-[700] uppercase tracking-wider text-tintaMuted">
+              regla real 1:1 · 8.8 cm = lo que recorre un f1 en 0.001s a 320 km/h
+            </p>
+          </div>
+
+          <!-- CONTRASTE: TABLA TRADICIONAL DE TV (40px) VS DISTANCIA REAL -->
+          <div class="pt-2 space-y-3">
+            <button type="button" onclick="toggleTvTableContrast()" id="btnTvContrast" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-tinta/25 hover:border-tinta text-[11px] font-[700] uppercase tracking-wider text-tinta transition-colors cursor-pointer">
+              <span>ver como tabla de tv tradicional (40px)</span>
+            </button>
+            <div id="tvContrastTable" class="hidden border border-cremaBorde rounded-2xl overflow-hidden bg-pureWhite/60 max-w-md">
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">1. ANTONELLI</span><span class="font-mono text-tintaMuted">1:23:58.209</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">2. RUSSELL</span><span class="font-mono text-tintaMuted">+31.476s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">3. PIASTRI</span><span class="font-mono text-tintaMuted">+33.017s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">4. VERSTAPPEN</span><span class="font-mono text-tintaMuted">+34.254s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">5. NORRIS</span><span class="font-mono text-tintaMuted">+39.131s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">6. HAMILTON</span><span class="font-mono text-tintaMuted">+57.518s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between border-b border-cremaBorde text-xs"><span class="font-[700]">7. LECLERC</span><span class="font-mono text-tintaMuted">+58.001s</span></div>
+              <div class="h-10 px-4 flex items-center justify-between text-xs"><span class="font-[700]">13. COLAPINTO</span><span class="font-mono text-tintaMuted">+1 VUELTA</span></div>
+            </div>
+          </div>
+
           <p class="text-xs sm:text-[13px] font-[500] text-tinta border-l-2 border-tinta pl-4 py-1 leading-relaxed">
             el diseño no necesitó dibujar un gráfico con barras de colores: hizo que el propio texto sienta físicamente la soledad del líder y el abismo de metros que hay detrás de cada milésima de segundo en la pista.
           </p>
@@ -1046,25 +1192,19 @@
       const finishX = trackWidth * 0.62;
       const endX = trackWidth + 160;
 
-      const vegasCars = [
-        { name: 'VER', dt: 0, color: '#3671C6' },
-        { name: 'NOR', dt: 0.639, color: '#FF8000' },
-        { name: 'PIA', dt: 0.890, color: '#FF8000' },
-        { name: 'ANT', dt: 1.045, color: '#27F4D2' },
-        { name: 'GAS', dt: 0.353, color: '#0090FF' },
-        { name: 'COL', dt: 5.028, color: '#0090FF' },
-        { name: 'HAM', dt: 4.840, color: '#E80020' },
-        { name: 'SAI', dt: 0.143, color: '#1868DB' },
-        { name: 'RUS', dt: 0.254, color: '#00A19B' },
-        { name: 'LEC', dt: 4.362, color: '#E80020' },
-        { name: 'HUL', dt: 5.166, color: '#52E252' },
-        { name: 'BOR', dt: 5.882, color: '#52E252' },
-        { name: 'BEA', dt: 0.241, color: '#B6BABD' },
-        { name: 'LAW', dt: 7.745, color: '#4466EE' },
-        { name: 'HAD', dt: 9.900, color: '#4E78E8' },
-        { name: 'CAM', dt: 1.326, color: '#B6BABD' },
-        { name: 'STR', dt: 20.539, color: '#006F62' },
-        { name: 'BOT', dt: 3.320, color: '#888888' }
+      const qatarCars = [
+        { pos: 1, name: 'ANTONELLI', gapText: '+00.000s', raceSec: 0, color: '#27F4D2' },
+        { pos: 2, name: 'RUSSELL', gapText: '+31.476s', raceSec: 31.476, color: '#00A19B' },
+        { pos: 3, name: 'PIASTRI', gapText: '+33.017s', raceSec: 33.017, color: '#FF8000' },
+        { pos: 4, name: 'VERSTAPPEN', gapText: '+34.254s', raceSec: 34.254, color: '#3671C6' },
+        { pos: 5, name: 'NORRIS', gapText: '+39.131s', raceSec: 39.131, color: '#FF8000' },
+        { pos: 6, name: 'HAMILTON', gapText: '+57.518s', raceSec: 57.518, color: '#E80020' },
+        { pos: 7, name: 'LECLERC', gapText: '+58.001s', raceSec: 58.001, color: '#E80020' },
+        { pos: 8, name: 'HADJAR', gapText: '+59.323s', raceSec: 59.323, color: '#4E78E8' },
+        { pos: 9, name: 'LAWSON', gapText: '+1 VUELTA', raceSec: 64.0, color: '#4466EE' },
+        { pos: 13, name: 'COLAPINTO', gapText: '+1 VUELTA', raceSec: 65.2, color: '#0090FF' },
+        { pos: 17, name: 'ALBON', gapText: '+2 VUELTAS', raceSec: 69.5, color: '#1868DB' },
+        { pos: 19, name: 'BOTTAS', gapText: '+3 VUELTAS', raceSec: 73.0, color: '#888888' }
       ];
 
       function animarPaso(color) {
@@ -1078,7 +1218,7 @@
         track.appendChild(clone);
 
         const t0 = performance.now();
-        const dur = 1100;
+        const dur = 1000;
         let flashed = false;
 
         function step(now) {
@@ -1098,18 +1238,60 @@
         requestAnimationFrame(step);
       }
 
-      let accMs = 0;
-      vegasCars.forEach((c, idx) => {
-        accMs += c.dt * 1000;
+      const clockEl = document.getElementById('piruetaClock');
+      const finisherEl = document.getElementById('piruetaLastFinisher');
+      const speedScale = 0.16; // Comprime los 60s reales a ~11s manteniendo el peso dramático del hueco de 31.4s
+      const startClock = performance.now();
+
+      if (window.piruetaClockRaf) cancelAnimationFrame(window.piruetaClockRaf);
+      function tickClock(now) {
+        if (!carRunning) return;
+        const elapsedReal = ((now - startClock) / 1000) / speedScale;
+        if (clockEl && elapsedReal <= 60) {
+          clockEl.textContent = '+' + elapsedReal.toFixed(3).padStart(6, '0') + 's';
+        }
+        window.piruetaClockRaf = requestAnimationFrame(tickClock);
+      }
+      window.piruetaClockRaf = requestAnimationFrame(tickClock);
+
+      qatarCars.forEach((c, idx) => {
+        const delayMs = c.raceSec * 1000 * speedScale;
         const tid = setTimeout(() => {
           if (idx === 0) { initF1Audio(); playF1FlybySound(); }
           animarPaso(c.color);
-          if (idx === vegasCars.length - 1) {
-            setTimeout(() => { carRunning = false; }, 1200);
+          if (finisherEl) finisherEl.textContent = `${c.pos}° ${c.name} · ${c.gapText}`;
+          if (idx === qatarCars.length - 1) {
+            setTimeout(() => {
+              carRunning = false;
+              if (clockEl) clockEl.textContent = '+3 VUELTAS';
+            }, 1100);
           }
-        }, accMs);
+        }, delayMs);
         vegasCarTimeouts.push(tid);
       });
+    }
+
+    function skipPiruetaToEnd() {
+      const pStory = document.getElementById('piruetaStoryParagraph');
+      if (pStory && typeof pStory.onclick === 'function') pStory.onclick();
+      carRunning = false;
+      vegasCarTimeouts.forEach(t => clearTimeout(t));
+      vegasCarTimeouts = [];
+      const clockEl = document.getElementById('piruetaClock');
+      const finisherEl = document.getElementById('piruetaLastFinisher');
+      if (clockEl) clockEl.textContent = 'FINAL OFICIAL';
+      if (finisherEl) finisherEl.textContent = '22 PILOTOS · QATAR 2026';
+    }
+
+    function toggleTvTableContrast() {
+      const tbl = document.getElementById('tvContrastTable');
+      const btn = document.getElementById('btnTvContrast');
+      if (!tbl || !btn) return;
+      const isHidden = tbl.classList.contains('hidden');
+      tbl.classList.toggle('hidden');
+      btn.querySelector('span').textContent = isHidden
+        ? 'ocultar tabla tradicional (40px)'
+        : 'ver como tabla de tv tradicional (40px)';
     }
 
     // ANIMACIÓN DE MÁQUINA DE ESCRIBIR PARA EL PÁRRAFO DE LA PIRUETA
@@ -1244,18 +1426,22 @@
       enModoPirueta = !enModoPirueta;
       const vistaRacional = document.getElementById('vistaRacional');
       const vistaPirueta = document.getElementById('vistaPirueta');
+      const sidebar = document.getElementById('racionalSidebar');
+      const switchPill = document.getElementById('switchPirueta');
       const tabRacional = document.getElementById('tabRacional');
       const tabPirueta = document.getElementById('tabPirueta');
 
       if (enModoPirueta) {
         vistaRacional.classList.add('hidden');
+        if (sidebar) sidebar.classList.add('hidden');
         vistaPirueta.classList.remove('hidden');
+        if (switchPill) switchPill.classList.add('is-pirueta');
         
-        tabRacional.classList.remove('bg-crema', 'text-tinta', 'font-[800]');
-        tabRacional.classList.add('text-tintaMuted', 'font-[500]');
+        tabRacional.classList.remove('text-tinta', 'font-[800]');
+        tabRacional.classList.add('text-[#F4F2EE]/65', 'font-[500]');
         
-        tabPirueta.classList.add('bg-crema', 'text-tinta', 'font-[800]');
-        tabPirueta.classList.remove('text-tintaMuted', 'font-[500]');
+        tabPirueta.classList.add('text-tinta', 'font-[800]');
+        tabPirueta.classList.remove('text-[#F4F2EE]/65', 'font-[500]');
         
         window.scrollTo({ top: 0, behavior: 'smooth' });
         
@@ -1273,18 +1459,22 @@
         }
         if (piruetaOriginalParagraphHTML) {
           const pStory = document.getElementById('piruetaStoryParagraph');
-          if (pStory) pStory.classList.remove('pirueta-ready');
-        pStory.innerHTML = piruetaOriginalParagraphHTML;
+          if (pStory) {
+            pStory.classList.remove('pirueta-ready');
+            pStory.innerHTML = piruetaOriginalParagraphHTML;
+          }
         }
 
         vistaPirueta.classList.add('hidden');
+        if (sidebar) sidebar.classList.remove('hidden');
         vistaRacional.classList.remove('hidden');
+        if (switchPill) switchPill.classList.remove('is-pirueta');
         
-        tabRacional.classList.add('bg-crema', 'text-tinta', 'font-[800]');
-        tabRacional.classList.remove('text-tintaMuted', 'font-[500]');
+        tabRacional.classList.add('text-tinta', 'font-[800]');
+        tabRacional.classList.remove('text-[#F4F2EE]/65', 'font-[500]');
         
-        tabPirueta.classList.remove('bg-crema', 'text-tinta', 'font-[800]');
-        tabPirueta.classList.add('text-tintaMuted', 'font-[500]');
+        tabPirueta.classList.remove('text-tinta', 'font-[800]');
+        tabPirueta.classList.add('text-[#F4F2EE]/65', 'font-[500]');
       }
     }
   </script>

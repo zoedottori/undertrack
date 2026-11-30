@@ -151,25 +151,20 @@ Clasificación de los pilotos de la grilla según su consistencia cronométrica 
 
 ---
 
-### RONDA 23: GP de Qatar — Lusail International Circuit *(PRÓXIMA CARRERA — Domingo 29 de Noviembre)*
+### RONDA 23: GP de Qatar — Lusail International Circuit *(COMPLETADA — Domingo 29 de Noviembre)*
 * **Fecha y Horario:** Domingo 29 de noviembre de 2026, 20:00hs local (14:00hs ARG) — Carrera Nocturna.
 * **Longitud y Distancia:** 5.419 km (57 vueltas — 308.611 km), 16 curvas (10 a derecha, 6 a izquierda).
 * **Familia:** Familia 0 — Carga Lateral Extrema y Estrés de Neumáticos. Gemelos: Silverstone ($r = 0.828$), Suzuka ($r = 0.815$), Barcelona ($r = 0.804$).
-* **Condiciones Meteorológicas Confirmadas:**
-  * **Cielo:** Parcialmente soleado de día, nubosidad variable de noche. Jornada seca.
-  * **Temperatura Ambiente:** Máxima diurna de 28°C; desciende a **18°C – 21°C** en horario de carrera (20:00hs).
-  * **Temperatura de Pista Estimada:** **24°C a 27°C** (asfalto templado).
-  * **Humedad Relativa:** ~62% promedio diario (53% a 66% en franja nocturna).
-  * **Viento:** Suave del Norte (~11 km/h / 7 mph) rotando a Este/Sureste (2 a 5 mph) por la noche.
-  * **Lluvia:** 0% a 10% (prácticamente nula).
-* **El Fenómeno Crítico: Cizallamiento y Pianos Piramidales (Lateral Stress):**
-  * Lusail es una pista de fuerzas G laterales continuas (>5.0G en el triple vértice de Curvas 12-13-14).
-  * Asfalto con máxima abrasión (5/5) y pianos agresivos que amenazan la integridad de la carcasa del neumático delantero izquierdo.
-* **Proyecciones Clave para la Carrera:**
-  1. **McLaren (Favorito Absoluto):** En trazados de alta carga lateral (gemelo Silverstone), el MCL38 es la referencia. Norris y Piastri cuentan con la mayor velocidad de paso por curva en apoyo prolongado.
-  2. **Red Bull:** Verstappen peleará en la recta y frenada de Curva 1, pero sufrirá mayor degradación en el Sector 2 y 3 frente al downforce de McLaren.
-  3. **Estrategia Obligatoria:** Mínimo **2 a 3 paradas** por degradación estructural de Pirelli.
-  4. **Franco Colapinto (Alpine #43):** Tras el podio moral de Las Vegas (P6), Lusail pondrá a prueba la carga vertical del Alpine. La meta de Franco es defenderse con consistencia ($1.19\text{s}$) para pelear la zona de puntos bajos (**P8 a P11**).
+* **Pronóstico UNDERTRACK:** McLaren favorito por carga lateral y estrategia obligatoria de 2 a 3 paradas por estrés de carcasa; pista templada (24°C–27°C) ideal para consistencia.
+* **Resultado Real Oficial (29 de Noviembre 2026):**
+  1. 🥇 Andrea Kimi Antonelli (Mercedes #12) — Ganador en 1:23:58.209 (25 pts + Récord de vuelta).
+  2. 🥈 George Russell (Mercedes #63) — a +31.476s (18 pts).
+  3. 🥉 Oscar Piastri (McLaren #81) — a +33.017s (15 pts).
+  * 4° Max Verstappen (Red Bull #3) a +34.254s | 5° Lando Norris (McLaren #1) a +39.131s | 6° Lewis Hamilton (Ferrari #44) a +57.518s | 7° Charles Leclerc (Ferrari #16) a +58.001s | 8° Isack Hadjar (Red Bull #6) a +59.323s.
+  * +1 Vuelta: 9° Liam Lawson (RB) | 10° Gabriel Bortoleto (Audi) | 11° Oliver Bearman (Haas) | 12° Nico Hülkenberg (Audi) | **13° Franco Colapinto (Alpine #43)** | 14° Pierre Gasly (Alpine) | 15° Carlos Sainz (Williams) | 16° Rafael Câmara (Haas).
+  * +2 Vueltas: 17° Alexander Albon (Williams) | 18° Sergio Pérez (Cadillac). | +3 Vueltas: 19° Valtteri Bottas (Cadillac).
+  * Abandonos (DNF): Fernando Alonso (Aston Martin, V34 batería), Lance Stroll (Aston Martin, V25), Arvid Lindblad (RB, V12 daños).
+* **Validación UNDERTRACK:** **Dominio histórico de Mercedes** (1-2 con Antonelli sacando 31.476s —2,8 km reales— a Russell y 33s a Piastri). McLaren cumplió en el podio (Piastri P3, Norris P5), mientras Alpine sufrió la carga lateral quedando a 1 vuelta (Colapinto P13, Gasly P14).
 
 ---
 
