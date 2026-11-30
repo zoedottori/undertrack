@@ -701,21 +701,21 @@
       
       <!-- Marca: RONDA 24 en mayúscula completa -->
       <a href="#" class="flex items-baseline gap-1.5 group">
-        <span class="logo-title font-[900] text-sm tracking-tighter uppercase text-carbon transition-colors">undertrack</span>
-        <span class="logo-sub font-[700] text-xs text-muted uppercase tracking-wider transition-colors">/ RONDA 24</span>
+        <span class="logo-title font-[900] text-[15px] tracking-tighter uppercase text-carbon transition-colors">undertrack</span>
+        <span class="logo-sub font-[700] text-[13px] text-muted uppercase tracking-wider transition-colors">/ RONDA 24</span>
       </a>
 
       <!-- Navegación con la nomenclatura y orden preferido -->
-      <nav class="hidden sm:flex items-center gap-5 md:gap-6 text-xs font-[500] tracking-tight">
-        <a href="#surface" id="nav-surface" class="nav-link text-muted hover:text-carbon transition-colors">superficie</a>
-        <a href="#transition-weather" id="nav-pressure" class="nav-link text-muted hover:text-carbon transition-colors">clima</a>
-        <a href="#signal" id="nav-signal" class="nav-link text-muted hover:text-carbon transition-colors">gemelo</a>
-        <a href="#helmet" id="nav-helmet" class="nav-link text-muted hover:text-carbon transition-colors">pilotos</a>
-        <a href="#crossover" id="nav-crossover" class="nav-link text-muted hover:text-carbon transition-colors">el cruce</a>
+      <nav class="hidden sm:flex items-center gap-5 md:gap-6 text-[13px] font-[500] tracking-tight">
+        <a href="#surface" id="nav-surface" class="nav-link text-muted hover:text-carbon hover:font-[700] transition-all">superficie</a>
+        <a href="#transition-weather" id="nav-pressure" class="nav-link text-muted hover:text-carbon hover:font-[700] transition-all">clima</a>
+        <a href="#signal" id="nav-signal" class="nav-link text-muted hover:text-carbon hover:font-[700] transition-all">gemelo</a>
+        <a href="#helmet" id="nav-helmet" class="nav-link text-muted hover:text-carbon hover:font-[700] transition-all">pilotos</a>
+        <a href="#crossover" id="nav-crossover" class="nav-link text-muted hover:text-carbon hover:font-[700] transition-all">el cruce</a>
       </nav>
 
       <!-- Botón Redacción (Página Independiente) -->
-      <a href="redaccion.html" class="desk-cta px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-carbon text-pureWhite text-[11px] sm:text-xs font-[700] tracking-tight hover:bg-zinc-800 transition-colors duration-200 shrink-0 flex items-center gap-1.5">
+      <a href="redaccion.html" class="desk-cta px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-carbon text-pureWhite text-xs sm:text-[13px] font-[700] tracking-tight hover:bg-zinc-800 transition-colors duration-200 shrink-0 flex items-center gap-1.5">
         <span>redacción</span>
         <span class="text-[#d4ff32]">_</span>
       </a>
@@ -730,9 +730,9 @@
        ======================================================== -->
   <div class="relative w-full bg-pureWhite">
     
-    <!-- CONTENEDOR DEL VIDEO DE PORTADA COSMOS.MP4 (ENCUADRE RESPONSIVE CELULAR & DESKTOP) -->
+    <!-- CONTENEDOR DEL VIDEO DE PORTADA VIDEO_FONDO_HOOK.MOV (ENCUADRE RESPONSIVE CELULAR & DESKTOP) -->
     <div class="relative w-full h-[100dvh] lg:h-screen overflow-hidden bg-[#0A0A0C]">
-      <video src="assets/fondos/cosmos.mp4" autoplay loop muted playsinline preload="auto"
+      <video src="assets/fondos/video_fondo_hook.mov" autoplay loop muted playsinline preload="auto"
              class="absolute inset-0 w-full h-full object-cover object-center opacity-45 brightness-75 select-none pointer-events-none"></video>
       <!-- Capa de oscurecimiento general para máximo contraste del timer -->
       <div class="absolute inset-0 bg-black/45 pointer-events-none z-[5]"></div>
@@ -821,8 +821,8 @@
 
           </div>
 
-          <!-- Pie del Hook: Título editorial + Frase en minúscula -->
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2 shrink-0">
+          <!-- Pie del Hook: Título editorial + Frase en minúscula + Mini flecha scroll -->
+          <div class="flex flex-row items-end justify-between gap-6 pt-2 shrink-0">
             <div class="max-w-xl space-y-2">
               <h1 class="font-[300] text-2xl sm:text-4xl md:text-5xl text-white uppercase leading-[1.08] tracking-tight">
                 ANTES DE LA LARGADA, <br>
@@ -836,6 +836,12 @@
                 descubrí los patrones que pueden anticipar lo que viene.
               </p>
             </div>
+
+            <!-- Mini flecha hacia abajo en la parte inferior derecha -->
+            <a href="#transition" aria-label="Bajar a la siguiente pantalla"
+               class="text-white/60 hover:text-white transition-colors text-lg sm:text-xl font-[300] animate-bounce select-none pb-1 shrink-0">
+              ↓
+            </a>
           </div>
 
         </div>
@@ -850,9 +856,9 @@
       <!-- CONTENEDOR STICKY: MANTIENE LA PANTALLA EN BLANCO TOTAL MIENTRAS SE SCROLLEA LA ETAPA -->
       <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden px-6 sm:px-12 bg-pureWhite pt-20 sm:pt-28 pb-12">
         
-        <!-- FONDO SUTIL PARA "NO ES SOLO VELOCIDAD" (SOLO VISIBLE EN CAPA 2, PREDOMINA EL BLANCO) -->
+        <!-- FONDO SUTIL PARA "ES GEOMETRÍA Y FÍSICA" (SOLO VISIBLE EN CAPA 2, PREDOMINA EL BLANCO) -->
         <div id="transNoVelocidadBg" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300 select-none">
-          <img src="assets/fondos/no es velocidad.webp" alt="" class="w-full h-full object-cover object-center opacity-[0.08] select-none pointer-events-none">
+          <img src="assets/fondos/es geomteria.jpeg" alt="" class="w-full h-full object-cover object-center opacity-[0.08] select-none pointer-events-none">
         </div>
 
         <!-- CAPA 1: LA PREGUNTA CINÉTICA CON EL SCROLL (FONDO BLANCO PURO) -->
@@ -869,17 +875,16 @@
         <!-- CAPA 2: TEXTO EDITORIAL COMPLEMENTARIO (JERARQUÍA TIPOGRÁFICA DOMINANTE) -->
         <div id="transSecondaryWrap" class="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-8 opacity-0 will-change-transform pointer-events-none transition-all duration-300 my-auto">
           
-          <!-- Frase cinética con tachado en gris claro y tipografía aumentada -->
-          <div class="py-2 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-2xl sm:text-4xl md:text-5xl font-[900] tracking-tight">
-            <span class="text-neutral-400 line-through decoration-neutral-400/75 decoration-3 sm:decoration-4">no es solo velocidad</span>
-            <span class="text-neutral-400 font-[700] text-2xl sm:text-4xl md:text-5xl">➔</span>
+          <!-- Frase cinética principal -->
+          <div class="py-2 flex items-center justify-center text-2xl sm:text-4xl md:text-5xl font-[900] tracking-tight">
             <span class="text-carbon font-[900]">es geometría y física</span>
           </div>
 
-          <!-- Texto editorial explicativo -->
-          <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl font-[300] text-carbon/80 leading-relaxed">
-            el calendario oficial agrupa las pistas por logística comercial. undertrack las reclasifica según la violencia física que ejercen sobre el auto.
-          </p>
+          <!-- Texto editorial explicativo (punto y aparte) -->
+          <div class="max-w-2xl mx-auto space-y-3 text-base sm:text-lg md:text-xl font-[300] text-carbon/80 leading-relaxed">
+            <p>el calendario oficial agrupa las pistas por logística comercial.</p>
+            <p>undertrack las reclasifica según la violencia física que ejercen sobre el auto.</p>
+          </div>
 
           <!-- Botón de avance hacia superficie -->
           <div class="pt-2">
@@ -897,155 +902,178 @@
 
   </div>
 
-<section id="surface" class="relative w-full h-[360vh] bg-[#000000] text-pureWhite select-text scroll-mt-0">
+<section id="surface" class="relative w-full h-[420vh] bg-[#000000] text-pureWhite select-text scroll-mt-0">
     
     <!-- ESCENARIO PINNED STICKY QUE MANTIENE CIRCUITO_VEGAS CONTINUO EN EL VIEWPORT -->
     <div class="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-6 sm:pb-8">
       
-      <!-- Fondo: abu dabi.png continuo y fijo en el viewport -->
-      <img src="assets/circuitos/abu dabi.png" alt="Yas Marina Circuit Abu Dhabi Fondo" 
-           class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none">
+      <!-- Fondo: abu dabi.png bajado un poco con margen negro limpio arriba -->
+      <img src="assets/circuitos/abu%20dabi.png" alt="Yas Marina Circuit Abu Dhabi Fondo" 
+           class="absolute inset-x-0 top-12 sm:top-16 bottom-0 w-full h-[calc(100%-3rem)] sm:h-[calc(100%-4rem)] object-cover object-center select-none pointer-events-none">
       
-      <!-- Viñeta suave de contraste analógico -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/70 pointer-events-none"></div>
+      <!-- Margen negro superior + viñeta suave de contraste analógico -->
+      <div class="absolute top-0 inset-x-0 h-24 sm:h-32 bg-gradient-to-b from-black via-black/90 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none"></div>
 
       <!-- CAPA 1: DASHBOARD TELEMÉTRICO DE ABU DHABI — ESTÉTICA ANALÓGICA & EDITORIAL -->
-      <div id="surfaceDashboardWrap" class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-14 sm:pt-16 pb-4 h-full flex flex-col justify-between will-change-transform transition-opacity duration-200">
+      <div id="surfaceDashboardWrap" class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-4 sm:pt-6 pb-4 h-full flex flex-col justify-between will-change-transform transition-opacity duration-200">
 
-        <!-- ENCABEZADO ELEVADO (CIRCUITO ENTERO VISIBLE, SIN LA PALABRA TELEMETRÍA) -->
+        <!-- ENCABEZADO ELEVADO EN 3 LÍNEAS (SIN TIPOGRAFÍA TÉCNICA) -->
         <div class="text-left shrink-0 mb-1 sm:mb-2">
-          <span class="text-[10px] sm:text-[11px] uppercase font-mono font-[800] tracking-[0.2em] text-[#d4ff32] block mb-1 drop-shadow-md">01 / SUPERFICIE</span>
-          <h2 class="font-[900] text-2xl sm:text-4xl md:text-5xl uppercase leading-[1.05] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-            YAS MARINA CIRCUIT
+          <span class="text-[11px] sm:text-xs uppercase font-sans font-[800] tracking-[0.2em] text-[#d4ff32] block mb-1.5 drop-shadow-md">01 / SUPERFICIE</span>
+          <h2 class="font-sans font-[900] text-2xl sm:text-4xl md:text-5xl uppercase leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+            YAS<br>
+            MARINA<br>
+            CIRCUIT
           </h2>
         </div>
 
-        <!-- ESCENARIO CENTRAL: DATOS DE COLOR ORIGINALES Y DOCK TÉCNICO BARRIDO -->
-        <div class="flex-1 flex flex-col justify-center my-auto py-1 sm:py-2">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- ESCENARIO CENTRAL: PINES INTERACTIVOS SOBRE EL CIRCUITO + DATOS TÉCNICOS EDITORIALES -->
+        <div class="flex-1 relative w-full my-1 sm:my-2">
+          
+          <!-- MAPA DE PINES DE COLOR UBICADOS DIRECTAMENTE SOBRE EL TRAZADO DEL CIRCUITO -->
+          <div class="absolute inset-0 z-20 pointer-events-none">
             
-            <!-- A LA IZQUIERDA: DATOS DE COLOR EN LÍNEA DE TIEMPO VERTICAL (COMPACTA PARA NO TAPAR EL CIRCUITO) -->
-            <div class="lg:col-span-5 max-w-xs space-y-2.5">
-              <span id="surfaceHitoHeader" class="text-xs sm:text-sm font-[900] uppercase text-white/90 tracking-wider block mb-2 drop-shadow-md opacity-0 will-change-transform">
-                DATOS DE COLOR &amp; HITOS DE LA PISTA
-              </span>
-
-              <div class="pl-5 sm:pl-6 space-y-4">
-                <!-- Hito 01: RECTA TRASERA Y DOBLE DRS -->
-                <div id="surfaceHito1" class="relative group opacity-0 will-change-transform">
-                  <span class="absolute -left-[16px] sm:-left-[20px] top-3 bottom-[-22px] w-[1px] bg-white/25"></span>
-                  <span class="absolute -left-[21px] sm:-left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#d4ff32] ring-4 ring-black/60 shadow-[0_0_10px_#d4ff32] z-10"></span>
-                  <h5 class="text-xs sm:text-sm font-[900] uppercase text-white tracking-wide drop-shadow-md">01. RECTA TRASERA &amp; DOBLE DRS</h5>
-                  <p class="text-[11px] sm:text-xs font-[300] text-white/85 leading-snug mt-0.5 drop-shadow-sm">
-                    La recta de 1.2 km entre Curva 5 y Curva 6 cuenta con doble zona de DRS, llevando los autos por encima de los 335 km/h.
-                  </p>
+            <!-- Hito 01: SALIDA DE BOXES BAJO TIERRA (Círculo Rojo · CUADRADA) -->
+            <div id="surfaceHito1" class="absolute top-[53%] left-[53%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto group will-change-transform z-20 hover:z-40 font-sans">
+              <!-- Contenedor flotante anclado sobre el punto fijo (al expandirse NO mueve el punto) -->
+              <div class="absolute bottom-full left-1/2 -translate-x-1/2 flex flex-col items-center cursor-pointer">
+                <!-- Forma CUADRADA agrandada apenas de entrada; en hover se expande sobre el lugar -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 group-hover:w-64 group-hover:h-40 rounded-xl overflow-hidden border border-[#d4ff32]/60 group-hover:border-[#d4ff32] shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-all duration-300 bg-black origin-bottom">
+                  <img src="assets/circuitos/tunel.jpeg" alt="Túnel salida de boxes" class="w-full h-full object-cover opacity-100 transition-transform duration-500 group-hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent group-hover:bg-black/75 transition-all duration-300"></div>
+                  <!-- Título visible de entrada -->
+                  <div class="absolute bottom-1.5 left-1.5 right-1.5 group-hover:opacity-0 transition-opacity duration-200">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-white block leading-tight drop-shadow">01 · Túnel</span>
+                  </div>
+                  <!-- Dato completo sobre la imagen al hacer hover -->
+                  <div class="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-[#d4ff32] block mb-0.5">Sector 1 · debajo de la Curva 1</span>
+                    <p class="text-[11px] font-[400] text-white leading-snug">
+                      El carril de boxes baja por una rampa, cruza por debajo del asfalto de la Curva 1 y sale a la superficie rumbo a la Curva 2.
+                    </p>
+                  </div>
                 </div>
-
-                <!-- Hito 02: DEL SOL A LA NOCHE -->
-                <div id="surfaceHito2" class="relative group opacity-0 will-change-transform">
-                  <span class="absolute -left-[16px] sm:-left-[20px] top-3 bottom-[-22px] w-[1px] bg-white/25"></span>
-                  <span class="absolute -left-[21px] sm:-left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-black/60 shadow-[0_0_8px_rgba(255,255,255,0.8)] z-10"></span>
-                  <h5 class="text-xs sm:text-sm font-[900] uppercase text-white tracking-wide drop-shadow-md">02. DEL SOL A LA NOCHE</h5>
-                  <p class="text-[11px] sm:text-xs font-[300] text-white/85 leading-snug mt-0.5 drop-shadow-sm">
-                    La carrera larga al atardecer con el asfalto a ~42 °C y termina de noche cerca de los 31 °C, cambiando el agarre.
-                  </p>
-                </div>
-
-                <!-- Hito 03: SECTOR HOTEL Y TRACCIÓN (LA LÍNEA TERMINA EN ESTE BULLET) -->
-                <div id="surfaceHito3" class="relative group opacity-0 will-change-transform">
-                  <span class="absolute -left-[21px] sm:-left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-black/60 shadow-[0_0_8px_rgba(255,255,255,0.8)] z-10"></span>
-                  <h5 class="text-xs sm:text-sm font-[900] uppercase text-white tracking-wide drop-shadow-md">03. SECTOR HOTEL &amp; TRACCIÓN</h5>
-                  <p class="text-[11px] sm:text-xs font-[300] text-white/85 leading-snug mt-0.5 drop-shadow-sm">
-                    Las curvas lentas alrededor de la marina exigen tracción en 2ª marcha y ponen a prueba la goma trasera (abrasión 3/5).
-                  </p>
-                </div>
+                <span class="w-[1px] h-4 sm:h-5 bg-gradient-to-b from-[#d4ff32]/80 to-[#d4ff32]"></span>
               </div>
+              <!-- Punto fijo en pista (NUNCA se mueve) -->
+              <span class="block w-3 h-3 rounded-full bg-[#d4ff32] ring-4 ring-[#d4ff32]/25 shadow-[0_0_12px_#d4ff32] cursor-pointer"></span>
             </div>
 
-            <!-- ESPACIO CENTRAL LIBRE PARA LUCIR LA IMAGEN DEL CIRCUITO -->
-            <div class="hidden lg:block lg:col-span-2"></div>
-
-            <!-- A LA DERECHA: COCKPIT HUD DE DATOS TÉCNICOS (COMPACTO EN EL BORDE DERECHO) -->
-            <div class="lg:col-span-5 flex justify-start lg:justify-end">
-              <div id="surfaceTechCard" class="group w-full sm:w-72 bg-black/55 hover:bg-black/75 p-4 sm:p-5 rounded-3xl border border-[#d4ff32]/35 hover:border-[#d4ff32]/75 transition-all duration-300 space-y-3.5 backdrop-blur-md shadow-2xl opacity-0 will-change-transform">
-                
-                <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
-                  <span class="text-xs sm:text-sm uppercase font-[900] tracking-wider text-white">COCKPIT TÉCNICO</span>
-                  <span class="text-[11px] uppercase font-[900] tracking-wider text-[#d4ff32] flex items-center gap-1.5 drop-shadow-[0_0_8px_rgba(212,255,50,0.6)]">
-                    <span class="w-2 h-2 rounded-full bg-[#d4ff32] animate-ping"></span>
-                    OFICIAL
-                  </span>
-                </div>
-
-                <!-- BARRA DE ACELERADOR A FONDO -->
-                <div class="space-y-2">
-                  <div class="flex items-baseline justify-between text-xs">
-                    <span class="font-[700] uppercase text-white/85 tracking-wide">ACELERADOR A FONDO</span>
-                    <span class="font-mono font-[900] text-base sm:text-lg text-[#d4ff32]">62%</span>
+            <!-- Hito 02: PISTA BAJO EL HOTEL (Círculo Celeste · CUADRADA) -->
+            <div id="surfaceHito2" class="absolute top-[24%] left-[39%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto group will-change-transform z-20 hover:z-40 font-sans">
+              <!-- Contenedor flotante anclado sobre el punto fijo -->
+              <div class="absolute bottom-full left-1/2 -translate-x-1/2 flex flex-col items-center cursor-pointer">
+                <!-- Forma CUADRADA agrandada de entrada; en hover se expande sobre el lugar -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 group-hover:w-72 group-hover:h-40 rounded-xl overflow-hidden border border-white/40 group-hover:border-[#d4ff32] shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-all duration-300 bg-black origin-bottom">
+                  <img src="assets/circuitos/hotel.jpeg" alt="Hotel W Abu Dhabi" class="w-full h-full object-cover opacity-100 transition-transform duration-500 group-hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent group-hover:bg-black/75 transition-all duration-300"></div>
+                  <!-- Título visible de entrada -->
+                  <div class="absolute bottom-1.5 left-2.5 right-2.5 group-hover:opacity-0 transition-opacity duration-200">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-white block leading-tight drop-shadow">02 · Pista bajo el hotel</span>
                   </div>
-                  <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full w-[62%] rounded-full bg-[#d4ff32] shadow-[0_0_10px_#d4ff32]"></div>
+                  <!-- Dato completo sobre la imagen al hacer hover -->
+                  <div class="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-[#d4ff32] block mb-0.5">Sector 3 · entre Curvas 13 y 14</span>
+                    <p class="text-[11px] font-[400] text-white leading-snug">
+                      El trazado pasa justo por debajo del puente acristalado y la malla LED con más de 5.000 paneles del hotel W Abu Dhabi.
+                    </p>
                   </div>
                 </div>
+                <span class="w-[1px] h-14 sm:h-20 bg-gradient-to-b from-white/70 to-white"></span>
+              </div>
+              <!-- Punto fijo en pista (NUNCA se mueve) -->
+              <span class="block w-3 h-3 rounded-full bg-white ring-4 ring-white/25 shadow-[0_0_12px_rgba(255,255,255,0.9)] cursor-pointer"></span>
+            </div>
 
-                <!-- MINI DIALES CIRCULARES LADO A LADO -->
-                <div class="grid grid-cols-2 gap-3.5 pt-1">
-                  <!-- DIAL 1: RECTA DRS -->
-                  <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col items-center text-center">
-                    <div class="relative w-20 h-20 flex items-center justify-center">
-                      <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
-                        <circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none" />
-                        <circle cx="40" cy="40" r="32" stroke="#d4ff32" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="52" stroke-linecap="round" fill="none" />
-                      </svg>
-                      <span class="absolute font-mono font-[900] text-base sm:text-lg text-white">1.2<span class="text-[10px] text-[#d4ff32] ml-0.5">km</span></span>
-                    </div>
-                    <span class="text-xs font-[800] uppercase text-white mt-2">RECTA DRS</span>
-                    <span class="text-[10px] text-white/60">doble zona</span>
+            <!-- Hito 03: DEL ATARDECER A LA NOCHE (Sin punto de anclaje, sobre todo el circuito) -->
+            <div id="surfaceHito3" class="absolute top-[14%] left-[72%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto group will-change-transform z-20 hover:z-40 font-sans">
+              <div class="flex flex-col items-center cursor-pointer">
+                <!-- Forma RECTÁNGULO LARGO agrandado de entrada; en hover se expande sobre el lugar -->
+                <div class="relative w-36 h-13 sm:w-44 sm:h-14 group-hover:w-64 group-hover:h-36 rounded-xl overflow-hidden border border-white/40 group-hover:border-[#d4ff32] shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-all duration-300 bg-black origin-center">
+                  <img src="assets/circuitos/atardecer.png" alt="Transición del atardecer a la noche" class="w-full h-full object-cover opacity-100 transition-transform duration-500 group-hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent group-hover:bg-black/75 transition-all duration-300"></div>
+                  <!-- Título visible de entrada -->
+                  <div class="absolute bottom-1.5 left-2.5 right-2.5 group-hover:opacity-0 transition-opacity duration-200">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-white block leading-tight drop-shadow">03 · Sol a noche</span>
                   </div>
-
-                  <!-- DIAL 2: FRENADA -->
-                  <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col items-center text-center">
-                    <div class="relative w-20 h-20 flex items-center justify-center">
-                      <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
-                        <circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none" />
-                        <circle cx="40" cy="40" r="32" stroke="#d4ff32" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="40" stroke-linecap="round" fill="none" />
-                      </svg>
-                      <span class="absolute font-mono font-[900] text-base sm:text-lg text-white">4<span class="text-xs text-white/50">/5</span></span>
-                    </div>
-                    <span class="text-xs font-[800] uppercase text-white mt-2">FRENADA</span>
-                    <span class="text-[10px] text-white/60">horquillas C6 y C9</span>
+                  <!-- Dato completo sobre la imagen al hacer hover -->
+                  <div class="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="text-[9px] font-[800] uppercase tracking-wider text-[#d4ff32] block mb-0.5">Todo el circuito · Transición lumínica</span>
+                    <p class="text-[11px] font-[400] text-white leading-snug">
+                      Primera carrera de F1 en pasar del crepúsculo a la noche bajo iluminación artificial completa en toda la pista.
+                    </p>
                   </div>
                 </div>
-
-                <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/65">
-                  <span>ABRASIÓN 3/5</span>
-                  <span class="text-[#d4ff32] font-[800]">GOMAS C3–C5</span>
-                </div>
-
               </div>
             </div>
 
           </div>
+
+          <!-- TIRA HORIZONTAL DE DATOS TÉCNICOS (SIN CAJA, SOBRE EL BORDE INFERIOR) + ANCLA DE SCROLL -->
+          <div class="relative z-30 w-full h-full flex flex-col justify-end pointer-events-none font-sans pb-2">
+            <div id="surfaceTechCard" class="pointer-events-auto w-full max-w-4xl mx-auto opacity-0 will-change-transform">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-end border-t border-white/15 pt-3 pb-1">
+                
+                <!-- ACELERADOR A FONDO -->
+                <div class="space-y-1">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xl sm:text-2xl font-[900] text-[#d4ff32] leading-none">62%</span>
+                    <span class="text-[10px] font-[700] uppercase text-white/75 tracking-wider">a fondo</span>
+                  </div>
+                  <div class="h-[2px] w-full bg-white/15 overflow-hidden">
+                    <div class="h-full w-[62%] bg-[#d4ff32]"></div>
+                  </div>
+                </div>
+
+                <!-- RECTA DRS -->
+                <div>
+                  <div class="text-xl sm:text-2xl font-[900] text-white leading-none">1.2 <span class="text-xs font-[400] text-[#d4ff32]">km</span></div>
+                  <span class="text-[10px] font-[600] uppercase text-white/65 tracking-wider block mt-0.5">recta drs · doble zona</span>
+                </div>
+
+                <!-- FRENADA -->
+                <div>
+                  <div class="text-xl sm:text-2xl font-[900] text-white leading-none">4 <span class="text-sm font-[300] text-white/50">/ 5</span></div>
+                  <span class="text-[10px] font-[600] uppercase text-white/65 tracking-wider block mt-0.5">frenada</span>
+                </div>
+
+                <!-- ABRASIÓN + ANCLA DE SCROLL -->
+                <div class="flex items-end justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-[800] text-[#d4ff32] uppercase leading-none">GOMAS C3–C5</div>
+                    <span class="text-[10px] font-[600] uppercase text-white/65 tracking-wider block mt-1">abrasión 3/5</span>
+                  </div>
+                  <a href="#transition-weather" aria-label="Continuar a clima" class="inline-flex items-center gap-1 text-[10px] font-[700] uppercase tracking-wider text-white/60 hover:text-[#d4ff32] transition-colors animate-bounce">
+                    <span>clima</span>
+                    <span>↓</span>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <!-- ABAJO: DATOS DEL CIRCUITO -->
-        <div class="w-full max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center relative z-30 bg-black/60 border border-white/10 rounded-2xl backdrop-blur-md py-3 sm:py-4 px-6 sm:px-10 shrink-0">
+        <!-- ABAJO: DATOS DEL CIRCUITO (ESTILO GLASSMORPHISM PURO SIN BORDE) -->
+        <div class="w-full max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center relative z-30 bg-white/[0.10] rounded-2xl backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_12px_40px_rgba(0,0,0,0.45)] py-3 sm:py-4 px-6 sm:px-10 shrink-0 font-sans">
           <div class="py-1">
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-mono font-[700] block mb-0.5">LONGITUD</span>
-            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white font-mono tracking-tight leading-none">5.281<span class="text-xs sm:text-sm font-[600] text-white/70 ml-1">km</span></div>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-[700] block mb-0.5">LONGITUD</span>
+            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white tracking-tight leading-none">5.281<span class="text-xs sm:text-sm font-[600] text-white/70 ml-1">km</span></div>
           </div>
           <div class="py-1">
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-mono font-[700] block mb-0.5">VUELTAS</span>
-            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white font-mono tracking-tight leading-none">58</div>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-[700] block mb-0.5">VUELTAS</span>
+            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white tracking-tight leading-none">58</div>
           </div>
           <div class="py-1">
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-mono font-[700] block mb-0.5">CURVAS</span>
-            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white font-mono tracking-tight leading-none">16</div>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-[700] block mb-0.5">CURVAS</span>
+            <div class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white tracking-tight leading-none">16</div>
           </div>
           <div class="py-1">
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-mono font-[700] block mb-0.5">VUELTA RÁPIDA</span>
-            <div class="text-xl sm:text-2xl md:text-3xl font-[900] text-white font-mono tracking-tight leading-none">1:25.637</div>
-            <span class="text-[9px] uppercase tracking-wider text-[#d4ff32] font-mono block mt-1 font-[700]">KEVIN MAGNUSSEN · 2024</span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-white/60 font-[700] block mb-0.5">VUELTA RÁPIDA</span>
+            <div class="text-xl sm:text-2xl md:text-3xl font-[900] text-white tracking-tight leading-none">1:25.637</div>
+            <span class="text-[9px] uppercase tracking-wider text-[#d4ff32] block mt-1 font-[700]">KEVIN MAGNUSSEN · 2024</span>
           </div>
         </div>
 
@@ -2074,30 +2102,68 @@
 
   </section>
 
-<footer class="w-full bg-[#0A0A0C] text-pureWhite py-12 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<footer class="w-full bg-[#0A0A0C] text-pureWhite py-14 border-t border-white/10 font-sans">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 space-y-10">
       
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-3">
-          <span class="font-[900] text-base uppercase tracking-tight text-white">UNDERTRACK</span>
-          <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-[#d4ff32] text-black font-[900]">CIRCUITDNA</span>
+      <!-- GRID PRINCIPAL: AUTORÍA + NAVEGACIÓN + ECOSISTEMA -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        
+        <!-- COLUMNA 1: IDENTIDAD Y AUTORÍA -->
+        <div class="md:col-span-5 space-y-3">
+          <span class="font-[900] text-base uppercase tracking-tight text-white block">UNDERTRACK</span>
+          <p class="text-xs text-white/60 font-[300] leading-relaxed max-w-sm">
+            análisis cinemático y predicción conductual de fórmula 1 para creadores de contenido · temporada 2026.
+          </p>
+          <p class="text-[11px] text-white/40 font-[400] pt-1">
+            diseño y desarrollo por <strong class="text-white/75 font-[700]">zoe dottori greco</strong> · cátedra de inteligencia artificial y diseño.
+          </p>
         </div>
-        <p class="text-xs text-white/50 font-[300] max-w-md">
-          análisis cinemático y predicción conductual de fórmula 1 para creadores de contenido. proyecto independiente de diseño y datos · temporada 2026.
-        </p>
+
+        <!-- COLUMNA 2: NAVEGACIÓN CLAVE -->
+        <div class="md:col-span-3 space-y-3">
+          <span class="text-[11px] font-[700] uppercase tracking-wider text-white/40 block">navegación</span>
+          <ul class="space-y-2 text-xs font-[400] text-white/70">
+            <li><a href="#surface" class="hover:text-white transition-colors">01/ superficie</a></li>
+            <li><a href="#transition-weather" class="hover:text-white transition-colors">02/ clima</a></li>
+            <li><a href="#signal" class="hover:text-white transition-colors">03/ gemelo</a></li>
+            <li><a href="#helmet" class="hover:text-white transition-colors">04/ pilotos</a></li>
+            <li><a href="#crossover" class="hover:text-white transition-colors">05/ el cruce</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMNA 3: ECOSISTEMA & TRAZABILIDAD (SIN TIPOGRAFÍA TÉCNICA) -->
+        <div class="md:col-span-4 space-y-3">
+          <span class="text-[11px] font-[700] uppercase tracking-wider text-white/40 block">ecosistema &amp; trazabilidad</span>
+          <ul class="space-y-2.5 text-xs font-[500] text-white/75">
+            <li>
+              <a href="racional.html" class="text-white hover:text-[#d4ff32] transition-colors inline-flex items-center gap-1 font-[700]">
+                <span>racional de diseño</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="redaccion.html" class="hover:text-white transition-colors">mesa de redacción</a>
+            </li>
+            <li>
+              <a href="https://github.com/zoedottori/undertrack" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-1">
+                <span>repositorio github</span>
+                <span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
       </div>
 
-      <div class="flex flex-wrap items-center gap-6 text-xs font-[500] text-white/70">
-        <a href="racional.html" class="text-white hover:text-[#d4ff32] transition-colors flex items-center gap-1 font-[700]">
-          <span>racional de diseño</span>
-          <span>↗</span>
-        </a>
-        <a href="redaccion.html" class="hover:text-white transition-colors">
-          mesa de redacción
-        </a>
-        <a href="https://github.com/zoedottori/undertrack" target="_blank" class="hover:text-white transition-colors">
-          repositorio github ↗
-        </a>
+      <!-- BARRA INFERIOR: CONFIANZA DE DATOS E INFORMACIÓN LEGAL -->
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] text-white/40 font-[300]">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#d4ff32]/80"></span>
+          <span>datos verificados vía fastf1, openf1 &amp; ergast api · inferencia editorial por groq</span>
+        </div>
+        <div>
+          © 2026 undertrack · proyecto académico sin fines comerciales · fórmula 1 y sus marcas pertenecen a formula one licensing b.v.
+        </div>
       </div>
 
     </div>
