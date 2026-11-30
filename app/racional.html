@@ -45,10 +45,10 @@
     }
     
     .cylinder-viewport {
-      perspective: 800px;
+      perspective: 900px;
       perspective-origin: center;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
     }
 
     .cylinder-drum {
@@ -209,21 +209,21 @@
        ======================================================== -->
   <div class="w-full min-h-screen flex flex-col lg:flex-row">
     
-    <!-- LATERAL IZQUIERDO: ÍNDICE ROTATIVO -->
-    <aside id="racionalSidebar" class="w-full lg:w-72 shrink-0 pl-6 sm:pl-10 pr-2 py-8 lg:py-16 sticky top-0 lg:h-screen flex flex-col justify-start z-30">
+    <!-- LATERAL IZQUIERDO: ÍNDICE ROTATIVO CENTRADO + ABRIR PROTOTIPO ABAJO -->
+    <aside id="racionalSidebar" class="w-full lg:w-72 shrink-0 pl-6 sm:pl-10 pr-2 py-8 lg:py-12 sticky top-0 lg:h-screen flex flex-col justify-between z-30">
       
-      <div class="space-y-8">
-        <div class="space-y-0.5">
-          <span class="text-[11px] uppercase tracking-[0.2em] font-[900] text-tinta block">
-            undertrack
-          </span>
-          <span class="text-[10px] font-[400] text-tintaMuted block">
-            memoria de diseño
-          </span>
-        </div>
+      <div class="space-y-0.5">
+        <span class="text-[11px] uppercase tracking-[0.2em] font-[900] text-tinta block">
+          undertrack
+        </span>
+        <span class="text-[10px] font-[400] text-tintaMuted block">
+          memoria de diseño
+        </span>
+      </div>
 
-        <div class="cylinder-viewport relative h-[320px] w-full overflow-hidden flex items-center justify-start select-none pl-2">
-          <div id="cylinderDrum" class="cylinder-drum w-full flex flex-col items-start space-y-1">
+      <div class="mt-4 mb-auto py-1">
+        <div class="cylinder-viewport relative h-[460px] w-full overflow-hidden flex items-center justify-start select-none pl-2">
+          <div id="cylinderDrum" class="cylinder-drum w-full flex flex-col items-start space-y-3">
             <a href="#sec-01" data-index="0" class="cylinder-item block text-left py-1 text-xs tracking-tight transition-all cursor-pointer">
               01. problema & contexto
             </a>
@@ -250,24 +250,13 @@
             </a>
           </div>
         </div>
-
-        <div>
-          <a href="index.html" class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-[700] text-tintaMuted hover:text-tinta hover:underline">
-            <span>abrir prototipo</span>
-            <span>↗</span>
-          </a>
-        </div>
       </div>
 
-      <!-- FICHA TÉCNICA DISCRETA PARA EQUILIBRAR EL LATERAL -->
-      <div class="hidden lg:block mt-auto pt-8 border-t border-cremaBorde/70 space-y-2 text-[10px] text-tintaMuted">
-        <span class="uppercase tracking-[0.18em] font-[800] text-tinta/70 block">base verificada</span>
-        <div class="grid grid-cols-2 gap-y-1.5 gap-x-3 font-[400]">
-          <span><strong class="font-[800] text-tinta">187k+</strong> vueltas</span>
-          <span><strong class="font-[800] text-tinta">2018–26</strong> fia/openf1</span>
-          <span><strong class="font-[800] text-tinta">4</strong> familias</span>
-          <span><strong class="font-[800] text-tinta">r24</strong> abu dhabi</span>
-        </div>
+      <div class="pt-4">
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-tinta/20 hover:border-tinta text-[10px] uppercase tracking-wider font-[800] text-tintaMuted hover:text-tinta transition-colors">
+          <span>abrir prototipo</span>
+          <span>↗</span>
+        </a>
       </div>
 
     </aside>
@@ -276,7 +265,7 @@
          VISTA 1: CONTENIDO COMPLETO DEL RACIONAL
          INCLUYE LOS 8 PUNTOS + LOS 8 INSIGHTS DE ENTREGA 3 EXPLICADOS
          ======================================================== -->
-    <main id="vistaRacional" class="flex-1 w-full max-w-6xl px-6 sm:px-12 lg:px-16 py-12 lg:py-16 space-y-24 transition-opacity duration-500">
+    <main id="vistaRacional" class="flex-1 w-full max-w-6xl pl-6 sm:pl-12 lg:pl-16 pr-10 sm:pr-20 lg:pr-28 pt-24 lg:pt-32 pb-20 space-y-24 transition-opacity duration-500">
 
       <header class="space-y-4 pb-6">
         <h1 class="text-3xl sm:text-5xl font-[900] uppercase tracking-tight text-tinta leading-[1.02]">
@@ -288,10 +277,10 @@
         </p>
       </header>
 
-      <!-- GRÁFICO INICIAL: EL PROCESO CREATIVO -->
+      <!-- GRÁFICO INICIAL: MI PROCESO CREATIVO -->
       <section class="w-full space-y-6">
-        <h2 class="text-xl sm:text-3xl font-[900] tracking-tight lowercase text-tinta">
-          el proceso creativo:
+        <h2 class="text-xl sm:text-3xl font-[900] tracking-tight text-tinta">
+          MI <span class="lowercase">proceso creativo:</span>
         </h2>
 
         <div class="w-full overflow-x-auto pb-2">
@@ -369,26 +358,20 @@
             </p>
           </div>
           
-          <div class="lg:col-span-7 space-y-4 pl-0 lg:pl-8">
+          <div class="lg:col-span-7 space-y-4 pl-0 lg:pl-8 relative">
             <p>
               la telemetría actual es un infierno: gráficos continuos, tiempos por microsector, velocidades, frenadas, degradación de neumáticos y condiciones de pista.
             </p>
             <p>
               evidencia real de negocio: ¿cómo deciden hoy en esta industria? mateo usa un <strong class="font-[900] text-tinta">brief en pdf de pirelli</strong> (una hoja a4 fija de 3 rectángulos que dice blando-medio-duro y no se recalcula si la pista sube 8°c), capturas sueltas de gráficos de x que nadie entiende en vivo, o el <strong class="font-[900] text-tinta">live timing oficial</strong> que tira tiempos en directo pero nunca proyecta el colapso del neumático.
             </p>
-            <p>
-              consecuencia: <strong class="font-[900] text-tinta">horas de preproducción perdidas</strong> investigando, comparando e interpretando. mucho tiempo procesando datos, poco tiempo creando contenido. undertrack le permite a mateo tomar la decisión narrativa y predictiva antes de la largada.
-            </p>
+            <div class="pt-2 clearfix">
+              <img src="assets/pirueta%20y%20racional/mateo%20estresado.png" alt="Mateo estresado" class="float-left -ml-2 sm:-ml-6 mr-2 mb-1 w-56 sm:w-72 object-contain drop-shadow-[0_14px_24px_rgba(28,26,23,0.16)] select-none pointer-events-none" style="shape-outside: polygon(0% 0%, 60% 0%, 64% 34%, 96% 45%, 100% 100%, 0% 100%); shape-margin: 8px;" />
+              <p class="pt-4">
+                <strong class="font-[900] text-tinta">consecuencia: horas de preproducción perdidas</strong> investigando, comparando e interpretando. mucho tiempo procesando datos, poco tiempo creando contenido. undertrack le permite a mateo tomar la decisión narrativa y predictiva antes de la largada, traduciendo horas de telemetría dispersa en un guion claro en menos de un minuto.
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para captura de figma: perfil de mateo & evidencia de briefs actuales ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            relevamiento de usuario, capturas del pdf de pirelli y flujo de preproducción
-          </span>
         </div>
       </section>
 
@@ -401,9 +384,11 @@
           </h2>
         </div>
 
-        <p class="text-base sm:text-lg font-[700] text-tinta border-l-2 border-tinta pl-6 py-2 leading-snug max-w-3xl">
-          “si bien el auto define el piso de rendimiento de un piloto, la geometría del circuito determina su techo: ciertas pistas neutralizan la ventaja mecánica y premian estilos agresivos u oportunistas, al punto de que trazados geográficamente distantes comparten patrones de curvas y exigencias mecánicas idénticas.”
-        </p>
+        <div class="border-y border-cremaBorde py-8 px-2 sm:px-4 max-w-4xl">
+          <p class="text-lg sm:text-2xl font-[200] text-tinta leading-[1.45] tracking-tight">
+            “si bien el auto define el <strong class="font-[900]">piso de rendimiento</strong> de un piloto, la geometría del circuito determina su <strong class="font-[900]">techo</strong>: ciertas pistas neutralizan la ventaja mecánica y premian estilos agresivos u oportunistas, al punto de que trazados geográficamente distantes comparten <strong class="font-[900]">patrones de curvas y exigencias mecánicas idénticas</strong>.”
+          </p>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
           <div class="space-y-3">
@@ -441,9 +426,14 @@
           </h2>
         </div>
 
-        <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed max-w-3xl">
-          procesé más de <strong class="font-[900] text-tinta">187.000 vueltas limpias</strong> de la era moderna de fórmula 1 (2018–2026), cubriendo <strong class="font-[900] text-tinta">31 circuitos oficiales</strong> y <strong class="font-[900] text-tinta">173 grandes premios</strong> sin datos sintéticos ni inventados.
-        </p>
+        <div class="space-y-4 max-w-3xl text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
+          <p>
+            procesé <strong class="font-[900] text-tinta">20 datasets crudos</strong> (<code class="text-[11px] bg-cremaOscura/60 px-1.5 py-0.5 rounded">datasets/</code>: tiempos por vuelta, pitstops, compuestos, clima, banderas rojas, safety cars, qualy, sprints y características de circuito) cubriendo más de <strong class="font-[900] text-tinta">187.000 vueltas limpias</strong> de la era moderna (2018–2026), <strong class="font-[900] text-tinta">31 circuitos</strong> y <strong class="font-[900] text-tinta">173 grandes premios</strong>.
+          </p>
+          <p>
+            <strong class="font-[900] text-tinta">procesado y homogeneización:</strong> cada uno de esos 20 archivos pasó por limpieza y normalización hacia <strong class="font-[900] text-tinta">20 datasets procesados</strong> (<code class="text-[11px] bg-cremaOscura/60 px-1.5 py-0.5 rounded">datasets_procesados/</code>) más tablas maestras y cruces (<code class="text-[11px] bg-cremaOscura/60 px-1.5 py-0.5 rounded">datasets_maestros</code> y <code class="text-[11px] bg-cremaOscura/60 px-1.5 py-0.5 rounded">datos_cruzados</code>). unifiqué formatos de tiempo a milisegundos, filtré vueltas sucias de salida/entrada a boxes y neutralizaciones para calcular ritmos reales, estandaricé variables físicas con z-score y crucé claves relacionales (<strong class="font-[800] text-tinta">race_id</strong>, <strong class="font-[800] text-tinta">driver_id</strong>, <strong class="font-[800] text-tinta">circuit_id</strong>) para que todas las fuentes hablen el mismo idioma.
+          </p>
+        </div>
 
         <!-- TABLA DE FUENTES -->
         <div class="space-y-3">
@@ -478,67 +468,125 @@
           </div>
         </div>
 
-        <!-- LOS 8 INSIGHTS Y SU EXPLICACIÓN DE CÁLCULO -->
-        <div class="space-y-6 pt-4 border-t border-cremaBorde">
+        <!-- LOS 8 INSIGHTS CLAROS Y SIMPLES (SIN RECUADROS, CON DIAGRAMAS SOLO DONDE SUMAN) -->
+        <div class="space-y-10 pt-6 border-t border-cremaBorde">
           <span class="text-[11px] uppercase tracking-widest font-[900] text-tinta block">
-            los 8 descubrimientos empíricos y cómo se calculó cada uno:
+            los 8 descubrimientos empíricos (en lenguaje simple y cómo se calculó cada uno):
           </span>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
             
-            <div class="space-y-2">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 1: 4 familias físicas de pistas (k=4)</span>
+            <!-- INSIGHT 1 (CON 4 CÁPSULAS) -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">01 · las 4 familias físicas de circuitos (k=4)</span>
+              <div class="grid grid-cols-4 gap-2 text-center py-1">
+                <div class="rounded-full bg-[#b83e4b] text-[#F4F2EE] py-2 px-1"><span class="text-[10px] font-[800] block">carga lateral</span></div>
+                <div class="rounded-full bg-[#93a29d] text-[#F4F2EE] py-2 px-1"><span class="text-[10px] font-[800] block">stop & go</span></div>
+                <div class="rounded-full bg-[#736428] text-[#F4F2EE] py-2 px-1"><span class="text-[10px] font-[800] block">mixtos</span></div>
+                <div class="rounded-full bg-[#f7dcad] text-[#1C1A17] py-2 px-1"><span class="text-[10px] font-[800] block">urbanos</span></div>
+              </div>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> agrupamiento no supervisado k-means estandarizando con z-score 5 variables físicas: % curvas lentas, % curvas rápidas, % acelerador a fondo, severidad de frenada brembo (1-5) y abrasión pirelli (1-5). validación por método del codo (inercia mínima óptima: 59.78 con k=4). emergieron: carga lateral extrema, stop-and-go, mixtos/técnicos y laberintos urbanos.
+                agrupamos todas las pistas de f1 con <strong class="font-[800] text-tinta">k-means</strong> (normalizando 5 variables: % de curvas lentas, % curvas rápidas, % acelerador a fondo, severidad de frenada brembo 1–5 y abrasión pirelli 1–5). la validación del codo confirmó que existen exactamente 4 tipos físicos de circuito en el campeonato.
               </p>
             </div>
 
-            <div class="space-y-2 pl-0 sm:pl-6 sm:border-l sm:border-cremaBorde/60">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 2: gemelos de circuitos a 10.000 km</span>
+            <!-- INSIGHT 2 (SIN GRÁFICO, TEXTO CLARO) -->
+            <div class="space-y-2.5">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">02 · circuitos gemelos a 10.000 km de distancia</span>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> cálculo de matriz de correlación cruzada entre trazados. reveló gemelos obvios (misma familia) y gemelos ocultos: circuitos que en los papeles parecen distintos pero que exigen mecánicamente lo mismo al chasis y al piloto a pesar de estar en continentes opuestos.
+                cruzamos las características de todas las pistas mediante <strong class="font-[800] text-tinta">correlación de pearson</strong>. descubrimos que circuitos en continentes opuestos (como interlagos y spielberg con r=0.846, o bakú y las vegas con r=0.824) exigen exactamente lo mismo al auto y al piloto: si un equipo anda bien en uno, tiende a rendir igual en su gemelo.
               </p>
             </div>
 
-            <div class="space-y-2">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 3: matriz de conducta de pilotos</span>
+            <!-- INSIGHT 3 (CON BURBUJAS DE LAS 9 DIMENSIONES) -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">03 · matriz de conducta real de cada piloto (9 variables)</span>
+              <div class="flex flex-wrap gap-1.5 py-1">
+                <span class="px-2.5 py-1 rounded-full bg-[#736428] text-[#F4F2EE] text-[10px] font-[700]">consistencia σ</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#f7dcad] text-[#1C1A17] text-[10px] font-[700]">total paradas</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#93a29d]/35 text-tinta text-[10px] font-[600]">posición mediana</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#93a29d]/35 text-tinta text-[10px] font-[600]">1er pitstop</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#b83e4b] text-[#F4F2EE] text-[10px] font-[700]">% en puntos</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#f7dcad]/70 text-[#1C1A17] text-[10px] font-[600]">stint más largo</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#93a29d]/35 text-tinta text-[10px] font-[600]">puestos ganados</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#93a29d]/35 text-tinta text-[10px] font-[600]">delta lluvia</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#736428]/25 text-tinta text-[10px] font-[600]">delta safety car</span>
+              </div>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> vectorización de telemetría de pilotos con 9 dimensiones objetivas: consistencia de ritmo (sigma en segundos), total de paradas, posición final mediana, primera vuelta de parada, % de carreras en puntos, longitud del stint más largo, puestos ganados promedio, delta en lluvia y delta con safety car.
+                en lugar de mirar solo quién ganó, medimos a cada piloto en estas <strong class="font-[800] text-tinta">9 dimensiones objetivas</strong> para detectar cómo rinde bajo presión real.
               </p>
             </div>
 
-            <div class="space-y-2 pl-0 sm:pl-6 sm:border-l sm:border-cremaBorde/60">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 4: 5 estilos de manejo objetivos</span>
+            <!-- INSIGHT 4 (CON WAFFLE SIMPLE) -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">04 · los 5 estilos de manejo objetivos</span>
+              <div class="flex items-center gap-5 py-1">
+                <div>
+                  <span class="text-2xl font-[900] text-tinta leading-none block">91%</span>
+                  <span class="text-[10px] text-tintaMuted">metronómicos en puntos</span>
+                </div>
+                <div class="grid grid-cols-10 gap-1">
+                  <span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#736428]"></span><span class="w-2 h-2 rounded-full bg-[#93a29d]/30"></span><span class="w-2 h-2 rounded-full bg-[#93a29d]/30"></span>
+                </div>
+              </div>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> clúster conductual k-means: élite metronómico (consistencia 1.30s, 91% en puntos), élite agresivo (62% en puntos, sobrepaso), piloto de lluvia (+1.60 puestos en mojado), gestor de midfield (1.27s consistencia, cuida goma sin aire limpio) y fondista/oportunista (7% en puntos, paradas tardías).
+                emergieron 5 perfiles claros: <strong class="font-[800] text-tinta">élite metronómico</strong> (1.30s de desvío, 91% en puntos), <strong class="font-[800] text-tinta">élite agresivo</strong> (62% en puntos), <strong class="font-[800] text-tinta">piloto de lluvia</strong> (+1.60 puestos en mojado), <strong class="font-[800] text-tinta">gestor de midfield</strong> (1.27s de consistencia, ideal para estirar gomas como colapinto) y <strong class="font-[800] text-tinta">oportunista</strong>.
               </p>
             </div>
 
-            <div class="space-y-2">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 5: match versus mismatch de pistas</span>
+            <!-- INSIGHT 5 (SOLO TEXTO CLARO) -->
+            <div class="space-y-2.5">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">05 · match vs mismatch: cuándo la pista neutraliza al piloto</span>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> cruce de delta de puestos ganados por arquetipo en cada familia. en laberintos urbanos el metronómico se neutraliza (mismatch: +0.70 puestos promedio), mientras que el agresivo explota los huecos (match: +1.60 puestos ganados promedio).
+                cruzamos los 5 estilos contra las 4 familias de circuitos para ver quién rinde mejor dónde. en laberintos urbanos, el piloto metronómico se frena (<strong class="font-[800] text-tinta">+0.70 puestos</strong>), mientras que el piloto agresivo aprovecha frenadas y muros para ganar más del doble (<strong class="font-[800] text-tinta">+1.60 puestos</strong>).
               </p>
             </div>
 
-            <div class="space-y-2 pl-0 sm:pl-6 sm:border-l sm:border-cremaBorde/60">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 6: sensibilidad térmica del chasis</span>
+            <!-- INSIGHT 6 (GRÁFICO TÉRMICO MEJORADO) -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">06 · sensibilidad térmica del chasis (&lt;40°c vs &ge;40°c)</span>
+              <div class="space-y-2 py-1 max-w-sm">
+                <div class="flex items-center gap-3">
+                  <span class="w-24 text-[10px] font-[700] text-tintaMuted shrink-0">frío (&lt;40°c)</span>
+                  <div class="flex-1 h-5 rounded-full bg-[#EAE6DF] overflow-hidden flex items-center">
+                    <div class="h-full bg-[#93a29d] rounded-full flex items-center justify-end px-2.5" style="width: 82%;">
+                      <span class="text-[10px] font-[900] text-[#F4F2EE]">+1.32 puestos</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-24 text-[10px] font-[700] text-tintaMuted shrink-0">calor (&ge;40°c)</span>
+                  <div class="flex-1 h-5 rounded-full bg-[#EAE6DF] overflow-hidden flex items-center">
+                    <div class="h-full bg-[#b83e4b] rounded-full flex items-center justify-end px-2" style="width: 24%;">
+                      <span class="text-[10px] font-[900] text-[#F4F2EE]">+0.12</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-[900] text-[#b83e4b] shrink-0">-1.20 neto</span>
+                </div>
+              </div>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> segmentación de resultados por umbral de temperatura de asfalto (&lt;40°c vs &ge;40°c). mclaren con frío promedia +1.32 puestos ganados, mientras que con calor cae a +0.12 puestos (pérdida neta de -1.20 puestos frente a chasis más tolerantes al calor).
+                segmentando carreras según la temperatura del asfalto, comprobamos que algunos autos cambian por completo con el calor: mclaren gana +1.32 puestos en pistas frías, pero cae a +0.12 cuando el asfalto supera los 40°c.
               </p>
             </div>
 
-            <div class="space-y-2">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 7: impacto asimétrico del safety car</span>
+            <!-- INSIGHT 7 (COMPARACIÓN PORCENTUAL SIMPLE) -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">07 · el impacto asimétrico del safety car</span>
+              <div class="flex items-center gap-6 py-1">
+                <div><span class="text-xl font-[900] text-tinta">32%</span> <span class="text-[10px] text-tintaMuted">en pistas predecibles</span></div>
+                <div class="pl-5 border-l border-cremaBorde"><span class="text-xl font-[900] text-tinta">44.6%</span> <span class="text-[10px] text-tintaMuted">en pistas caóticas (+13.4 pp)</span></div>
+              </div>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> probabilidad condicional de remontada desde el fondo con y sin neutralización. en circuitos predecibles la remontada sube solo +10 puntos porcentuales (de 22% a 32%), mientras que en circuitos caóticos salta a 44.6% (+13.4 pp).
+                calculamos cuánto suben las chances de remontar desde el fondo cuando sale un auto de seguridad: en pistas limpias casi no mueve la aguja, pero en trazados urbanos caóticos dispara la probabilidad de entrar en puntos.
               </p>
             </div>
 
-            <div class="space-y-2 pl-0 sm:pl-6 sm:border-l sm:border-cremaBorde/60">
-              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">insight 8: trazabilidad y rol de la ia</span>
+            <!-- INSIGHT 8 (SOLO TEXTO CLARO) -->
+            <div class="space-y-2.5">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">08 · frontera clara entre dato calculado e ia</span>
               <p>
-                <strong class="font-[900] text-tinta">cómo se calculó:</strong> delimitación de frontera computacional: [dato verificado] para resultados directos de la base y fórmulas matemáticas, e [inferencia editorial] para el texto redactado por groq llama-3.3-70b-versatile, que actúa como productor editorial sin inventar cálculos.
+                todo cálculo matemático (correlaciones, clusters y desgaste) ocurre en python/js antes de llegar a la pantalla. <strong class="font-[800] text-tinta">groq</strong> nunca inventa cifras: recibe únicamente esa base verificada y cumple el rol de productor editorial para redactar el guion y mostrar su respaldo en lenguaje simple.
               </p>
             </div>
 
@@ -601,15 +649,6 @@
         <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed max-w-3xl">
           qué quedó afuera y por qué: dejé afuera la aerodinámica confidencial de túnel de viento porque pertenece a las fábricas y no hay datos públicos verificables, y las simulaciones de accidentes estocásticos porque agregarían incertidumbre aleatoria que destruiría el rigor del análisis.
         </p>
-
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para diagrama de figma: arquitectura del modelo de análisis ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            esquema visual de entradas, capas de cálculo en código y salidas al frontend
-          </span>
-        </div>
       </section>
 
       <!-- 05. USUARIO Y RECORRIDO -->
@@ -629,28 +668,73 @@
             </p>
           </div>
 
-          <div class="lg:col-span-7 space-y-3 pl-0 lg:pl-8">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">recorrido en pantalla</span>
+          <div class="lg:col-span-7 space-y-4 pl-0 lg:pl-8">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">decisión de ramificación</span>
             <p>
-              1. portada hero: contexto del gran premio y cuenta regresiva.<br>
-              2. superficie: neumático y punto crítico de degradación.<br>
-              3. pilotos: despliegue de cartas y ficha técnica conductual.<br>
-              4. el cruce: matriz pista versus clima versus piloto.<br>
-              5. redacción: mesa editorial para generar el guion del stream.
-            </p>
-            <p>
-              decisión de ramificación: el flujo principal es <strong class="font-[900] text-tinta">lineal (scrollytelling)</strong> para garantizar que el usuario entienda primero la física antes de ver los pilotos. pero agregué anclas en el menú superior para que en medio de un directo mateo pueda saltar a un módulo puntual en un solo clic.
+              el flujo principal es <strong class="font-[900] text-tinta">lineal (scrollytelling)</strong> para garantizar que el usuario entienda primero la física y el clima antes de mirar a los pilotos. pero agregué anclas en el menú superior para que en medio de un directo mateo pueda saltar a cualquier módulo —o directo a redacción— en un solo clic.
             </p>
           </div>
         </div>
 
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para captura de figma: flujo de pantallas y ramificación ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            wireframes de baja fidelidad versus interfaz implementada en código
-          </span>
+        <!-- EVOLUCIÓN INICIAL: PROTOTIPO EN FIGMA A LA IZQUIERDA + RECORRIDO ARRIBA Y VIDEO B&N ABAJO A LA DERECHA -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <div class="md:col-span-5 rounded-2xl overflow-hidden border border-cremaBorde bg-pureWhite/50 shadow-xs flex flex-col">
+            <div data-figma-zoom="1" class="overflow-hidden aspect-[3/4] w-full relative cursor-zoom-in flex-1">
+              <img src="assets/pirueta%20y%20racional/prototipo%20en%20figma.png" alt="Prototipo en Figma" class="w-full h-full object-cover object-top transition-transform duration-150 ease-out pointer-events-none will-change-transform" />
+            </div>
+            <div class="px-4 py-2.5 border-t border-cremaBorde text-[10px] text-tintaMuted flex justify-between mt-auto">
+              <span class="font-[700] text-tinta uppercase">prototipo en figma (mové el mouse para close-up)</span>
+              <span>zoom interactivo</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 flex flex-col justify-between gap-6">
+            <!-- RECORRIDO EN PANTALLA UBICADO EN EL ESPACIO SUPERIOR DERECHO -->
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">recorrido en pantalla</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-stretch">
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#1C1A17] text-[#F4F2EE] flex items-center justify-center font-[900] text-xs">1</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#1C1A17] text-[#F4F2EE] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">portada</span><span class="text-[8px] opacity-75 block leading-tight">gp activo</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#f7dcad] text-[#1C1A17] flex items-center justify-center font-[900] text-xs">2</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#f7dcad] text-[#1C1A17] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">superficie</span><span class="text-[8px] opacity-80 block leading-tight">cliff goma</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#93a29d] text-[#F4F2EE] flex items-center justify-center font-[900] text-xs">3</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#93a29d] text-[#F4F2EE] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">clima</span><span class="text-[8px] opacity-85 block leading-tight">asfalto</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#736428] text-[#F4F2EE] flex items-center justify-center font-[900] text-xs">4</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#736428] text-[#F4F2EE] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">gemelo</span><span class="text-[8px] opacity-85 block leading-tight">correlación</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#b83e4b] text-[#F4F2EE] flex items-center justify-center font-[900] text-xs">5</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#b83e4b] text-[#F4F2EE] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">pilotos</span><span class="text-[8px] opacity-85 block leading-tight">arquetipos</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#EAE6DF] border border-tinta/20 text-[#1C1A17] flex items-center justify-center font-[900] text-xs">6</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#EAE6DF] border border-tinta/15 text-[#1C1A17] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">el cruce</span><span class="text-[8px] text-tintaSuave block leading-tight">matriz 3d</span></div>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-[#1C1A17] text-[#F4F2EE] flex items-center justify-center font-[900] text-xs">7</div>
+                  <div class="w-full flex-1 rounded-2xl bg-[#1C1A17] text-[#F4F2EE] p-2 text-center space-y-0.5"><span class="text-[9px] font-[800] block leading-tight">redacción</span><span class="text-[8px] opacity-80 block leading-tight">guion ia</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIDEO B&N 16:9 ALINEADO A LA BASE -->
+            <div class="rounded-2xl overflow-hidden border border-cremaBorde bg-pureWhite/50 shadow-xs flex flex-col mt-auto">
+              <div class="aspect-video w-full overflow-hidden">
+                <video src="assets/pirueta%20y%20racional/version%20B%26N.mov" autoplay loop muted playsinline class="w-full h-full object-cover object-center"></video>
+              </div>
+              <div class="px-4 py-2.5 border-t border-cremaBorde bg-crema text-[10px] text-tintaMuted flex justify-between">
+                <span class="font-[700] text-tinta uppercase">prototipo temprano en movimiento</span>
+                <span>recorrido original en blanco y negro</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -663,34 +747,78 @@
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed border-t border-cremaBorde pt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed border-t border-cremaBorde pt-6">
           <div class="space-y-3">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">jerarquía por pantalla</span>
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">jerarquía por pantalla & lenguaje visual</span>
             <p>
-              en superficie lo más importante es el momento del cliff; en pilotos mandan las cartas y la consistencia; en el cruce manda la compatibilidad entre el trazado y el estilo.
+              en superficie manda el momento del cliff; en clima manda el salto térmico de asfalto; en pilotos mandan las cartas y la consistencia; en el cruce manda la compatibilidad pista–estilo; y en redacción manda el texto generado con su <strong class="font-[800] text-tinta">respaldo verificable en verde suave</strong> para no competir con la lectura.
             </p>
           </div>
           <div class="space-y-3 sm:pl-6">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">color y grilla</span>
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">por qué el racional es distinto a undertrack</span>
             <p>
-              negro carbono (`#09090b`) en la web para no deslumbrar durante streams nocturnos. grilla modular de 12 columnas con amplios silencios visuales para evitar el amontonamiento.
+              undertrack es una herramienta de vivo y streaming: usa contraste alto, acento lima (<code class="text-[11px] bg-cremaOscura/60 px-1 rounded">#d4ff32</code>) y controles táctiles para leer rápido. este racional, en cambio, es una <strong class="font-[800] text-tinta">memoria editorial de diseño</strong>: elegí crudo, tinta cálida y silencios amplios para bajar el ritmo y pensar las decisiones sin ruido de interfaz.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">interacción, glassmorphism y estado</span>
+            <p>
+              cada componente tiene un porqué: botones pill táctiles con feedback claro, glassmorphism sutil en selectores y pop-ups de evidencia, y carpetas plegables por circuito en redacción para ordenar el historial sin saturar la pantalla.
             </p>
           </div>
           <div class="space-y-3 sm:pl-6">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">tipografía & traducción</span>
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">de figma al código real</span>
             <p>
-              inter con jerarquías marcadas. lo que no estaba en figma: estados de hover, modales dinámicos, animaciones sincronizadas al scroll, integración con la api y responsive real.
+              lo que no existía en los bocetos estáticos: estados de hover con cotas físicas, modales flotantes de respaldo, filtros dinámicos por ronda, historial autenticado y responsive real.
             </p>
           </div>
         </div>
 
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para captura de figma: sistema de diseño, tipografía y componentes ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            paleta cromática, pesos tipográficos de inter y componentes interactivos
-          </span>
+        <!-- MOODBOARD SIN RECORTAR A LA IZQUIERDA + PALETA ELEGANTE & TIPOGRAFÍAS AL COSTADO -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-t border-cremaBorde pt-6">
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-cremaBorde bg-pureWhite/50 shadow-xs">
+            <img src="assets/pirueta%20y%20racional/inspo%20de%20figma.png" alt="Moodboard de inspiración en Figma" class="w-full h-auto object-contain" />
+            <div class="px-4 py-2.5 border-t border-cremaBorde text-[10px] text-tintaMuted flex justify-between">
+              <span class="font-[700] text-tinta uppercase">moodboard en figma</span>
+              <span>sin recortes · referencias visuales</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6 text-xs">
+            <div class="space-y-3">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">paleta cromática</span>
+              <div class="grid grid-cols-5 gap-2">
+                <div class="rounded-2xl overflow-hidden border border-tinta/15 bg-pureWhite/60">
+                  <div class="h-14 bg-[#09090B]"></div>
+                  <div class="p-2 text-center"><span class="font-[800] text-[10px] text-tinta block">#09090B</span></div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-tinta/15 bg-pureWhite/60">
+                  <div class="h-14 bg-[#D4FF32]"></div>
+                  <div class="p-2 text-center"><span class="font-[800] text-[10px] text-tinta block">#D4FF32</span></div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-tinta/15 bg-pureWhite/60">
+                  <div class="h-14 bg-[#FF1801]"></div>
+                  <div class="p-2 text-center"><span class="font-[800] text-[10px] text-tinta block">#FF1801</span></div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-tinta/15 bg-pureWhite/60">
+                  <div class="h-14 bg-[#F4F2EE]"></div>
+                  <div class="p-2 text-center"><span class="font-[800] text-[10px] text-tinta block">#F4F2EE</span></div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-tinta/15 bg-pureWhite/60">
+                  <div class="h-14 bg-[#1C1A17]"></div>
+                  <div class="p-2 text-center"><span class="font-[800] text-[10px] text-tinta block">#1C1A17</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-cremaBorde">
+              <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">sistema tipográfico y tamaños</span>
+              <div class="space-y-2 text-tintaSuave font-[300] leading-relaxed">
+                <p><strong class="font-[900] text-tinta">inter (100 thin a 900 black):</strong> titulares hero en 48–64px, subtítulos de módulos en 20–30px, cuerpo editorial en 13–14px y micro-etiquetas de telemetría en 10–11px.</p>
+                <p><strong class="font-[900] text-tinta">caveat (14–16px):</strong> anotaciones manuscritas del proceso creativo en el racional.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -704,36 +832,31 @@
         </div>
 
         <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed max-w-3xl">
-          mi recorte no son comunas ni barrios urbanos: son los <strong class="font-[900] text-tinta">circuitos de grado 1 homologados por la fia</strong>. comparé dos extremos físicos del campeonato:
+          el recorte territorial del proyecto son los <strong class="font-[900] text-tinta">circuitos de grado 1 homologados por la fia</strong>, y el recorte temporal acompañó la recta final real de la temporada 2026: empecé a construir y validar los pronósticos <strong class="font-[900] text-tinta">antes del gp de interlagos 2026</strong>, continuando carrera a carrera por <strong class="font-[900] text-tinta">las vegas</strong>, <strong class="font-[900] text-tinta">qatar</strong> y el cierre en <strong class="font-[900] text-tinta">abu dhabi 2026</strong>.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed border-t border-cremaBorde pt-4">
-          <div class="space-y-2">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">autódromo de interlagos (san pablo)</span>
-            <p>
-              trazado permanente tradicional de 4.3 km, sentido antihorario, asfalto abrasivo que castiga el neumático lateralmente y temperaturas que pasan los <strong class="font-[900] text-tinta">50°c</strong>.
-            </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-[300] text-tintaSuave leading-relaxed border-t border-cremaBorde pt-5">
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">interlagos (r21)</span>
+            <p>4.3 km con 43m de desnivel y asfalto templado (38–42°c). punto de partida del modelo.</p>
           </div>
-          <div class="space-y-2 pl-0 sm:pl-8">
-            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">las vegas strip circuit (nevada)</span>
-            <p>
-              circuito callejero de 6.2 km, asfalto urbano liso de bajísimo agarre, recta de 1.9 km donde la goma se congela y temperaturas nocturnas de hasta <strong class="font-[900] text-tinta">10°c</strong> (la trampa del graining).
-            </p>
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">las vegas (r22)</span>
+            <p>callejero nocturno de 6.2 km a 10°c y recta de 1.9 km con alto riesgo de graining.</p>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">qatar · lusail (r23)</span>
+            <p>5.4 km de carga lateral extrema (&gt;5g) y abrasión máxima que obliga a 2–3 paradas.</p>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">abu dhabi (r24)</span>
+            <p>yas marina (5.28 km) con caída térmica crepuscular &gt;8°c al caer la noche.</p>
           </div>
         </div>
 
         <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed">
-          terminología correcta adoptada: stint, the cliff, graining, blistering, undercut, overcut, compound y track temp.
+          terminología técnica adoptada: stint, the cliff, graining, blistering, undercut, overcut, compound y track temp.
         </p>
-
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para trazados de figma: mapa de interlagos vs las vegas ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            planimetría oficial fia, curvas de desaceleración y sectores térmicos
-          </span>
-        </div>
       </section>
 
       <!-- 08. PROCESO Y USO DE IA -->
@@ -772,17 +895,33 @@
           </div>
         </div>
 
-        <p class="text-xs sm:text-[13px] font-[300] text-tintaSuave leading-relaxed max-w-3xl">
-          modelos y gestión de prompt: conecté con groq cloud api usando <strong class="font-[900] text-tinta">llama-3.3-70b-versatile</strong>. el system prompt recibe únicamente el json con los cálculos ya verificados de degradación y arquetipos, actuando como productor editorial sin reemplazar la matemática del sistema.
-        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-[300] text-tintaSuave leading-relaxed border-t border-cremaBorde pt-5">
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">groq cloud api + proxy</span>
+            <p>
+              conecté la mesa de redacción con <strong class="font-[800] text-tinta">groq</strong> (<code class="text-[10px] bg-cremaOscura/60 px-1 rounded">qwen/qwen3.8-27b</code> y endpoint serverless <code class="text-[10px] bg-cremaOscura/60 px-1 rounded">/api/groq</code>). el system prompt inyecta exclusivamente la base verificada por circuito activo (<code class="text-[10px]">informacion_para_groq.md</code>) y exige un bloque <strong class="font-[800] text-tinta">respaldo</strong> legible en cada respuesta.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">supabase (auth & historial)</span>
+            <p>
+              integré <strong class="font-[800] text-tinta">supabase</strong> para autenticación real de usuarios (login, sign up y redirección limpia en vercel) y persistencia en la tabla <code class="text-[10px] bg-cremaOscura/60 px-1 rounded">chat_history</code>, permitiendo que cada creador guarde y recupere sus conversaciones por circuito.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-wider font-[900] text-tinta block">apis & datos (openf1 / ergast)</span>
+            <p>
+              todo lo cuantitativo proviene de <strong class="font-[800] text-tinta">openf1</strong>, <strong class="font-[800] text-tinta">ergast</strong> y cronometraje fia. la ia actúa únicamente como traductora editorial con temperatura baja (0.2–0.3), sin inventar jamás un tiempo ni una probabilidad.
+            </p>
+          </div>
+        </div>
 
-        <div class="w-full py-10 border border-dashed border-cremaBorde rounded-xl text-center space-y-1 bg-cremaOscura/20">
-          <span class="text-[10px] uppercase tracking-wider text-tintaMuted font-[700] block">
-            [ espacio para captura de figma: bocetos previos, iteraciones y prompts ]
-          </span>
-          <span class="text-[11px] text-tintaTenue font-[300] block">
-            registro del proceso humano: dibujos en figma anteriores al código y pruebas de prompting
-          </span>
+        <!-- REFLEXIÓN FINAL COMO DISEÑADORA SOBRE EL PROYECTO -->
+        <div class="mt-10 pt-8 border-t border-cremaBorde space-y-3 max-w-3xl">
+          <span class="text-[10px] uppercase tracking-[0.2em] font-[900] text-tintaMuted block">reflexión final como diseñadora</span>
+          <p class="text-sm sm:text-base font-[300] text-tinta leading-relaxed">
+            construir <strong class="font-[900]">undertrack</strong> me enseñó que el verdadero desafío cuando trabajamos con datos complejos e inteligencia artificial no está en juntar más números, sino en <strong class="font-[900]">saber editarlos, ponerles límites y traducirlos en decisiones claras para una persona real</strong>. entre la mesa de redacción pensada para el vivo y la pirueta espacial de este racional, entendí que diseñar información también es hacerse cargo de lo que se descarta y de cómo hacemos sentir aquello que los números solos no alcanzan a contar.
+          </p>
         </div>
       </section>
 
@@ -1214,36 +1353,38 @@
       const sections = Array.from(document.querySelectorAll('section[id]'));
       
       let activeIndex = 0;
-      const itemHeight = 30;
+      const itemHeight = 42;
 
       function updateCylinder(index) {
         activeIndex = Math.max(0, Math.min(items.length - 1, index));
-        const translateY = -activeIndex * itemHeight + 120;
+        const translateY = -activeIndex * itemHeight + 150;
         drum.style.transform = `translateY(${translateY}px)`;
 
         items.forEach((item, i) => {
           const delta = i - activeIndex;
           if (delta === 0) {
-            item.style.transform = 'rotateX(0deg) scale(1.08) translateZ(8px)';
+            item.style.transform = 'rotateX(0deg) scale(1.08)';
             item.style.opacity = '1';
             item.style.fontWeight = '900';
             item.style.color = '#1C1A17';
           } else if (Math.abs(delta) === 1) {
-            const rot = delta * 24;
-            item.style.transform = `rotateX(${-rot}deg) scale(0.94) translateZ(-12px)`;
-            item.style.opacity = '0.5';
-            item.style.fontWeight = '400';
+            item.style.transform = `rotateX(${-delta * 6}deg) scale(0.98)`;
+            item.style.opacity = '0.78';
+            item.style.fontWeight = '500';
             item.style.color = '#7D766C';
           } else if (Math.abs(delta) === 2) {
-            const rot = delta * 22;
-            item.style.transform = `rotateX(${-rot}deg) scale(0.84) translateZ(-35px)`;
-            item.style.opacity = '0.25';
+            item.style.transform = `rotateX(${-delta * 6}deg) scale(0.94)`;
+            item.style.opacity = '0.58';
+            item.style.fontWeight = '400';
+            item.style.color = '#8C857A';
+          } else if (Math.abs(delta) === 3) {
+            item.style.transform = `rotateX(${-delta * 5}deg) scale(0.90)`;
+            item.style.opacity = '0.42';
             item.style.fontWeight = '300';
-            item.style.color = '#ABA498';
+            item.style.color = '#9E968B';
           } else {
-            const rot = Math.sign(delta) * 50;
-            item.style.transform = `rotateX(${-rot}deg) scale(0.72) translateZ(-60px)`;
-            item.style.opacity = '0.1';
+            item.style.transform = `rotateX(${-Math.sign(delta) * 14}deg) scale(0.86)`;
+            item.style.opacity = '0.28';
             item.style.fontWeight = '300';
             item.style.color = '#ABA498';
           }
@@ -1824,8 +1965,25 @@
         tabPirueta.classList.add('text-[#F4F2EE]/65', 'font-[500]');
       }
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-figma-zoom="1"]').forEach(box => {
+        const img = box.querySelector('img');
+        if (!img) return;
+        box.addEventListener('mousemove', (ev) => {
+          const r = box.getBoundingClientRect();
+          const x = Math.max(0, Math.min(100, ((ev.clientX - r.left) / r.width) * 100));
+          const y = Math.max(0, Math.min(100, ((ev.clientY - r.top) / r.height) * 100));
+          img.style.transformOrigin = `${x}% ${y}%`;
+          img.style.transform = 'scale(2.25)';
+        });
+        box.addEventListener('mouseleave', () => {
+          img.style.transform = 'scale(1)';
+          img.style.transformOrigin = 'center center';
+        });
+      });
+    });
   </script>
-</script>
 
 </body>
 </html>
