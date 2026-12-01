@@ -1,137 +1,144 @@
 # UNDERTRACK — F1 CIRCUIT PHYSICS & INTELLIGENCE PLATFORM
 
-UNDERTRACK es una web pensada para creadores de contenido de Fórmula 1. Busca transformar grandes cantidades de datos complejos -telemetría, circuitos, pilotos, neumáticos y condiciones de carrera— en información clara y fácil de entender.
+**undertrack** es una web pensada para creadores de contenido de fórmula 1. busca transformar grandes cantidades de datos complejos —telemetría, circuitos, pilotos, neumáticos y condiciones de carrera— en información clara, accionable y lista para contar en vivo.
 
-a través del análisis estadístico y Machine Learning (agrupamiento de trazados por K-Means, correlación de circuitos gemelos de Pearson y perfiles de conducta de pilotos), identifica patrones y relaciones que no son evidentes a simple vista. Luego, utiliza inteligencia artificial para interpretar esos hallazgos y ayudar a convertirlos en historias e ideas de contenido.
+a través del análisis estadístico y machine learning (**agrupamiento de trazados por k-means**, **correlación de circuitos gemelos de pearson** y **perfiles de conducta de pilotos en 9 variables**), identifica patrones físicos que no son evidentes a simple vista. luego, conecta esa base verificada con inteligencia artificial (**groq cloud · `qwen/qwen3.8-27b`**) y persistencia (**supabase**) para ayudar a convertir esos hallazgos en guiones e historias con respaldo real.
 
-el objetivo: mirar la Fórmula 1 MÁS ALLÁ DE LOS RESULTADOS y descubrir historias escondidas en los datos.
+el objetivo: mirar la fórmula 1 **MÁS ALLÁ DE LOS RESULTADOS** y traducir 4 horas de preproducción dispersa en una decisión narrativa clara en **menos de un minuto**.
 
 ---
 
 ## INTEGRANTE
-* ZOE Dottori
+* **ZOE DOTTORI**
 
 ---
 
 ## ENTREGAS
 
 ### ENTREGA 1 — HIPÓTESIS Y CONTEXTO
-* consigna:
-  * elegir un tópico (moda, medios, planificación urbana o redes sociales) y formular una hipótesis de trabajo.
-  * presentar los datasets seleccionados, un perfil de usuario, las funcionalidades principales de la app y un conjunto de referentes (diseño, interfaz, utilidad, datos).
-* enlaces:
+* **consigna:**
+  * elegir un tópico (medios / creación de contenido) y formular una hipótesis de trabajo.
+  * presentar los datasets seleccionados, un perfil de usuario (**mateo**, streamer de f1), las funcionalidades principales y referentes de diseño e interfaz.
+* **enlaces:**
   * presentación entrega 1 y 2: https://www.figma.com/deck/Kb1HjxiWL3kISvR1UWg6Ce/entrega-uno-y-dos---zoe?node-id=1-42&t=Q3t8jyauj1cGhCbV-1
 
 ### ENTREGA 2 — PROTOTIPO DE BAJA FIDELIDAD
-* consigna:
+* **consigna:**
   * presentar el flujo de la app en papel, figma o esquema digital, evidenciando cómo interviene la ia en el proceso.
   * fundamentar los descubrimientos basados en datos y por qué el diseño responde a la hipótesis planteada.
-* enlaces:
+* **enlaces:**
   * presentación entrega 1 y 2: https://www.figma.com/deck/Kb1HjxiWL3kISvR1UWg6Ce/entrega-uno-y-dos---zoe?node-id=1-42&t=Q3t8jyauj1cGhCbV-1
 
 ### ENTREGA 3 — PROTOTIPO ONLINE FUNCIONAL
-* consigna:
-  * publicar la app operativa, con integración de ia en tiempo real (groq api).
+* **consigna:**
+  * publicar la app operativa, con integración de ia en tiempo real (**groq api**).
   * incluir una página de racional que explique la hipótesis, el procesamiento de datos y el rol de la ia.
   * demo en vivo durante la clase.
-* enlaces:
+* **enlaces:**
   * url del prototipo online funcional: https://undertrackentregatres.vercel.app/
   * link de presentación entrega 3: https://www.figma.com/deck/lLHgU3QCCDDmR7rKRdABd2
 
-### ENTREGA 4 — VERSIÓN FINAL
-* consigna:
+### ENTREGA 4 — VERSIÓN FINAL DE LA APP Y RACIONAL
+* **consigna:**
   * presentar el mayor grado de avance alcanzado, con demo en vivo.
   * explicar y defender las decisiones de diseño, datos y prompting tomadas a lo largo del proyecto.
-* enlaces y entregables:
+* **enlaces y entregables:**
   * url del prototipo online funcional: https://undertrack-app.vercel.app/
+  * mesa de redacción (ia + supabase): https://undertrack-app.vercel.app/redaccion
+  * racional de diseño + modo pirueta (html): https://undertrack-app.vercel.app/racional
   * link de presentación entrega 4 (figma deck): https://www.figma.com/deck/R7iLoGpIJJqOM7iI3XqnVI
-  * racional de diseño y memoria metodológica (html): https://undertrackentregatres.vercel.app/racional
+
+### ENTREGA FINAL — PRESENTACIÓN Y DEFENSA INTEGRAL
+* **consigna:**
+  * pitch completo de **15 minutos** (10 minutos de presentación + 5 minutos de demo en vivo de la web, redacción y racional/pirueta), haciendo foco en el **backoffice** (metodología **crisp-dm**, fórmulas, k-means, pearson, apis, prompts y decisiones de diseño).
+* **enlaces y entregables:**
+  * presentación final / pdf (figma deck): https://www.figma.com/deck/0zXAkMHmjMXmhCIvJhz8HY
+  * archivos exportados en el repo: `entregas/entrega_final/` (`ENTREGA FINAL - ZOE (UNDERTRACK).pdf`, `ENTREGA FINAL - undertrack - explicación.pdf`, `ENTREGA FINAL - undertrack - guión.pdf`)
 
 ---
 
 ## DESCRIPCIÓN DEL PROYECTO
 
-UNDERTRACK aborda la previa del Gran Premio de Brasil analizando cómo las variables físicas de la pista condicionan el rendimiento mecánico y el estilo de manejo de los pilotos:
+**undertrack** acompaña la recta final de la temporada 2026 (**interlagos r21 → las vegas r22 → qatar r23 → abu dhabi r24**) analizando cómo las variables físicas de la pista condicionan el rendimiento mecánico y el estilo de manejo de los pilotos:
 
-* ACTO 0: LA ESPERA (HERO)
-  cuenta regresiva en vivo hacia la carrera, selector de grandes premios y contexto histórico con estética vintage de boxes.
+* **01 · PORTADA HERO**
+  contexto del gran premio activo, cuenta regresiva en vivo hacia la carrera y selector de rondas con estética de boxes.
 
-* ACTO 1: UNDER THE SURFACE (FÍSICA DE PISTAS)
-  agrupamiento no supervisado K-Means (K=4, inercia 59.78). Visualización del trazado tridimensional de Interlagos, su desnivel característico de 43 metros, línea de tiempo con hitos del circuito y telemetría de frenada y asfalto.
+* **02 · SUPERFICIE (UNDER THE SURFACE)**
+  agrupamiento no supervisado **k-means (k=4)** sobre 5 variables físicas normalizadas (`% curvas lentas`, `% curvas rápidas`, `% acelerador a fondo`, `severidad brembo 1–5`, `abrasión pirelli 1–5`), compuestos c1–c5 y proyección de **the cliff** (vuelta crítica donde el desgaste supera el costo de boxes).
 
-* ACTO 2: THE SIGNAL (CIRCUITOS GEMELOS)
-  correlación multivariable de Pearson (r = 0.846). Comparación mecánica directa entre Interlagos y el Red Bull Ring de Austria, demostrando cómo exigencias físicas equivalentes anticipan el rendimiento de motores y chasis.
+* **03 · CLIMA**
+  temperatura ambiente y de asfalto, humedad, viento y sensibilidad térmica del chasis (`<40°c` vs `≥40°c`), mostrando cómo el salto térmico cambia el rendimiento neto de cada equipo.
 
-* ACTO 3: UNDER THE HELMET (ESTILOS DE MANEJO)
-  clasificación de 10 pilotos de la grilla según consistencia, paradas en boxes, puntos y deltas bajo condiciones climáticas adversas, integrando monoplazas animados e indicadores de rendimiento.
+* **04 · GEMELO (THE SIGNAL)**
+  correlación multivariable de **pearson** entre circuitos de continentes opuestos (`interlagos` ↔ `red bull ring` con `r = 0.846`; `bakú` ↔ `las vegas` con `r = 0.824`) para anticipar comportamiento mecánico.
 
-* ACTO 4: THE CROSSOVER (PREDICTIVE ENGINE)
-  panel de cruce de datos que evalúa la neutralización de la ventaja mecánica según la temperatura del asfalto y el desnivel del circuito.
+* **05 · PILOTOS (UNDER THE HELMET)**
+  matriz de conducta real en **9 variables objetivas** y clasificación en **5 arquetipos** (*élite metronómico*, *élite agresivo*, *piloto de lluvia*, *gestor de midfield*, *oportunista*), con despliegue de cartas y consistencia `σ`.
+
+* **06 · EL CRUCE (THE CROSSOVER)**
+  matriz interactiva **pista × clima × piloto** (match vs mismatch) que evalúa cuándo la geometría del trazado neutraliza la ventaja del auto o potencia un estilo agresivo, sumando el impacto asimétrico del safety car.
+
+* **07 · REDACCIÓN (IA + SUPABASE)**
+  mesa editorial conectada a **groq (`qwen/qwen3.8-27b`)** vía proxy serverless (`/api/groq`) con temperatura baja (`0.2–0.3`). inyecta únicamente la base verificada (`prompts/informacion_para_groq.md`), exige un bloque **respaldo** verificable en cada respuesta y guarda el historial autenticado por circuito en **supabase** (`chat_history`).
+
+* **08 · RACIONAL Y PIRUETA (`racional.html`)**
+  memoria editorial de diseño en papel crudo (`#F4F2EE`) y tinta cálida (`#1C1A17`) —pensada en contraste con la estética de vivo de **undertrack**— que documenta los **8 descubrimientos empíricos**, la bitácora de descartes de ia y un **modo pirueta** espacial en 3d para recorrer las tarjetas sin perder el hilo.
 
 ---
 
 ## ESTRUCTURA DEL REPOSITORIO
 
-La organización de carpetas responde a la estructura solicitada por la cátedra:
+la organización de carpetas responde a la estructura solicitada por la cátedra:
 
 ```text
-nombre_proyecto/
-├── readme.md               # Descripción, integrantes, estructura y fuentes
-├── decisiones.md           # Registro fechado de hipótesis probadas y descartadas
-├── .gitignore              # Configuración de exclusiones de archivos
-├── datasets/               # Archivos CSV originales sin procesar
-│   ├── diccionario.md      # Descripción de columnas, unidades y filtros aplicados
-│   └── ... (20 archivos CSV brutos)
-├── datasets_procesados/    # Datasets limpios, filtrados y tablas maestras
-│   ├── diccionario_de_datos.md
-│   ├── datos_cruzados/
-│   └── datasets_maestros/
+F1/
+├── readme.md                     # descripción, integrante, entregas, estructura y fuentes
+├── decisiones.md                 # registro fechado de hipótesis, descartes y decisiones
+├── .gitignore                    # exclusiones de archivos y claves
+├── index.html                    # redirección raíz hacia app/index.html
+├── vercel.json                   # rewrites para deploy en vercel
+├── datasets/                     # 20 archivos csv originales sin procesar + diccionario.md
+├── datasets_procesados/          # 20 csv normalizados + diccionario_de_datos.md
+│   ├── datasets_maestros/        # tablas consolidadas por circuito y piloto
+│   └── datos_cruzados/           # cruces de clima, compuestos, gemelos y conducta
 ├── diseno/
-│   ├── referencias/        # Material visual de referencia y recursos gráficos
-│   │   └── crops_de_trabajo/
-│   └── prototipos/
-│       ├── flujo de la web en BAJA.pdf
-│       ├── prototipo_v1/
-│       └── prototipo_v2/
-├── prompts/                # Prompts utilizados con modelos de lenguaje
+│   ├── referencias/              # referentes visuales, logos, pilotos, escuderías, crops e inspiración/
+│   └── prototipos/               # flujo en baja, prototipo_v1/, prototipo_v2/, components/, pantalla superficie/
+├── prompts/                      # prompts versionados y base verificada para groq
 │   ├── prompt_plan_v1.md
-│   └── prompt_plan_v2.md
-├── codigo/                 # Scripts de descarga, normalización y modelado
-│   ├── clustering_pilotos.py
-│   ├── descubrir_patrones.py
-│   ├── generar_datasets_maestros.py
-│   ├── limpiar_y_procesar.py
-│   └── modelado_y_evaluacion.py
-├── entregas/               # Registro documental por entrega
+│   ├── prompt_plan_v2.md
+│   └── informacion_para_groq.md
+├── codigo/                       # scripts python de descarga, limpieza, cruce y modelado
+├── entregas/                     # registro documental por entrega
 │   ├── entrega_1/
 │   ├── entrega_2/
 │   ├── entrega_3/
-│   └── entrega_4/
-│       ├── racional.html   # Racional interactivo editorial en html
-│       └── racional.md     # Memoria técnica completa en markdown
-└── app/                    # Directorio de producción para publicación web
-    ├── index.html          # Estructura principal
-    ├── estilos.css         # Hoja de estilos
-    ├── script.js           # Lógica interactiva y control de scroll
-    ├── data/
-    │   └── data.js         # Datos de telemetría y configuración
-    └── assets/             # Circuitos, escuderías, fondos, logo y pilotos
+│   ├── entrega_4/
+│   └── entrega_final/            # pdfs finales, guión y material de presentación
+└── app/                          # directorio de producción web
+    ├── index.html                # experiencia principal scrollytelling
+    ├── redaccion.html            # mesa editorial ia (groq) + historial (supabase)
+    ├── racional.html             # memoria de diseño + modo pirueta
+    ├── api/groq.js               # proxy serverless para groq cloud
+    ├── estilos.css               # estilos globales
+    ├── script.js                 # lógica interactiva y scroll
+    ├── data/                     # datos procesados para el frontend
+    └── assets/                   # circuitos, escuderías, fondos, pilotos y pirueta y racional/
 ```
 
 ---
 
 ## FUENTES DE DATOS
 
-1. ERGAST MOTOR RACING DATABASE
-   tiempos de vuelta oficiales, cronometraje de paradas en boxes, clasificaciones y resultados históricos de carrera.
+1. **ERGAST MOTOR RACING DATABASE**
+   tiempos de vuelta oficiales, cronometraje de paradas en boxes, clasificaciones y resultados históricos (`2018–2026`).
 
-2. OPENF1 API
-   telemetría de compuestos de neumáticos en tiempo real y registros meteorológicos de pista y aire.
+2. **OPENF1 API**
+   telemetría de compuestos por vuelta (`soft`, `medium`, `hard`) y registros meteorológicos minuto a minuto de pista y aire.
 
-3. PIRELLI MOTORSPORT ARCHIVE
-   niveles de abrasión del asfalto y nominaciones oficiales de compuestos secos (C1 a C5).
+3. **PIRELLI MOTORSPORT ARCHIVE**
+   niveles de abrasión del asfalto y nominaciones oficiales de compuestos secos (`c1` a `c5`).
 
-4. FIA CIRCUIT HOMOLOGATION & BREMBO DATA
-   topografía, longitud oficial, cantidad de curvas y escalas de severidad de frenada.
-
-
+4. **FIA CIRCUIT HOMOLOGATION & BREMBO DATA**
+   topografía, longitud oficial, cantidad de curvas y escalas de severidad de frenada en fuerzas g.
