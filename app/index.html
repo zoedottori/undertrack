@@ -1289,87 +1289,88 @@
           </div>
         </div>
 
-        <!-- BLOQUE 2: BENTO CLIMA EN BOXES RECTANGULARES AMPLIOS CON MAYOR ESPACIO EN BLANCO -->
-        <div id="pressure" class="w-full lg:w-[58%] pt-10 lg:pt-16 will-change-transform">
-          <div class="grid grid-cols-1 gap-6 items-stretch">
-        
-        <!-- BOX 1 (RECTANGULAR ANCHO): CLIMA GENERAL -->
-        <div class="relative overflow-hidden rounded-[2rem] bg-[#ECEEF2]/88 backdrop-blur-md text-[#111114] p-7 sm:p-9 flex flex-col justify-between gap-8 shadow-2xl border border-white/40 reveal-blur hover:-translate-y-1 transition-all duration-500">
-          <!-- Aura luminosa pulsante en la base -->
-          <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[115%] h-56 rounded-full bg-[radial-gradient(circle,rgba(234,255,50,0.85)_0%,rgba(250,204,21,0.45)_45%,transparent_72%)] blur-2xl pointer-events-none animate-pulse"></div>
+        <!-- BLOQUE 2: BENTO CLIMA COMPACTO EN BOXES ESTILO CÁPSULA (MÁS CHICOS + ESTÉTICA UNDERTRACK) -->
+        <div id="pressure" class="w-full lg:w-[56%] pt-6 lg:pt-8 will-change-transform">
+          <div class="max-w-xl ml-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
 
-          <div class="relative z-10 flex items-start justify-between gap-6">
-            <div>
-              <h4 class="font-[900] text-4xl sm:text-5xl tracking-tighter leading-none text-[#111114]">
-                Tarde cálida, noche fresca.
-              </h4>
-              <p class="text-xs sm:text-sm font-[400] text-[#111114]/75 mt-2">
-                Domingo 6 de diciembre · 10:00hs ARG / 17:00hs Yas Marina
+            <!-- /01/ AIRE EN LARGADA -->
+            <div class="relative overflow-hidden rounded-[1.5rem] bg-[#ECEEF2]/92 backdrop-blur-md text-[#111114] px-5 py-4 flex flex-col justify-between gap-3 shadow-lg border border-white/40 reveal-blur hover:-translate-y-0.5 transition-all duration-300">
+              <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[110%] h-24 rounded-full bg-[radial-gradient(circle,rgba(212,255,50,0.55)_0%,transparent_70%)] blur-xl pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-[10px] font-mono font-[800] tracking-widest text-[#111114]/55">/01/ AIRE</span>
+                <span class="text-[10px] font-[600] text-[#111114]/60">10hs ARG · 17hs LOC</span>
+              </div>
+              <div class="relative z-10 flex items-baseline justify-between gap-3">
+                <span class="font-[900] text-3xl sm:text-4xl tracking-tighter leading-none text-[#111114]">26<sup class="text-base font-[700] ml-0.5">°C</sup></span>
+                <span class="text-xs font-[800] text-[#111114] text-right leading-tight">tarde cálida,<br>noche fresca</span>
+              </div>
+            </div>
+
+            <!-- /02/ MÉTRICAS DE PISTA -->
+            <div class="rounded-[1.5rem] bg-[#141518]/88 backdrop-blur-md border border-white/15 text-white px-5 py-4 flex flex-col justify-between gap-3 shadow-lg reveal-blur hover:-translate-y-0.5 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-[800] tracking-widest text-white/50">/02/ CONDICIÓN</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#d4ff32]"></span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-white/10">
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider text-white/50 block">LLUVIA</span>
+                  <span class="font-[900] text-lg text-white">0%</span>
+                </div>
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider text-white/50 block">VIENTO</span>
+                  <span class="font-[900] text-lg text-white">19<span class="text-[10px] font-[500] text-white/60 ml-0.5">km/h</span></span>
+                </div>
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider text-white/50 block">HUM.</span>
+                  <span class="font-[900] text-lg text-white">62%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- /03/ ASFALTO -->
+            <div class="rounded-[1.5rem] bg-[#141518]/88 backdrop-blur-md border border-white/15 text-white px-5 py-4 flex flex-col justify-between gap-3 shadow-lg reveal-blur hover:-translate-y-0.5 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-[800] tracking-widest text-white/50">/03/ ASFALTO</span>
+                <span class="text-[11px] font-[800] text-[#d4ff32]">32°C → 24°C</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] text-white/65">
+                  <span>24°C noche</span>
+                  <span class="text-white/90 font-[700]">-8°C caída</span>
+                  <span>32°C sol</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-white/10 p-0.5 flex items-center overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-gradient-to-r from-[#60A5FA] via-[#d4ff32] to-[#FFA726]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- /04/ SAFETY CAR -->
+            <div class="rounded-[1.5rem] bg-[#141518]/88 backdrop-blur-md border border-white/15 text-white px-5 py-4 flex flex-col justify-between gap-2 shadow-lg reveal-blur hover:-translate-y-0.5 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-[800] tracking-widest text-white/50">/04/ SAFETY CAR</span>
+                <span class="text-[10px] text-white/45 uppercase">yas marina</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-[900] text-3xl tracking-tight text-[#d4ff32]">38%</span>
+                <span class="text-[11px] font-[400] text-white/75 text-right leading-tight">probabilidad de<br>neutralización</span>
+              </div>
+            </div>
+
+            <!-- /05/ QUÉ PASA EN CARRERA (PILL PROTAGONISTA LIMA INCLINADO) -->
+            <div class="sm:col-span-2 rounded-[1.5rem] bg-[#d4ff32] text-[#111114] px-5 py-4 flex flex-col justify-between gap-2 shadow-[0_12px_36px_rgba(212,255,50,0.28)] border border-white/30 reveal-blur lg:-rotate-1 hover:rotate-0 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-[900] tracking-widest text-[#111114]/70">/05/ QUÉ PASA EN CARRERA</span>
+                <span class="text-[9px] font-sans font-[800] uppercase px-2.5 py-0.5 rounded-full bg-[#111114] text-[#d4ff32]">ESTRATEGIA</span>
+              </div>
+              <p class="text-xs sm:text-[13px] font-[500] leading-snug text-[#111114]">
+                <strong class="font-[900]">1 parada nominal (V20–26):</strong> Medio (C4) a Duro (C3). Al bajar 8°C el asfalto de noche, el auto pierde agarre delantero si no ajustan el ala en boxes.
               </p>
             </div>
-            <div class="text-right leading-none shrink-0">
-              <span class="text-[11px] font-sans uppercase tracking-widest text-[#111114]/60 block mb-1.5">AIRE EN LARGADA</span>
-              <span class="font-[900] text-5xl sm:text-6xl tracking-tighter text-[#111114]">26<sup class="text-2xl font-[700] ml-0.5">°C</sup></span>
-            </div>
-          </div>
 
-          <!-- 3 MÉTRICAS CLARAS CON ESPACIO EN BLANCO -->
-          <div class="relative z-10 grid grid-cols-3 gap-6 pt-6 border-t border-[#111114]/15">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">LLUVIA</span>
-              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">0%</span>
-            </div>
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">VIENTO NO</span>
-              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">19 <span class="text-sm font-[600]">km/h</span></span>
-            </div>
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-[700] text-[#111114]/60 block mb-1">HUMEDAD</span>
-              <span class="font-[900] text-2xl sm:text-3xl text-[#111114]">62%</span>
-            </div>
           </div>
         </div>
-
-        <!-- FILA INFERIOR: DOS BOXES RECTANGULARES CON MAYOR ESPACIO EN BLANCO -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          
-          <!-- BOX 2: ASFALTO Y SAFETY CAR -->
-          <div class="rounded-[2rem] bg-[#18191D]/82 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xl reveal-blur hover:-translate-y-1 transition-all duration-500">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h5 class="font-[800] text-xl text-white tracking-tight">Asfalto &amp; Safety Car</h5>
-                <span class="text-xs sm:text-sm text-white/60 block mt-1">pista 32°C → 24°C en carrera</span>
-              </div>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-[#d4ff32] font-sans font-[800] text-xs sm:text-sm shrink-0">38% SC</span>
-            </div>
-
-            <div class="space-y-2.5 pt-2">
-              <div class="flex items-center justify-between text-xs font-sans text-white/80">
-                <span>24°C Noche</span>
-                <span class="text-[#d4ff32] font-[800]">28°C Máx</span>
-                <span>32°C Asfalto</span>
-              </div>
-              <div class="h-3 w-full rounded-full bg-white/10 p-0.5 flex items-center overflow-hidden">
-                <div class="h-full w-full rounded-full bg-gradient-to-r from-[#60A5FA] via-[#d4ff32] to-[#FFA726] animate-pulse"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- BOX 3: QUÉ PASA EN CARRERA -->
-          <div class="rounded-[2rem] bg-[#d4ff32]/88 backdrop-blur-md text-[#111114] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-xl border border-white/25 reveal-blur hover:-translate-y-1 transition-all duration-500">
-            <div class="flex items-center justify-between">
-              <h5 class="font-[900] text-xl tracking-tight text-[#111114]">Qué pasa en carrera</h5>
-              <span class="text-[11px] font-sans font-[800] uppercase px-3 py-1 rounded-full bg-[#111114]/10 text-[#111114]">ESTRATEGIA</span>
-            </div>
-            <p class="text-xs sm:text-sm font-[500] leading-relaxed text-[#111114]/90">
-              <strong>1 parada nominal (V20–26):</strong> Medio (C4) a Duro (C3). Al bajar 8°C el asfalto de noche, el auto pierde agarre delantero si no ajustan el ala en boxes.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-      </div>
 
       <!-- GRADIENTE INFERIOR: TRANSICIÓN SUAVE DEL VERDE AL BLANCO DE GEMELO -->
       <div class="absolute bottom-0 inset-x-0 h-28 sm:h-40 bg-gradient-to-b from-transparent via-pureWhite/70 to-pureWhite pointer-events-none z-20"></div>
