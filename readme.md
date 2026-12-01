@@ -1,6 +1,7 @@
-# UNDERTRACK — F1 CIRCUIT PHYSICS & INTELLIGENCE PLATFORM
+# UNDERTRACK 
+¿CÓMO EXPLICÁS EN 30 SEGUNDOS ALGO QUE A VOS TE COSTÓ 4 HORAS ENTENDER?
 
-**undertrack** es una web pensada para creadores de contenido de fórmula 1. busca transformar grandes cantidades de datos complejos —telemetría, circuitos, pilotos, neumáticos y condiciones de carrera— en información clara, accionable y lista para contar en vivo.
+**undertrack** es una web para creadores de contenido de Fórmula 1 que transforma datos complejos en información fácil de entender, ayudándolos a descubrir patrones, encontrar historias interesantes y generar contenido con fundamento.
 
 a través del análisis estadístico y machine learning (**agrupamiento de trazados por k-means**, **correlación de circuitos gemelos de pearson** y **perfiles de conducta de pilotos en 9 variables**), identifica patrones físicos que no son evidentes a simple vista. luego, conecta esa base verificada con inteligencia artificial (**groq cloud · `qwen/qwen3.8-27b`**) y persistencia (**supabase**) para ayudar a convertir esos hallazgos en guiones e historias con respaldo real.
 
@@ -9,7 +10,7 @@ el objetivo: mirar la fórmula 1 **MÁS ALLÁ DE LOS RESULTADOS** y traducir 4 h
 ---
 
 ## INTEGRANTE
-* **ZOE DOTTORI**
+* **ZOE DOTTORI GRECO**
 
 ---
 
@@ -52,8 +53,10 @@ el objetivo: mirar la fórmula 1 **MÁS ALLÁ DE LOS RESULTADOS** y traducir 4 h
 * **consigna:**
   * pitch completo de **15 minutos** (10 minutos de presentación + 5 minutos de demo en vivo de la web, redacción y racional/pirueta), haciendo foco en el **backoffice** (metodología **crisp-dm**, fórmulas, k-means, pearson, apis, prompts y decisiones de diseño).
 * **enlaces y entregables:**
-  * presentación final / pdf (figma deck): https://www.figma.com/deck/0zXAkMHmjMXmhCIvJhz8HY
-  * archivos exportados en el repo: `entregas/entrega_final/` (`ENTREGA FINAL - ZOE (UNDERTRACK).pdf`, `ENTREGA FINAL - undertrack - explicación.pdf`, `ENTREGA FINAL - undertrack - guión.pdf`)
+  * url del prototipo online funcional: https://undertrack-app.vercel.app/
+  * mesa de redacción (ia + supabase): https://undertrack-app.vercel.app/redaccion
+  * racional de diseño + modo pirueta (html): https://undertrack-app.vercel.app/racional
+  * link de presentación entrega 4 (figma deck): https://www.figma.com/deck/0zXAkMHmjMXmhCIvJhz8HY
 
 ---
 
