@@ -1975,83 +1975,108 @@
         </div>
 
         <div class="flex-1 w-full">
-        <div id="crossover3DStage" class="relative w-full h-[220px] sm:h-[240px] flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing" style="perspective: 1200px;">
-          <div id="crossover3DCylinder" class="relative w-[250px] sm:w-[300px] h-[165px] sm:h-[180px]" style="transform-style: preserve-3d; transform: rotateY(0deg); transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);">
+        <div id="crossover3DStage" class="relative w-full h-[230px] sm:h-[250px] flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing" style="perspective: 1300px;">
+          <div id="crossover3DCylinder" class="relative w-[270px] sm:w-[340px] h-[180px] sm:h-[196px]" style="transform-style: preserve-3d; transform: rotateY(0deg); transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);">
 
-            <!-- CARA 1 (0°): PESO DEL ÚLTIMO STINT (60%) -->
-            <div onclick="focusCrossoverCard(0)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 text-white p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(0deg) translateZ(310px);">
-              <div class="flex-1 space-y-1.5">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#d4ff32] block">01 · ÚLTIMO STINT</span>
-                <p class="text-xs font-[600] text-white leading-snug">El 60% de la carrera se define de noche a 24°C.</p>
-                <div class="h-2 w-full rounded-full flex gap-0.5 overflow-hidden pt-0.5">
-                  <div class="h-full w-[60%] rounded-l-full bg-gradient-to-r from-[#d4ff32] to-[#A855F7]"></div>
-                  <div class="h-full w-[40%] rounded-r-full bg-white/15"></div>
-                </div>
-              </div>
-              <div class="w-16 h-16 rounded-full shrink-0 flex flex-col items-center justify-center bg-[radial-gradient(circle,#141519_48%,rgba(212,255,50,0.65)_85%,rgba(168,85,247,0.9)_100%)]">
-                <span class="font-[900] text-lg text-white leading-none">60%</span>
-              </div>
-            </div>
-
-            <!-- CARA 2 (60°): ESTRATEGIA 1 PARADA -->
-            <div onclick="focusCrossoverCard(1)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#F3F4F6] text-[#111114] p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(60deg) translateZ(310px);">
+            <!-- CARA 1 (0°): PESO DEL ÚLTIMO STINT (DÍA VS NOCHE SIN REPETIR DATO) -->
+            <div onclick="focusCrossoverCard(0)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 text-white p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(0deg) translateZ(340px);">
               <div class="flex items-center justify-between">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#111114]/60">02 · ESTRATEGIA</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#111114] text-white text-[9px] font-[800]">1 PARADA</span>
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#d4ff32]">01 · ÚLTIMO STINT</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] font-mono text-white/75">NOCHE 24°C</span>
               </div>
-              <div class="space-y-1.5 text-[10px] font-[700]">
-                <div class="flex items-center gap-2">
-                  <span class="w-14 text-[#111114]/70">V1–19</span>
-                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full w-[33%] rounded-full bg-[#111114]"></div></div>
-                  <span class="text-[9px]">C4</span>
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-[900] text-4xl tracking-tighter text-[#d4ff32] leading-none">60%</span>
+                <p class="text-[11px] font-[500] text-white/85 leading-snug">de la carrera se corre ya de noche, con <strong class="text-white font-[800]">-8°C</strong> en el asfalto.</p>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[9px] font-mono text-white/55">
+                  <span>V1–23 · DÍA (32°C)</span>
+                  <span class="text-[#d4ff32]">V24–58 · NOCHE (24°C)</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-14 text-[#111114]/70">V20–26</span>
-                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[33%] w-[22%] rounded-full bg-[#d4ff32]"></div></div>
-                  <span class="text-[9px]">Pit</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-14 text-[#111114]/70">V27–58</span>
-                  <div class="flex-1 h-3.5 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[53%] w-[47%] rounded-full bg-[#778562]"></div></div>
-                  <span class="text-[9px]">C3</span>
+                <div class="h-2.5 w-full rounded-full flex gap-1 overflow-hidden bg-white/5 p-0.5">
+                  <div class="h-full w-[40%] rounded-l-full bg-white/25"></div>
+                  <div class="h-full w-[60%] rounded-r-full bg-[#d4ff32]"></div>
                 </div>
               </div>
             </div>
 
-            <!-- CARA 3 (120°): RED BULL EN RECTA -->
-            <div onclick="focusCrossoverCard(2)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(120deg) translateZ(310px);">
-              <div class="flex-1 space-y-1.5">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#FFA726] block">03 · VELOCIDAD RECTA</span>
-                <p class="text-xs font-[600] text-white leading-snug">Máxima velocidad punta en las rectas del Sector 2.</p>
+            <!-- CARA 2 (60°): ESTRATEGIA 1 PARADA (TIMELINE GANTT CLARO) -->
+            <div onclick="focusCrossoverCard(1)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#F3F4F6] text-[#111114] p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(60deg) translateZ(340px);">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#111114]/60">02 · ESTRATEGIA</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#111114] text-[#d4ff32] text-[9px] font-[800]">1 PARADA · 22.5s</span>
               </div>
-              <div class="w-16 h-16 rounded-full shrink-0 border-2 border-[#FFA726] shadow-[0_0_16px_rgba(255,167,38,0.4)] flex flex-col items-center justify-center text-center">
-                <span class="text-[8px] font-[800] text-white/70">RED BULL</span>
-                <span class="text-xs font-[900] text-[#FFA726]">336 km/h</span>
+              <div class="space-y-2 text-[10px] font-[700]">
+                <div class="flex items-center gap-2">
+                  <span class="w-12 font-mono text-[9px] text-[#111114]/65">V1–19</span>
+                  <div class="flex-1 h-4 rounded-full bg-black/10 p-0.5"><div class="h-full w-[33%] rounded-full bg-[#111114]"></div></div>
+                  <span class="w-10 text-right text-[9px] font-[800]">C4 MED</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 font-mono text-[9px] text-[#111114]/65">V20–26</span>
+                  <div class="flex-1 h-4 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[33%] w-[20%] rounded-full bg-[#d4ff32] border border-black/20"></div></div>
+                  <span class="w-10 text-right text-[9px] font-[800]">BOXES</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 font-mono text-[9px] text-[#111114]/65">V27–58</span>
+                  <div class="flex-1 h-4 rounded-full bg-black/10 p-0.5"><div class="h-full ml-[53%] w-[47%] rounded-full bg-[#778562]"></div></div>
+                  <span class="w-10 text-right text-[9px] font-[800]">C3 DUR</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-[#111114]/70 font-[500]">Ventana óptima antes de que el C4 pierda agarre delantero.</p>
+            </div>
+
+            <!-- CARA 3 (120°): RED BULL EN RECTA (COMPARATIVA CONTRA GRILLA) -->
+            <div onclick="focusCrossoverCard(2)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(120deg) translateZ(340px);">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">03 · RED BULL RECTA</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#FFA726]/15 text-[#FFA726] text-[9px] font-[800]">+8 KM/H</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-[900] text-3xl tracking-tighter text-white">336 <span class="text-sm font-[600] text-[#FFA726]">km/h</span></span>
+                <span class="text-[10px] text-white/60 text-right">punta en Sector 2</span>
+              </div>
+              <div class="space-y-1.5 text-[9px] font-mono">
+                <div class="flex items-center gap-2">
+                  <span class="w-16 text-[#FFA726] font-[800]">RED BULL</span>
+                  <div class="flex-1 h-2 rounded-full bg-white/10"><div class="h-full w-[94%] rounded-full bg-[#FFA726]"></div></div>
+                  <span class="text-white font-[800]">336</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 text-white/50">GRILLA Ø</span>
+                  <div class="flex-1 h-2 rounded-full bg-white/10"><div class="h-full w-[78%] rounded-full bg-white/35"></div></div>
+                  <span class="text-white/60">328</span>
+                </div>
               </div>
             </div>
 
-            <!-- CARA 4 (180°): MCLAREN EN SECTOR 3 -->
-            <div onclick="focusCrossoverCard(3)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xl cursor-pointer" style="transform: rotateY(180deg) translateZ(310px);">
-              <div class="flex-1 space-y-1.5">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#d4ff32] block">04 · TRACCIÓN S3</span>
-                <p class="text-xs font-[600] text-white leading-snug">Mayor agarre mecánico saliendo del hotel en 2ª marcha.</p>
+            <!-- CARA 4 (180°): MCLAREN EN SECTOR 3 (SENSIBILIDAD TÉRMICA) -->
+            <div onclick="focusCrossoverCard(3)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(180deg) translateZ(340px);">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#d4ff32]">04 · MCLAREN S3</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#d4ff32]/15 text-[#d4ff32] text-[9px] font-[800]">TRACCIÓN NOCTURNA</span>
               </div>
-              <div class="w-16 h-16 rounded-full shrink-0 border-2 border-[#d4ff32] shadow-[0_0_16px_rgba(212,255,50,0.4)] flex flex-col items-center justify-center text-center">
-                <span class="text-[8px] font-[800] text-white/70">MCLAREN</span>
-                <span class="text-xs font-[900] text-[#d4ff32]">+1.32</span>
+              <p class="text-[11px] font-[500] text-white/80 leading-snug">Gana agarre mecánico en 2ª marcha cuando la pista baja de 40°C.</p>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="rounded-xl bg-[#d4ff32]/12 border border-[#d4ff32]/40 px-3 py-2">
+                  <span class="text-[9px] font-mono text-[#d4ff32] block">PISTA &lt;40°C</span>
+                  <span class="font-[900] text-lg text-white">+1.32 <span class="text-[10px] font-[500] text-white/70">pos</span></span>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+                  <span class="text-[9px] font-mono text-white/50 block">PISTA ≥40°C</span>
+                  <span class="font-[900] text-lg text-white/65">+0.12 <span class="text-[10px] font-[500] text-white/45">pos</span></span>
+                </div>
               </div>
             </div>
 
-            <!-- CARA 5 (240°): FRENADA CRÍTICA CON ONDA LUMINOSA ESTILO REFERENCIA -->
-            <div onclick="focusCrossoverCard(4)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer overflow-hidden" style="transform: rotateY(240deg) translateZ(310px);">
-              <!-- Aura difuminada multicolor de fondo -->
+            <!-- CARA 5 (240°): FRENADA CRÍTICA CON ONDA LUMINOSA -->
+            <div onclick="focusCrossoverCard(4)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-5 flex flex-col justify-between shadow-2xl cursor-pointer overflow-hidden" style="transform: rotateY(240deg) translateZ(340px);">
               <div class="absolute inset-x-4 bottom-3 h-16 bg-gradient-to-r from-blue-500/25 via-purple-500/25 to-amber-400/30 blur-xl pointer-events-none"></div>
               <div class="relative z-10 flex items-center justify-between">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#FFA726]">05 · FRENADA 4/5</span>
-                <span class="font-[900] text-sm text-white">1.2 <span class="text-[10px] text-[#d4ff32]">km DRS</span></span>
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">05 · FRENADA 4/5</span>
+                <span class="font-[900] text-xs text-white">5.1G <span class="text-[10px] text-[#d4ff32] font-mono">· 1.2 km DRS</span></span>
               </div>
-              <!-- Gráfico de onda doble luminosa con línea punteada y puntos blancos -->
-              <svg viewBox="0 0 220 64" class="relative z-10 w-full h-16 overflow-visible">
+              <svg viewBox="0 0 220 58" class="relative z-10 w-full h-14 overflow-visible">
                 <defs>
                   <linearGradient id="waveGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#60A5FA" />
@@ -2064,31 +2089,34 @@
                     <stop offset="100%" stop-color="#34D399" />
                   </linearGradient>
                 </defs>
-                <!-- Onda superior -->
-                <path d="M 10 34 C 45 34, 60 12, 85 12 C 110 12, 120 34, 145 20 C 170 8, 190 46, 210 26" fill="none" stroke="url(#waveGradTop)" stroke-width="1.5" opacity="0.8" />
-                <!-- Onda inferior -->
-                <path d="M 10 34 C 45 34, 60 54, 85 54 C 110 54, 120 32, 145 44 C 170 56, 190 18, 210 26" fill="none" stroke="url(#waveGradBot)" stroke-width="1.5" opacity="0.8" />
-                <!-- Línea punteada central con nodos -->
-                <path d="M 10 34 Q 55 20, 95 34 T 165 32 T 210 26" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="2 3" />
-                <circle cx="10" cy="34" r="2.2" fill="#FFFFFF" />
-                <circle cx="95" cy="34" r="2.2" fill="#FFFFFF" />
-                <circle cx="165" cy="32" r="2.2" fill="#FFFFFF" />
-                <circle cx="210" cy="26" r="2.5" fill="#d4ff32" />
+                <path d="M 10 30 C 45 30, 60 10, 85 10 C 110 10, 120 30, 145 18 C 170 8, 190 42, 210 24" fill="none" stroke="url(#waveGradTop)" stroke-width="1.6" opacity="0.85" />
+                <path d="M 10 30 C 45 30, 60 50, 85 50 C 110 50, 120 30, 145 40 C 170 52, 190 16, 210 24" fill="none" stroke="url(#waveGradBot)" stroke-width="1.6" opacity="0.85" />
+                <path d="M 10 30 Q 55 18, 95 30 T 165 28 T 210 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="2 3" />
+                <circle cx="10" cy="30" r="2.2" fill="#FFFFFF" />
+                <circle cx="95" cy="30" r="2.2" fill="#FFFFFF" />
+                <circle cx="165" cy="28" r="2.2" fill="#FFFFFF" />
+                <circle cx="210" cy="24" r="2.8" fill="#d4ff32" />
               </svg>
-              <p class="relative z-10 text-[10px] font-[500] text-white/75 leading-tight">
-                Curva 6 &amp; C9: máxima exigencia de frenos tras la recta doble DRS.
-              </p>
+              <div class="relative z-10 flex items-center justify-between text-[10px] text-white/75">
+                <span>Curva 6 &amp; C9: pico de desaceleración</span>
+                <span class="font-mono text-[9px] text-[#FFA726]">BREMBO 4/5</span>
+              </div>
             </div>
 
-            <!-- CARA 6 (300°): SAFETY CAR -->
-            <div onclick="focusCrossoverCard(5)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#d4ff32] text-[#111114] p-4 sm:p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(300deg) translateZ(310px);">
+            <!-- CARA 6 (300°): SAFETY CAR (COMPARATIVA PIT NORMAL VS SC) -->
+            <div onclick="focusCrossoverCard(5)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#d4ff32] text-[#111114] p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(300deg) translateZ(340px);">
               <div class="flex items-center justify-between">
-                <span class="text-[9px] font-[800] uppercase tracking-widest text-[#111114]/70">06 · SAFETY CAR</span>
-                <span class="font-[900] text-2xl text-[#111114] leading-none">38%</span>
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#111114]/70">06 · SAFETY CAR</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#111114] text-[#d4ff32] text-[9px] font-[800]">-12s NETOS</span>
               </div>
-              <p class="text-xs font-[600] text-[#111114]/90 leading-snug">
-                Probabilidad histórica en Yas Marina: parar bajo neutralización ahorra 12s netos.
-              </p>
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-[900] text-4xl tracking-tighter text-[#111114] leading-none">38%</span>
+                <span class="text-[11px] font-[600] text-[#111114]/85 leading-snug">probabilidad histórica de neutralización en Yas Marina.</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[10px] font-mono pt-1 border-t border-black/15">
+                <div><span class="text-[#111114]/60 block text-[8px]">PIT VERDE</span><strong class="font-[900]">22.5s perdidos</strong></div>
+                <div><span class="text-[#111114]/60 block text-[8px]">PIT CON SC</span><strong class="font-[900]">10.5s perdidos</strong></div>
+              </div>
             </div>
 
           </div>
