@@ -4111,9 +4111,9 @@
     document.querySelectorAll('.crossover-idx-btn').forEach((btn) => {
       const idx = parseInt(btn.getAttribute('data-cidx'), 10);
       if (idx === activeIdx) {
-        btn.className = 'crossover-idx-btn text-left text-xs font-[800] text-[#d4ff32] transition-all';
+        btn.className = 'crossover-idx-btn text-left text-sm sm:text-[15px] font-[800] text-[#d4ff32] transition-all';
       } else {
-        btn.className = 'crossover-idx-btn text-left text-xs font-[400] text-white/45 hover:text-white transition-all';
+        btn.className = 'crossover-idx-btn text-left text-sm sm:text-[15px] font-[400] text-white/45 hover:text-white transition-all';
       }
     });
   }
