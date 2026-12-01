@@ -96,8 +96,6 @@ F1/
 ├── readme.md                     # descripción, integrante, entregas, estructura y fuentes
 ├── decisiones.md                 # registro fechado de hipótesis, descartes y decisiones
 ├── .gitignore                    # exclusiones de archivos y claves
-├── index.html                    # redirección raíz hacia app/index.html
-├── vercel.json                   # rewrites para deploy en vercel
 ├── datasets/                     # 20 archivos csv originales sin procesar + diccionario.md
 ├── datasets_procesados/          # 20 csv normalizados + diccionario_de_datos.md
 │   ├── datasets_maestros/        # tablas consolidadas por circuito y piloto
