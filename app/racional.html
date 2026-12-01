@@ -1249,7 +1249,7 @@
                     <span class="text-[10px] font-[800] uppercase tracking-wider text-tinta">tabla original tv (40px por fila)</span>
                     <span class="text-[10px] text-tintaMuted">22 pilotos · sin escala</span>
                   </div>
-                  <div class="max-h-[380px] overflow-y-auto pr-2 divide-y divide-cremaBorde text-xs">
+                  <div id="tvScrollLeft" class="max-h-[380px] overflow-y-auto pr-2 divide-y divide-cremaBorde text-xs">
                     <div class="h-10 flex items-center justify-between"><span class="font-[700]">1. ANTONELLI</span><span class="text-tintaMuted">1:23:58.209</span></div>
                     <div class="h-10 flex items-center justify-between"><span class="font-[700]">2. RUSSELL</span><span class="text-tintaMuted">+31.476s</span></div>
                     <div class="h-10 flex items-center justify-between"><span class="font-[700]">3. PIASTRI</span><span class="text-tintaMuted">+33.017s</span></div>
@@ -1281,7 +1281,7 @@
                     <span class="text-[10px] font-[800] uppercase tracking-wider text-tinta">misma carrera a distancia real</span>
                     <span class="text-[10px] text-tintaMuted">metros exactos en pista</span>
                   </div>
-                  <div class="max-h-[380px] overflow-y-auto pr-2 text-xs">
+                  <div id="tvScrollRight" class="max-h-[380px] overflow-y-auto pr-2 text-xs">
                     <div class="flex items-center justify-between"><span class="font-[900] text-tinta">1. ANTONELLI</span><span class="text-[10px] text-tintaMuted">0,0 m</span></div>
                     <div class="ml-2 border-l-2 border-dashed border-[#b83e4b]/45 pl-3 py-12 text-[10px] text-[#b83e4b] font-[700]">↓ 2.797,6 m</div>
                     <div class="flex items-center justify-between"><span class="font-[800]">2. RUSSELL</span><span class="text-[10px] text-tintaMuted">2.797,6 m</span></div>
@@ -1662,12 +1662,40 @@
       if (finisherEl) finisherEl.textContent = '22 PILOTOS · QATAR 2026';
     }
 
+    let tvScrollSynced = false;
+    function initSyncTvScroll() {
+      if (tvScrollSynced) return;
+      const left = document.getElementById('tvScrollLeft');
+      const right = document.getElementById('tvScrollRight');
+      if (!left || !right) return;
+      tvScrollSynced = true;
+
+      let activeSource = null;
+      let releaseTimer = null;
+
+      function sync(from, to) {
+        if (activeSource && activeSource !== from) return;
+        activeSource = from;
+        const maxFrom = from.scrollHeight - from.clientHeight;
+        const maxTo = to.scrollHeight - to.clientHeight;
+        if (maxFrom > 0 && maxTo > 0) {
+          to.scrollTop = (from.scrollTop / maxFrom) * maxTo;
+        }
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => { activeSource = null; }, 50);
+      }
+
+      left.addEventListener('scroll', () => sync(left, right), { passive: true });
+      right.addEventListener('scroll', () => sync(right, left), { passive: true });
+    }
+
     function toggleTvTableContrast() {
       const tbl = document.getElementById('tvContrastTable');
       const btn = document.getElementById('btnTvContrast');
       if (!tbl || !btn) return;
       const isHidden = tbl.classList.contains('hidden');
       tbl.classList.toggle('hidden');
+      if (isHidden) initSyncTvScroll();
       btn.querySelector('span').textContent = isHidden
         ? 'ocultar tabla de tv tradicional'
         : 'ver como tabla de tv tradicional';
