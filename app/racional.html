@@ -958,11 +958,11 @@
           </button>
         </div>
 
-        <div class="space-y-1.5 max-w-md mx-auto">
+        <div class="space-y-2.5 max-w-2xl mx-auto">
           <p class="text-xs sm:text-sm font-[300] text-tintaSuave leading-relaxed">
             verstappen quedó afuera del podio en qatar por <strong class="font-[900] text-tinta">1.237 segundos</strong>.
           </p>
-          <p class="text-base sm:text-lg font-[900] text-tinta leading-snug pt-1">
+          <p class="text-2xl sm:text-3xl md:text-[34px] font-[900] text-tinta leading-[1.15] tracking-tight pt-1">
             ¿cuánto mide en la vida real una milésima de segundo?
           </p>
         </div>
@@ -1157,22 +1157,24 @@
             </div>
           </div>
 
-          <!-- CÍRCULOS ESCALONADOS EN MONOCROMO CON LÍNEA FINA CONTINUA (EXACTA 1:1) -->
+          <!-- CÍRCULOS ESCALONADOS EN MONOCROMO CON LÍNEA FINA CONTINUA (SIN SUPERPOSICIONES) -->
           <div class="py-10">
-            <!-- DESKTOP: CONTENEDOR FIJO 760PX PARA QUE SVG Y CÍRCULOS COINCIDAN 1:1 -->
-            <div class="hidden md:block relative w-[760px] h-[580px] mx-auto">
-              <!-- Trazado continuo SVG envolviendo exactamente los 4 círculos con radio concéntrico -->
-              <svg class="absolute inset-0 w-[760px] h-[580px] pointer-events-none" viewBox="0 0 760 580" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 60 10 L 60 115 A 100 100 0 0 0 160 215 L 430 215 A 68 68 0 0 0 498 147 L 498 115 A 68 68 0 0 1 566 47 L 600 47 A 68 68 0 0 1 668 115 L 668 250 A 84 84 0 0 1 584 334 L 348 334 Q 334 334 334 347 A 108 108 0 0 0 226 455 A 108 108 0 0 0 334 563 L 435 563" stroke="#1C1A17" stroke-opacity="0.32" stroke-width="1.35" stroke-linecap="round" />
+            <!-- DESKTOP: CONTENEDOR FIJO 760PX X 740PX CON CORREDORES LIMPIOS ENTRE FILAS -->
+            <div class="hidden md:block relative w-[760px] h-[740px] mx-auto">
+              <!-- Trazado continuo SVG que conecta los 4 círculos por corredores vacíos entre filas -->
+              <svg class="absolute inset-0 w-[760px] h-[740px] pointer-events-none" viewBox="0 0 760 740" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 140 182 L 140 190 Q 140 200 152 200 L 618 200 Q 630 200 630 210 L 630 219" stroke="#1C1A17" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M 630 331 L 630 338 Q 630 348 618 348 L 182 348 Q 170 348 170 356 L 170 360" stroke="#1C1A17" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M 170 500 L 170 510 Q 170 520 182 520 L 573 520 Q 585 520 585 530 L 585 538" stroke="#1C1A17" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="round" />
               </svg>
 
-              <!-- 01: NEGRO GIGANTE (cx=160, cy=115, r=88 -> 176px) -->
-              <div class="absolute rounded-full bg-[#1C1A17] text-[#F4F2EE] flex flex-col items-center justify-center text-center p-5 shadow-sm" style="left: 72px; top: 27px; width: 176px; height: 176px;">
+              <!-- 01: NEGRO GIGANTE (cx=140, cy=100, r=82 -> 164px) -->
+              <div class="absolute z-10 rounded-full bg-[#1C1A17] text-[#F4F2EE] flex flex-col items-center justify-center text-center p-5 shadow-sm" style="left: 58px; top: 18px; width: 164px; height: 164px;">
                 <span class="text-[9px] font-[700] uppercase tracking-[0.2em] opacity-65 mb-1">1° → 2°</span>
                 <span class="text-2xl font-[900] leading-none whitespace-nowrap">2.797 m</span>
                 <span class="text-[11px] font-[300] opacity-80 mt-1.5 whitespace-nowrap">+31.476 segundos</span>
               </div>
-              <div class="absolute space-y-1 max-w-[195px]" style="left: 68px; top: 235px;">
+              <div class="absolute z-10 space-y-1.5 max-w-[260px]" style="left: 256px; top: 44px;">
                 <span class="text-xl font-[900] text-tinta block leading-none">01</span>
                 <span class="text-xs font-[800] text-tinta block">la soledad del líder</span>
                 <p class="text-[11px] font-[300] text-tintaSuave leading-relaxed">
@@ -1180,41 +1182,41 @@
                 </p>
               </div>
 
-              <!-- 02: CRUDO CHICO (cx=566, cy=115, r=56 -> 112px) -->
-              <div class="absolute rounded-full bg-[#EAE6DF] border border-[#1C1A17] text-[#1C1A17] flex flex-col items-center justify-center text-center p-3" style="left: 510px; top: 59px; width: 112px; height: 112px;">
+              <!-- 02: CRUDO CHICO (cx=630, cy=275, r=56 -> 112px) -->
+              <div class="absolute z-10 rounded-full bg-[#EAE6DF] border border-[#1C1A17] text-[#1C1A17] flex flex-col items-center justify-center text-center p-3" style="left: 574px; top: 219px; width: 112px; height: 112px;">
                 <span class="text-[8px] font-[800] uppercase tracking-wider opacity-60 mb-0.5">p3 → p5</span>
                 <span class="text-sm font-[900] leading-none whitespace-nowrap">110–433 m</span>
                 <span class="text-[9px] font-[400] opacity-75 mt-1 whitespace-nowrap">1.2s – 4.8s</span>
               </div>
-              <div class="absolute space-y-1 max-w-[210px]" style="left: 280px; top: 55px;">
-                <span class="text-lg font-[900] text-tinta block leading-none">02</span>
+              <div class="absolute z-10 space-y-1.5 max-w-[250px] text-right" style="left: 294px; top: 230px;">
+                <span class="text-xl font-[900] text-tinta block leading-none">02</span>
                 <span class="text-xs font-[800] text-tinta block">el tren del podio</span>
                 <p class="text-[11px] font-[300] text-tintaSuave leading-relaxed">
                   <strong class="font-[800] text-tinta">piastri</strong> (137 m), <strong class="font-[800] text-tinta">verstappen</strong> (109,9 m) y <strong class="font-[800] text-tinta">norris</strong> (433,5 m) en menos de cinco segundos.
                 </p>
               </div>
 
-              <!-- 03: NEGRO MEDIANO (cx=584, cy=250 -> 144px) -->
-              <div class="absolute rounded-full bg-[#1C1A17] text-[#F4F2EE] flex flex-col items-center justify-center text-center p-4 shadow-sm" style="left: 512px; top: 178px; width: 144px; height: 144px;">
+              <!-- 03: NEGRO MEDIANO (cx=170, cy=430, r=70 -> 140px) -->
+              <div class="absolute z-10 rounded-full bg-[#1C1A17] text-[#F4F2EE] flex flex-col items-center justify-center text-center p-4 shadow-sm" style="left: 100px; top: 360px; width: 140px; height: 140px;">
                 <span class="text-[9px] font-[700] uppercase tracking-[0.2em] opacity-65 mb-1">p5 → p6</span>
                 <span class="text-xl font-[900] leading-none whitespace-nowrap">1.634 m</span>
                 <span class="text-[10px] font-[300] opacity-80 mt-1.5 whitespace-nowrap">+18.387 segundos</span>
               </div>
-              <div class="absolute space-y-1 max-w-[195px] text-right" style="left: 295px; top: 222px;">
-                <span class="text-lg font-[900] text-tinta block leading-none">03</span>
+              <div class="absolute z-10 space-y-1.5 max-w-[255px]" style="left: 274px; top: 386px;">
+                <span class="text-xl font-[900] text-tinta block leading-none">03</span>
                 <span class="text-xs font-[800] text-tinta block">el salto al pelotón medio</span>
                 <p class="text-[11px] font-[300] text-tintaSuave leading-relaxed">
                   otro vacío de 1.6 km hasta <strong class="font-[800] text-tinta">hamilton</strong>, pegado a <strong class="font-[800] text-tinta">leclerc</strong> (42,9 m) y <strong class="font-[800] text-tinta">hadjar</strong> (117,5 m).
                 </p>
               </div>
 
-              <!-- 04: CRUDO ENORME PUNTEADO (cx=334, cy=455, r=96 -> 192px) -->
-              <div class="absolute rounded-full bg-[#EAE6DF]/80 border border-dashed border-[#1C1A17] text-[#1C1A17] flex flex-col items-center justify-center text-center p-5" style="left: 238px; top: 359px; width: 192px; height: 192px;">
+              <!-- 04: CRUDO ENORME PUNTEADO (cx=585, cy=630, r=92 -> 184px) -->
+              <div class="absolute z-10 rounded-full bg-[#EAE6DF]/80 border border-dashed border-[#1C1A17] text-[#1C1A17] flex flex-col items-center justify-center text-center p-5" style="left: 493px; top: 538px; width: 184px; height: 184px;">
                 <span class="text-[9px] font-[800] uppercase tracking-[0.2em] opacity-65 mb-1">p9 → p16</span>
                 <span class="text-2xl font-[900] leading-none whitespace-nowrap">5.419 m</span>
                 <span class="text-[11px] font-[600] opacity-80 mt-1.5 whitespace-nowrap">+1 vuelta completa</span>
               </div>
-              <div class="absolute space-y-1 max-w-[240px]" style="left: 465px; top: 405px;">
+              <div class="absolute z-10 space-y-1.5 max-w-[260px] text-right" style="left: 202px; top: 582px;">
                 <span class="text-2xl font-[900] text-tinta block leading-none">04</span>
                 <span class="text-sm font-[800] text-tinta block">un circuito completo de distancia</span>
                 <p class="text-xs font-[300] text-tintaSuave leading-relaxed">
