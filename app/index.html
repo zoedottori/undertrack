@@ -2026,26 +2026,25 @@
               <p class="text-[10px] text-[#111114]/70 font-[500]">Ventana óptima antes de que el C4 pierda agarre delantero.</p>
             </div>
 
-            <!-- CARA 3 (120°): RED BULL EN RECTA (COMPARATIVA CONTRA GRILLA) -->
+            <!-- CARA 3 (120°): RED BULL EN RECTA (CLARA Y DIRECTA) -->
             <div onclick="focusCrossoverCard(2)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-5 flex flex-col justify-between shadow-2xl cursor-pointer" style="transform: rotateY(120deg) translateZ(340px);">
               <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">03 · RED BULL RECTA</span>
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">03 · RED BULL EN RECTA</span>
                 <span class="px-2 py-0.5 rounded-full bg-[#FFA726]/15 text-[#FFA726] text-[9px] font-[800]">+8 KM/H</span>
               </div>
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="font-[900] text-3xl tracking-tighter text-white">336 <span class="text-sm font-[600] text-[#FFA726]">km/h</span></span>
-                <span class="text-[10px] text-white/60 text-right">punta en Sector 2</span>
-              </div>
-              <div class="space-y-1.5 text-[9px] font-mono">
+              <p class="text-[11px] font-[500] text-white/85 leading-snug">
+                En las rectas del Sector 2 es el auto más veloz para atacar o defender posición.
+              </p>
+              <div class="space-y-1.5 text-[10px]">
                 <div class="flex items-center gap-2">
-                  <span class="w-16 text-[#FFA726] font-[800]">RED BULL</span>
+                  <span class="w-24 text-[#FFA726] font-[800]">Red Bull</span>
                   <div class="flex-1 h-2 rounded-full bg-white/10"><div class="h-full w-[94%] rounded-full bg-[#FFA726]"></div></div>
-                  <span class="text-white font-[800]">336</span>
+                  <span class="font-mono text-white font-[800]">336 km/h</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="w-16 text-white/50">GRILLA Ø</span>
-                  <div class="flex-1 h-2 rounded-full bg-white/10"><div class="h-full w-[78%] rounded-full bg-white/35"></div></div>
-                  <span class="text-white/60">328</span>
+                  <span class="w-24 text-white/55">Resto de autos</span>
+                  <div class="flex-1 h-2 rounded-full bg-white/10"><div class="h-full w-[76%] rounded-full bg-white/35"></div></div>
+                  <span class="font-mono text-white/60">328 km/h</span>
                 </div>
               </div>
             </div>
@@ -2069,37 +2068,25 @@
               </div>
             </div>
 
-            <!-- CARA 5 (240°): FRENADA CRÍTICA CON ONDA LUMINOSA -->
+            <!-- CARA 5 (240°): FRENADA CRÍTICA (EXPLICADA CLARO EN 1 SEGUNDO) -->
             <div onclick="focusCrossoverCard(4)" class="crossover-3d-face absolute inset-0 rounded-2xl bg-[#141519]/95 border border-white/15 p-5 flex flex-col justify-between shadow-2xl cursor-pointer overflow-hidden" style="transform: rotateY(240deg) translateZ(340px);">
-              <div class="absolute inset-x-4 bottom-3 h-16 bg-gradient-to-r from-blue-500/25 via-purple-500/25 to-amber-400/30 blur-xl pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">05 · FRENADA 4/5</span>
-                <span class="font-[900] text-xs text-white">5.1G <span class="text-[10px] text-[#d4ff32] font-mono">· 1.2 km DRS</span></span>
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-mono font-[800] uppercase tracking-widest text-[#FFA726]">05 · FRENADA FUERTE (4/5)</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] font-mono text-white/80">CURVAS 6 Y 9</span>
               </div>
-              <svg viewBox="0 0 220 58" class="relative z-10 w-full h-14 overflow-visible">
-                <defs>
-                  <linearGradient id="waveGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#60A5FA" />
-                    <stop offset="50%" stop-color="#C084FC" />
-                    <stop offset="100%" stop-color="#d4ff32" />
-                  </linearGradient>
-                  <linearGradient id="waveGradBot" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#F59E0B" />
-                    <stop offset="50%" stop-color="#A855F7" />
-                    <stop offset="100%" stop-color="#34D399" />
-                  </linearGradient>
-                </defs>
-                <path d="M 10 30 C 45 30, 60 10, 85 10 C 110 10, 120 30, 145 18 C 170 8, 190 42, 210 24" fill="none" stroke="url(#waveGradTop)" stroke-width="1.6" opacity="0.85" />
-                <path d="M 10 30 C 45 30, 60 50, 85 50 C 110 50, 120 30, 145 40 C 170 52, 190 16, 210 24" fill="none" stroke="url(#waveGradBot)" stroke-width="1.6" opacity="0.85" />
-                <path d="M 10 30 Q 55 18, 95 30 T 165 28 T 210 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="2 3" />
-                <circle cx="10" cy="30" r="2.2" fill="#FFFFFF" />
-                <circle cx="95" cy="30" r="2.2" fill="#FFFFFF" />
-                <circle cx="165" cy="28" r="2.2" fill="#FFFFFF" />
-                <circle cx="210" cy="24" r="2.8" fill="#d4ff32" />
-              </svg>
-              <div class="relative z-10 flex items-center justify-between text-[10px] text-white/75">
-                <span>Curva 6 &amp; C9: pico de desaceleración</span>
-                <span class="font-mono text-[9px] text-[#FFA726]">BREMBO 4/5</span>
+              <p class="text-[11px] font-[500] text-white/85 leading-snug">
+                Tras 1.2 km de recta con DRS, frenan a <strong class="text-white font-[800]">5.1G</strong>: el punto donde más se bloquean ruedas y se gana la posición.
+              </p>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+                <div>
+                  <span class="text-[8px] font-mono text-white/50 block">LLEGAN A</span>
+                  <span class="font-[900] text-sm text-white">330 km/h</span>
+                </div>
+                <span class="text-xs font-mono text-[#FFA726]">── 110 m ──▶</span>
+                <div class="text-right">
+                  <span class="text-[8px] font-mono text-[#d4ff32] block">BAJAN A</span>
+                  <span class="font-[900] text-sm text-[#d4ff32]">85 km/h</span>
+                </div>
               </div>
             </div>
 
