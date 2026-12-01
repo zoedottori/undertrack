@@ -1377,10 +1377,13 @@ REGLAS ESTRICTAS DE RESPUESTA:
         renderFolderConversations(existing);
 
         if (currentUser) {
-          await sbClient.from('chat_history').insert([
+          const { error: insertErr } = await sbClient.from('chat_history').insert([
             { user_id: currentUser.id, role: 'user', content: `[${circuit}] ${question}` },
             { user_id: currentUser.id, role: 'assistant', content: answer }
           ]);
+          if (insertErr) {
+            console.error('Error guardando historial en Supabase:', insertErr.message);
+          }
         }
       };
 
@@ -1427,14 +1430,16 @@ REGLAS ESTRICTAS DE RESPUESTA:
         const localSaved = JSON.parse(localStorage.getItem(storageKey) || '[]');
         renderFolderConversations(localSaved);
 
-        // Cargar historial real desde Supabase si aún no está en localStorage
+        // Cargar historial real desde Supabase (fuente principal entre dispositivos)
         const { data: rows, error } = await sbClient
           .from('chat_history')
           .select('role, content, created_at')
           .eq('user_id', currentUser.id)
           .order('created_at', { ascending: true });
 
-        if (!error && rows && rows.length > 0 && localSaved.length === 0) {
+        if (error) {
+          console.error('Error cargando historial desde Supabase:', error.message);
+        } else if (rows && rows.length > 0) {
           const pairs = [];
           for (let i = 0; i < rows.length; i++) {
             if (rows[i].role === 'user') {
